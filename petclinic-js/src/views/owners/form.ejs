@@ -1,0 +1,27 @@
+<%- include('../_header', { title: title }) %>
+<h1><%= title %></h1>
+<form class="pc-form" method="post">
+
+    <label for="first_name">First Name</label>
+    <input type="text" id="first_name" name="first_name" value="<%= values.first_name || '' %>">
+    <% (errors.first_name || []).forEach(function(e) { %><div class="errors"><%= e %></div><% }); %>
+
+    <label for="last_name">Last Name</label>
+    <input type="text" id="last_name" name="last_name" value="<%= values.last_name || '' %>">
+    <% (errors.last_name || []).forEach(function(e) { %><div class="errors"><%= e %></div><% }); %>
+
+    <label for="address">Address</label>
+    <input type="text" id="address" name="address" value="<%= values.address || '' %>">
+    <% (errors.address || []).forEach(function(e) { %><div class="errors"><%= e %></div><% }); %>
+
+    <label for="city">City</label>
+    <input type="text" id="city" name="city" value="<%= values.city || '' %>">
+    <% (errors.city || []).forEach(function(e) { %><div class="errors"><%= e %></div><% }); %>
+
+    <label for="telephone">Telephone</label>
+    <input type="text" id="telephone" name="telephone" value="<%= values.telephone || '' %>">
+    <% (errors.telephone || []).forEach(function(e) { %><div class="errors"><%= e %></div><% }); %>
+
+    <p><button class="btn" type="submit">Save</button></p>
+</form>
+<%- include('../_footer') %>

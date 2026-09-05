@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+<div class="hero">
+    <h1>Welcome to PetClinic</h1>
+    <p>This is a Python (Flask) monolithic port of the Spring PetClinic sample application.</p>
+    <p>
+        <a class="btn" href="{{ url_for('owners.find') }}">Find Owners</a>
+        <a class="btn" href="{{ url_for('vets.show_vet_list') }}">View Veterinarians</a>
+    </p>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{
+  "name": "petclinic-js",
+  "version": "1.0.0",
+  "description": "Monolithic Node.js/Express port of Spring PetClinic",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js",
+    "test": "node --test tests/test_owners.js tests/test_vets.js tests/contract_c0.test.js",
+    "test:contract": "node --test tests/contract_c0.test.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "ejs": "^3.1.10",
+    "express": "^4.21.0",
+    "express-session": "^1.18.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0"
+  }
+}

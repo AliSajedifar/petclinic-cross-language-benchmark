@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Owner {{ owner.full_name }}{% endblock %}
+{% block content %}
+<h1>Owner Information</h1>
+
+<table>
+    <tr><th>Name</th><td>{{ owner.full_name }}</td></tr>
+    <tr><th>Address</th><td>{{ owner.address }}</td></tr>
+    <tr><th>City</th><td>{{ owner.city }}</td></tr>
+    <tr><th>Telephone</th><td>{{ owner.telephone }}</td></tr>
+</table>
+
+<p>
+    <a class="btn" href="{{ url_for('owners.edit_owner', owner_id=owner.id) }}">Edit Owner</a>
+    <a class="btn" href="{{ url_for('owners.new_pet', owner_id=owner.id) }}">Add New Pet</a>
+</p>
+
+<h2>Pets and Visits</h2>
+{% for pet in owner.pets %}
+<div class="pet-card">
+    <h3>{{ pet.name }} <small>({{ pet.type.name }}, born {{ pet.birth_date }})</small></h3>
+    <p><a href="{{ url_for('owners.edit_pet', owner_id=owner.id, pet_id=pet.id) }}">Edit Pet</a> &middot;
+       <a href="{{ url_for('owners.new_visit', owner_id=owner.id, pet_id=pet.id) }}">Add Visit</a></p>
+
+    {% if pet.visits %}
+    <table>
+        <thead><tr><th>Date</th><th>Description</th></tr></thead>
+        <tbody>
+        {% for visit in pet.visits %}
+            <tr><td>{{ visit.visit_date }}</td><td>{{ visit.description }}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p><em>No visits recorded.</em></p>
+    {% endif %}
+</div>
+{% else %}
+<p><em>No pets registered yet.</em></p>
+{% endfor %}
+{% endblock %}

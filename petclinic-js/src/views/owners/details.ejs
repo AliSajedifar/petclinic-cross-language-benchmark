@@ -1,0 +1,41 @@
+<%- include('../_header', { title: 'Owner ' + owner.fullName }) %>
+<h1>Owner Information</h1>
+
+<table>
+    <tr><th>Name</th><td><%= owner.fullName %></td></tr>
+    <tr><th>Address</th><td><%= owner.address %></td></tr>
+    <tr><th>City</th><td><%= owner.city %></td></tr>
+    <tr><th>Telephone</th><td><%= owner.telephone %></td></tr>
+</table>
+
+<p>
+    <a class="btn" href="/owners/<%= owner.id %>/edit">Edit Owner</a>
+    <a class="btn" href="/owners/<%= owner.id %>/pets/new">Add New Pet</a>
+</p>
+
+<h2>Pets and Visits</h2>
+<% if (owner.pets.length === 0) { %>
+<p><em>No pets registered yet.</em></p>
+<% } %>
+<% owner.pets.forEach(function(pet) { %>
+<div class="pet-card">
+    <h3><%= pet.name %> <small>(<%= pet.type.name %>, born <%= pet.birthDate %>)</small></h3>
+    <p>
+        <a href="/owners/<%= owner.id %>/pets/<%= pet.id %>/edit">Edit Pet</a> &middot;
+        <a href="/owners/<%= owner.id %>/pets/<%= pet.id %>/visits/new">Add Visit</a>
+    </p>
+    <% if (pet.visits.length > 0) { %>
+    <table>
+        <thead><tr><th>Date</th><th>Description</th></tr></thead>
+        <tbody>
+        <% pet.visits.forEach(function(visit) { %>
+            <tr><td><%= visit.visitDate %></td><td><%= visit.description %></td></tr>
+        <% }); %>
+        </tbody>
+    </table>
+    <% } else { %>
+    <p><em>No visits recorded.</em></p>
+    <% } %>
+</div>
+<% }); %>
+<%- include('../_footer') %>

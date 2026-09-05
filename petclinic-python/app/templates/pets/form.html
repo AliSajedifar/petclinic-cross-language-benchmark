@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1>{{ title }} <small>for {{ owner.full_name }}</small></h1>
+<form class="pc-form" method="post">
+    {{ form.hidden_tag() }}
+
+    {{ form.name.label }}
+    {{ form.name() }}
+    {% for e in form.name.errors %}<div class="errors">{{ e }}</div>{% endfor %}
+
+    {{ form.birth_date.label }}
+    {{ form.birth_date() }}
+    {% for e in form.birth_date.errors %}<div class="errors">{{ e }}</div>{% endfor %}
+
+    {{ form.type_id.label }}
+    {{ form.type_id() }}
+    {% for e in form.type_id.errors %}<div class="errors">{{ e }}</div>{% endfor %}
+
+    <p><button class="btn" type="submit">Save</button></p>
+</form>
+{% endblock %}

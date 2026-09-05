@@ -1,0 +1,340 @@
+mapping:
+  id: controlled-petclinic-core-java
+  version: "v1.0.0"
+  specification: benchmark/specification.yaml
+  contract: benchmark/contract.yaml
+  condition: C0-Core
+  language: Java
+  scored_entity_count: 10
+  canonical_operation_count: 8
+  required_relation_count: 13
+
+entities:
+  - canonical_id: domain.owner
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/owner/Owner.java
+    qualified_or_stable_native_symbol: org.springframework.samples.petclinic.owner.Owner
+    native_carrier_type: class
+    scoring_status: scored
+    fields:
+      - canonical_field: id
+        native_representation: "Owner.getId() inherited from BaseEntity"
+        representation_kind: direct
+      - canonical_field: firstName
+        native_representation: "Owner.getFirstName() inherited from Person"
+        representation_kind: direct
+      - canonical_field: lastName
+        native_representation: "Owner.getLastName() inherited from Person"
+        representation_kind: direct
+      - canonical_field: address
+        native_representation: "Owner.getAddress()"
+        representation_kind: direct
+      - canonical_field: city
+        native_representation: "Owner.getCity()"
+        representation_kind: direct
+      - canonical_field: telephone
+        native_representation: "Owner.getTelephone()"
+        representation_kind: direct
+  - canonical_id: domain.pet
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/owner/Pet.java
+    qualified_or_stable_native_symbol: org.springframework.samples.petclinic.owner.Pet
+    native_carrier_type: class
+    scoring_status: scored
+    fields:
+      - canonical_field: id
+        native_representation: "Pet.getId() inherited from BaseEntity"
+        representation_kind: direct
+      - canonical_field: ownerId
+        native_representation: "Owner.getPets() membership projected to Owner.getId()"
+        representation_kind: relation_projected
+      - canonical_field: name
+        native_representation: "Pet.getName() inherited from NamedEntity"
+        representation_kind: direct
+      - canonical_field: birthDate
+        native_representation: "Pet.getBirthDate()"
+        representation_kind: direct
+      - canonical_field: petTypeId
+        native_representation: "Pet.getType().getId()"
+        representation_kind: relation_projected
+  - canonical_id: domain.pet_type
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/owner/PetType.java
+    qualified_or_stable_native_symbol: org.springframework.samples.petclinic.owner.PetType
+    native_carrier_type: class
+    scoring_status: scored
+    fields:
+      - canonical_field: id
+        native_representation: "PetType.getId() inherited from BaseEntity"
+        representation_kind: direct
+      - canonical_field: name
+        native_representation: "PetType.getName() inherited from NamedEntity"
+        representation_kind: direct
+  - canonical_id: domain.visit
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/owner/Visit.java
+    qualified_or_stable_native_symbol: org.springframework.samples.petclinic.owner.Visit
+    native_carrier_type: class
+    scoring_status: scored
+    fields:
+      - canonical_field: id
+        native_representation: "Visit.getId() inherited from BaseEntity"
+        representation_kind: direct
+      - canonical_field: petId
+        native_representation: "Pet.getVisits() membership projected to Pet.getId()"
+        representation_kind: relation_projected
+      - canonical_field: date
+        native_representation: "Visit.getDate()"
+        representation_kind: direct
+      - canonical_field: description
+        native_representation: "Visit.getDescription()"
+        representation_kind: direct
+  - canonical_id: domain.vet
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/vet/Vet.java
+    qualified_or_stable_native_symbol: org.springframework.samples.petclinic.vet.Vet
+    native_carrier_type: class
+    scoring_status: scored
+    fields:
+      - canonical_field: id
+        native_representation: "Vet.getId() inherited from BaseEntity"
+        representation_kind: direct
+      - canonical_field: firstName
+        native_representation: "Vet.getFirstName() inherited from Person"
+        representation_kind: direct
+      - canonical_field: lastName
+        native_representation: "Vet.getLastName() inherited from Person"
+        representation_kind: direct
+  - canonical_id: domain.specialty
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/vet/Specialty.java
+    qualified_or_stable_native_symbol: org.springframework.samples.petclinic.vet.Specialty
+    native_carrier_type: class
+    scoring_status: scored
+    fields:
+      - canonical_field: id
+        native_representation: "Specialty.getId() inherited from BaseEntity"
+        representation_kind: direct
+      - canonical_field: name
+        native_representation: "Specialty.getName() inherited from NamedEntity"
+        representation_kind: direct
+  - canonical_id: application.owner_service
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/application/OwnerService.java
+    qualified_or_stable_native_symbol: org.springframework.samples.petclinic.application.OwnerService
+    native_carrier_type: class
+    scoring_status: scored
+    fields: []
+  - canonical_id: application.pet_service
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/application/PetService.java
+    qualified_or_stable_native_symbol: org.springframework.samples.petclinic.application.PetService
+    native_carrier_type: class
+    scoring_status: scored
+    fields: []
+  - canonical_id: application.visit_service
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/application/VisitService.java
+    qualified_or_stable_native_symbol: org.springframework.samples.petclinic.application.VisitService
+    native_carrier_type: class
+    scoring_status: scored
+    fields: []
+  - canonical_id: application.vet_service
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/application/VetService.java
+    qualified_or_stable_native_symbol: org.springframework.samples.petclinic.application.VetService
+    native_carrier_type: class
+    scoring_status: scored
+    fields: []
+
+operations:
+  - canonical_id: operation.owner_service.searchOwners
+    canonical_operation_name: searchOwners
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/application/OwnerService.java
+    qualified_or_stable_native_symbol: "org.springframework.samples.petclinic.application.OwnerService#searchOwners(String,int)"
+    native_carrier_type: class
+    scoring_status: scored
+    native_method_name: searchOwners
+    implementation_specific_excluded_helpers:
+      - OwnerRepository.findAll
+      - CanonicalText.foldAscii
+      - PageResult
+      - ServiceResult
+  - canonical_id: operation.owner_service.getOwner
+    canonical_operation_name: getOwner
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/application/OwnerService.java
+    qualified_or_stable_native_symbol: "org.springframework.samples.petclinic.application.OwnerService#getOwner(int)"
+    native_carrier_type: class
+    scoring_status: scored
+    native_method_name: getOwner
+    implementation_specific_excluded_helpers:
+      - OwnerRepository.findById
+      - ServiceResult
+  - canonical_id: operation.owner_service.createOwner
+    canonical_operation_name: createOwner
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/application/OwnerService.java
+    qualified_or_stable_native_symbol: "org.springframework.samples.petclinic.application.OwnerService#createOwner(OwnerInput)"
+    native_carrier_type: class
+    scoring_status: scored
+    native_method_name: createOwner
+    implementation_specific_excluded_helpers:
+      - OwnerService.validate
+      - OwnerService.apply
+      - CanonicalText
+      - OwnerRepository.saveAndFlush
+      - OwnerInput
+      - ServiceResult
+  - canonical_id: operation.owner_service.updateOwner
+    canonical_operation_name: updateOwner
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/application/OwnerService.java
+    qualified_or_stable_native_symbol: "org.springframework.samples.petclinic.application.OwnerService#updateOwner(int,OwnerInput)"
+    native_carrier_type: class
+    scoring_status: scored
+    native_method_name: updateOwner
+    implementation_specific_excluded_helpers:
+      - OwnerService.validate
+      - OwnerService.apply
+      - CanonicalText
+      - OwnerRepository
+      - OwnerInput
+      - ServiceResult
+  - canonical_id: operation.pet_service.createPet
+    canonical_operation_name: createPet
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/application/PetService.java
+    qualified_or_stable_native_symbol: "org.springframework.samples.petclinic.application.PetService#createPet(int,PetInput)"
+    native_carrier_type: class
+    scoring_status: scored
+    native_method_name: createPet
+    implementation_specific_excluded_helpers:
+      - PetService.validate
+      - PetService.hasDuplicate
+      - PetService.apply
+      - CanonicalText
+      - OwnerRepository
+      - PetTypeRepository
+      - PetInput
+      - ServiceResult
+  - canonical_id: operation.pet_service.updatePet
+    canonical_operation_name: updatePet
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/application/PetService.java
+    qualified_or_stable_native_symbol: "org.springframework.samples.petclinic.application.PetService#updatePet(int,int,PetInput)"
+    native_carrier_type: class
+    scoring_status: scored
+    native_method_name: updatePet
+    implementation_specific_excluded_helpers:
+      - PetService.validate
+      - PetService.hasDuplicate
+      - PetService.apply
+      - CanonicalText
+      - OwnerRepository
+      - PetTypeRepository
+      - PetInput
+      - ServiceResult
+  - canonical_id: operation.visit_service.createVisit
+    canonical_operation_name: createVisit
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/application/VisitService.java
+    qualified_or_stable_native_symbol: "org.springframework.samples.petclinic.application.VisitService#createVisit(int,int,VisitInput)"
+    native_carrier_type: class
+    scoring_status: scored
+    native_method_name: createVisit
+    implementation_specific_excluded_helpers:
+      - VisitService.validate
+      - CanonicalText
+      - OwnerRepository
+      - VisitInput
+      - ServiceResult
+  - canonical_id: operation.vet_service.listVets
+    canonical_operation_name: listVets
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/application/VetService.java
+    qualified_or_stable_native_symbol: "org.springframework.samples.petclinic.application.VetService#listVets(int)"
+    native_carrier_type: class
+    scoring_status: scored
+    native_method_name: listVets
+    implementation_specific_excluded_helpers:
+      - VetRepository.findAll
+      - PageResult
+      - ServiceResult
+
+relations:
+  - canonical_id: relation.owner_owns_pet
+    native_representation: "Owner.getPets()"
+  - canonical_id: relation.pet_references_pet_type
+    native_representation: "Pet.getType()"
+  - canonical_id: relation.pet_owns_visit
+    native_representation: "Pet.getVisits()"
+  - canonical_id: relation.vet_relates_specialty
+    native_representation: "Vet.getSpecialties()"
+  - canonical_id: relation.owner_service_uses_owner
+    native_representation: "OwnerService -> OwnerRepository -> Owner"
+  - canonical_id: relation.pet_service_uses_owner
+    native_representation: "PetService -> OwnerRepository -> Owner"
+  - canonical_id: relation.pet_service_uses_pet
+    native_representation: "PetService -> Pet"
+  - canonical_id: relation.pet_service_uses_pet_type
+    native_representation: "PetService -> PetTypeRepository -> PetType"
+  - canonical_id: relation.visit_service_uses_owner
+    native_representation: "VisitService -> OwnerRepository -> Owner"
+  - canonical_id: relation.visit_service_uses_pet
+    native_representation: "VisitService -> Owner.getPet() -> Pet"
+  - canonical_id: relation.visit_service_uses_visit
+    native_representation: "VisitService -> Visit"
+  - canonical_id: relation.vet_service_uses_vet
+    native_representation: "VetService -> VetRepository -> Vet"
+  - canonical_id: relation.vet_service_uses_specialty
+    native_representation: "VetService -> Vet.getSpecialties() -> Specialty"
+
+implementation_specific_excluded_helpers:
+  - qualified_or_stable_native_symbol: org.springframework.samples.petclinic.model.BaseEntity
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/model/BaseEntity.java
+    helper_category: non_scored_trait
+    exclusion_reason: inherited identity implementation trait
+  - qualified_or_stable_native_symbol: org.springframework.samples.petclinic.model.NamedEntity
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java
+    helper_category: non_scored_trait
+    exclusion_reason: inherited naming implementation trait
+  - qualified_or_stable_native_symbol: org.springframework.samples.petclinic.model.Person
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/model/Person.java
+    helper_category: non_scored_trait
+    exclusion_reason: inherited person implementation trait
+  - qualified_or_stable_native_symbol: org.springframework.samples.petclinic.application.ServiceResult
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/application/ServiceResult.java
+    helper_category: result_type
+    exclusion_reason: canonical result transport support
+  - qualified_or_stable_native_symbol: org.springframework.samples.petclinic.application.ResultCategory
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/application/ResultCategory.java
+    helper_category: result_type
+    exclusion_reason: result category enumeration
+  - qualified_or_stable_native_symbol: org.springframework.samples.petclinic.application.PageResult
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/application/PageResult.java
+    helper_category: result_type
+    exclusion_reason: pagination result support
+  - qualified_or_stable_native_symbol: org.springframework.samples.petclinic.application.OwnerInput
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/application/OwnerInput.java
+    helper_category: input_type
+    exclusion_reason: immutable owner operation input
+  - qualified_or_stable_native_symbol: org.springframework.samples.petclinic.application.PetInput
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/application/PetInput.java
+    helper_category: input_type
+    exclusion_reason: immutable pet operation input
+  - qualified_or_stable_native_symbol: org.springframework.samples.petclinic.application.VisitInput
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/application/VisitInput.java
+    helper_category: input_type
+    exclusion_reason: immutable visit operation input
+  - qualified_or_stable_native_symbol: org.springframework.samples.petclinic.application.CanonicalText
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/application/CanonicalText.java
+    helper_category: internal_helper
+    exclusion_reason: ASCII trim fold and phone primitives
+  - qualified_or_stable_native_symbol: org.springframework.samples.petclinic.application.ControlledCoreConfiguration
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic/application/ControlledCoreConfiguration.java
+    helper_category: framework_configuration
+    exclusion_reason: fixed Clock dependency wiring
+  - qualified_or_stable_native_symbol: "OwnerController; PetController; VisitController; VetController"
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic
+    helper_category: controller_and_response_adapter
+    exclusion_reason: HTTP and form translation only
+  - qualified_or_stable_native_symbol: "OwnerRepository; PetTypeRepository; VetRepository"
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic
+    helper_category: repository
+    exclusion_reason: persistence implementation detail
+  - qualified_or_stable_native_symbol: "PetValidator; PetTypeFormatter; Vets"
+    source_relative_file: petclinic-java/src/main/java/org/springframework/samples/petclinic
+    helper_category: framework_adapter_support
+    exclusion_reason: form validation conversion and legacy response support
+  - qualified_or_stable_native_symbol: "schema.sql; data.sql"
+    source_relative_file: petclinic-java/src/main/resources/db/h2
+    helper_category: schema_or_seed_carrier
+    exclusion_reason: controlled persistence fixture support
+  - qualified_or_stable_native_symbol: ControlledCoreContractTests
+    source_relative_file: petclinic-java/src/test/java/org/springframework/samples/petclinic/application/ControlledCoreContractTests.java
+    helper_category: test
+    exclusion_reason: executable conformance evidence

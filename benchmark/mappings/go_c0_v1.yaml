@@ -1,0 +1,343 @@
+mapping:
+  specification: controlled-petclinic-core
+  specification_version: v1.0.0
+  language: Go
+  module_system: Go-modules
+  scored_entity_count: 10
+  canonical_operation_count: 8
+  required_relation_count: 13
+  field_representation_modes: [direct, relation_projected]
+
+scored_entities:
+  - canonical_id: domain.owner
+    canonical_name: Owner
+    kind: domain
+    carrier_kind: struct
+    carrier: Owner
+    source: petclinic-go/internal/models/owner.go
+    source_relative_file: petclinic-go/internal/models/owner.go
+    qualified_or_stable_native_symbol: models.Owner
+    native_carrier_type: struct
+    scoring_status: scored
+    fields:
+      id: {native_representation: Person.BaseEntity.ID, representation_mode: direct}
+      firstName: {native_representation: Person.FirstName, representation_mode: direct}
+      lastName: {native_representation: Person.LastName, representation_mode: direct}
+      address: {native_representation: Address, representation_mode: direct}
+      city: {native_representation: City, representation_mode: direct}
+      telephone: {native_representation: Telephone, representation_mode: direct}
+  - canonical_id: domain.pet
+    canonical_name: Pet
+    kind: domain
+    carrier_kind: struct
+    carrier: Pet
+    source: petclinic-go/internal/models/pet.go
+    source_relative_file: petclinic-go/internal/models/pet.go
+    qualified_or_stable_native_symbol: models.Pet
+    native_carrier_type: struct
+    scoring_status: scored
+    fields:
+      id: {native_representation: NamedEntity.BaseEntity.ID, representation_mode: direct}
+      ownerId: {native_representation: OwnerID, representation_mode: direct}
+      name: {native_representation: NamedEntity.Name, representation_mode: direct}
+      birthDate: {native_representation: BirthDate, representation_mode: direct}
+      petTypeId: {native_representation: TypeID, representation_mode: direct}
+  - canonical_id: domain.pet_type
+    canonical_name: PetType
+    kind: domain
+    carrier_kind: struct
+    carrier: PetType
+    source: petclinic-go/internal/models/types.go
+    source_relative_file: petclinic-go/internal/models/types.go
+    qualified_or_stable_native_symbol: models.PetType
+    native_carrier_type: struct
+    scoring_status: scored
+    fields:
+      id: {native_representation: NamedEntity.BaseEntity.ID, representation_mode: direct}
+      name: {native_representation: NamedEntity.Name, representation_mode: direct}
+  - canonical_id: domain.visit
+    canonical_name: Visit
+    kind: domain
+    carrier_kind: struct
+    carrier: Visit
+    source: petclinic-go/internal/models/visit.go
+    source_relative_file: petclinic-go/internal/models/visit.go
+    qualified_or_stable_native_symbol: models.Visit
+    native_carrier_type: struct
+    scoring_status: scored
+    fields:
+      id: {native_representation: BaseEntity.ID, representation_mode: direct}
+      petId: {native_representation: PetID, representation_mode: direct}
+      date: {native_representation: VisitDate, representation_mode: direct}
+      description: {native_representation: Description, representation_mode: direct}
+  - canonical_id: domain.vet
+    canonical_name: Vet
+    kind: domain
+    carrier_kind: struct
+    carrier: Vet
+    source: petclinic-go/internal/models/vet.go
+    source_relative_file: petclinic-go/internal/models/vet.go
+    qualified_or_stable_native_symbol: models.Vet
+    native_carrier_type: struct
+    scoring_status: scored
+    fields:
+      id: {native_representation: Person.BaseEntity.ID, representation_mode: direct}
+      firstName: {native_representation: Person.FirstName, representation_mode: direct}
+      lastName: {native_representation: Person.LastName, representation_mode: direct}
+  - canonical_id: domain.specialty
+    canonical_name: Specialty
+    kind: domain
+    carrier_kind: struct
+    carrier: Specialty
+    source: petclinic-go/internal/models/types.go
+    source_relative_file: petclinic-go/internal/models/types.go
+    qualified_or_stable_native_symbol: models.Specialty
+    native_carrier_type: struct
+    scoring_status: scored
+    fields:
+      id: {native_representation: NamedEntity.BaseEntity.ID, representation_mode: direct}
+      name: {native_representation: NamedEntity.Name, representation_mode: direct}
+  - canonical_id: application.owner_service
+    canonical_name: OwnerService
+    kind: application_service
+    carrier_kind: struct_with_pointer_receiver_methods
+    carrier: OwnerService
+    source: petclinic-go/internal/services/owner_service.go
+    source_relative_file: petclinic-go/internal/services/owner_service.go
+    qualified_or_stable_native_symbol: services.OwnerService
+    native_carrier_type: struct_with_pointer_receiver_methods
+    scoring_status: scored
+    fields: {}
+  - canonical_id: application.pet_service
+    canonical_name: PetService
+    kind: application_service
+    carrier_kind: struct_with_pointer_receiver_methods
+    carrier: PetService
+    source: petclinic-go/internal/services/pet_service.go
+    source_relative_file: petclinic-go/internal/services/pet_service.go
+    qualified_or_stable_native_symbol: services.PetService
+    native_carrier_type: struct_with_pointer_receiver_methods
+    scoring_status: scored
+    fields: {}
+  - canonical_id: application.visit_service
+    canonical_name: VisitService
+    kind: application_service
+    carrier_kind: struct_with_pointer_receiver_methods
+    carrier: VisitService
+    source: petclinic-go/internal/services/visit_service.go
+    source_relative_file: petclinic-go/internal/services/visit_service.go
+    qualified_or_stable_native_symbol: services.VisitService
+    native_carrier_type: struct_with_pointer_receiver_methods
+    scoring_status: scored
+    fields: {}
+  - canonical_id: application.vet_service
+    canonical_name: VetService
+    kind: application_service
+    carrier_kind: struct_with_pointer_receiver_methods
+    carrier: VetService
+    source: petclinic-go/internal/services/vet_service.go
+    source_relative_file: petclinic-go/internal/services/vet_service.go
+    qualified_or_stable_native_symbol: services.VetService
+    native_carrier_type: struct_with_pointer_receiver_methods
+    scoring_status: scored
+    fields: {}
+
+canonical_operations:
+  - canonical_id: operation.owner_service.searchOwners
+    canonical_operation_name: searchOwners
+    carrier: OwnerService
+    method: SearchOwners
+    source: petclinic-go/internal/services/owner_service.go
+    source_relative_file: petclinic-go/internal/services/owner_service.go
+    qualified_or_stable_native_symbol: "(*services.OwnerService).SearchOwners"
+    native_carrier_type: struct_with_pointer_receiver_methods
+    scoring_status: scored
+    native_method_name: SearchOwners
+    implementation_specific_excluded_helpers:
+      - services.NewOwnerService
+      - services.totalPages
+      - db.FindByLastNameStartingWith
+  - canonical_id: operation.owner_service.getOwner
+    canonical_operation_name: getOwner
+    carrier: OwnerService
+    method: GetOwner
+    source: petclinic-go/internal/services/owner_service.go
+    source_relative_file: petclinic-go/internal/services/owner_service.go
+    qualified_or_stable_native_symbol: "(*services.OwnerService).GetOwner"
+    native_carrier_type: struct_with_pointer_receiver_methods
+    scoring_status: scored
+    native_method_name: GetOwner
+    implementation_specific_excluded_helpers:
+      - services.NewOwnerService
+      - db.FindOwnerByID
+  - canonical_id: operation.owner_service.createOwner
+    canonical_operation_name: createOwner
+    carrier: OwnerService
+    method: CreateOwner
+    source: petclinic-go/internal/services/owner_service.go
+    source_relative_file: petclinic-go/internal/services/owner_service.go
+    qualified_or_stable_native_symbol: "(*services.OwnerService).CreateOwner"
+    native_carrier_type: struct_with_pointer_receiver_methods
+    scoring_status: scored
+    native_method_name: CreateOwner
+    implementation_specific_excluded_helpers:
+      - services.NewOwnerService
+      - services.normalizeOwnerInput
+      - services.trimASCIIWhitespace
+      - services.isASCIIPhone
+      - db.SaveOwner
+  - canonical_id: operation.owner_service.updateOwner
+    canonical_operation_name: updateOwner
+    carrier: OwnerService
+    method: UpdateOwner
+    source: petclinic-go/internal/services/owner_service.go
+    source_relative_file: petclinic-go/internal/services/owner_service.go
+    qualified_or_stable_native_symbol: "(*services.OwnerService).UpdateOwner"
+    native_carrier_type: struct_with_pointer_receiver_methods
+    scoring_status: scored
+    native_method_name: UpdateOwner
+    implementation_specific_excluded_helpers:
+      - services.NewOwnerService
+      - services.normalizeOwnerInput
+      - db.FindOwnerByID
+      - db.SaveOwner
+  - canonical_id: operation.pet_service.createPet
+    canonical_operation_name: createPet
+    carrier: PetService
+    method: CreatePet
+    source: petclinic-go/internal/services/pet_service.go
+    source_relative_file: petclinic-go/internal/services/pet_service.go
+    qualified_or_stable_native_symbol: "(*services.PetService).CreatePet"
+    native_carrier_type: struct_with_pointer_receiver_methods
+    scoring_status: scored
+    native_method_name: CreatePet
+    implementation_specific_excluded_helpers:
+      - services.NewPetService
+      - "(*services.PetService).validatePetInput"
+      - services.duplicatePetName
+      - services.asciiFold
+      - services.isGregorianDate
+      - db.FindOwnerByID
+      - db.FindPetTypeByID
+      - db.SavePet
+  - canonical_id: operation.pet_service.updatePet
+    canonical_operation_name: updatePet
+    carrier: PetService
+    method: UpdatePet
+    source: petclinic-go/internal/services/pet_service.go
+    source_relative_file: petclinic-go/internal/services/pet_service.go
+    qualified_or_stable_native_symbol: "(*services.PetService).UpdatePet"
+    native_carrier_type: struct_with_pointer_receiver_methods
+    scoring_status: scored
+    native_method_name: UpdatePet
+    implementation_specific_excluded_helpers:
+      - services.NewPetService
+      - "(*services.PetService).validatePetInput"
+      - services.duplicatePetName
+      - models.Owner.GetPetByID
+      - db.FindOwnerByID
+      - db.FindPetTypeByID
+      - db.SavePet
+  - canonical_id: operation.visit_service.createVisit
+    canonical_operation_name: createVisit
+    carrier: VisitService
+    method: CreateVisit
+    source: petclinic-go/internal/services/visit_service.go
+    source_relative_file: petclinic-go/internal/services/visit_service.go
+    qualified_or_stable_native_symbol: "(*services.VisitService).CreateVisit"
+    native_carrier_type: struct_with_pointer_receiver_methods
+    scoring_status: scored
+    native_method_name: CreateVisit
+    implementation_specific_excluded_helpers:
+      - services.NewVisitService
+      - services.isGregorianDate
+      - services.trimASCIIWhitespace
+      - models.Owner.GetPetByID
+      - db.FindOwnerByID
+      - db.SaveVisit
+  - canonical_id: operation.vet_service.listVets
+    canonical_operation_name: listVets
+    carrier: VetService
+    method: ListVets
+    source: petclinic-go/internal/services/vet_service.go
+    source_relative_file: petclinic-go/internal/services/vet_service.go
+    qualified_or_stable_native_symbol: "(*services.VetService).ListVets"
+    native_carrier_type: struct_with_pointer_receiver_methods
+    scoring_status: scored
+    native_method_name: ListVets
+    implementation_specific_excluded_helpers:
+      - services.NewVetService
+      - services.orderedSpecialties
+      - services.totalPages
+      - db.FindAllVets
+
+required_relations:
+  - {canonical_id: relation.owner_owns_pet, evidence: "Owner.Pets and Pet.OwnerID"}
+  - {canonical_id: relation.pet_references_pet_type, evidence: "Pet.Type and Pet.TypeID"}
+  - {canonical_id: relation.pet_owns_visit, evidence: "Pet.Visits and Visit.PetID"}
+  - {canonical_id: relation.vet_relates_specialty, evidence: "Vet.Specialties"}
+  - {canonical_id: relation.owner_service_uses_owner, evidence: "OwnerService methods construct or return models.Owner"}
+  - {canonical_id: relation.pet_service_uses_owner, evidence: "PetService resolves models.Owner before both operations"}
+  - {canonical_id: relation.pet_service_uses_pet, evidence: "PetService constructs or resolves models.Pet"}
+  - {canonical_id: relation.pet_service_uses_pet_type, evidence: "PetService resolves models.PetType"}
+  - {canonical_id: relation.visit_service_uses_owner, evidence: "VisitService explicitly resolves models.Owner"}
+  - {canonical_id: relation.visit_service_uses_pet, evidence: "VisitService explicitly resolves owner-scoped models.Pet"}
+  - {canonical_id: relation.visit_service_uses_visit, evidence: "VisitService constructs models.Visit"}
+  - {canonical_id: relation.vet_service_uses_vet, evidence: "VetService returns ordered models.Vet values"}
+  - {canonical_id: relation.vet_service_uses_specialty, evidence: "VetService orders models.Specialty values"}
+
+relationship_identifier_representation:
+  Pet.ownerId: {native_representation: OwnerID, representation_mode: direct}
+  Pet.petTypeId: {native_representation: TypeID, representation_mode: direct}
+  Visit.petId: {native_representation: PetID, representation_mode: direct}
+
+implementation_specific_excluded_helpers:
+  - helper_group: constructors_and_clock
+    qualified_or_stable_native_symbols:
+      - services.NewOwnerService
+      - services.NewPetService
+      - services.NewVisitService
+      - services.NewVetService
+      - services.NewFixedClock
+    scoring_status: excluded
+    reason: dependency wiring and fixed-clock support are not canonical business operations
+  - helper_group: validation_and_projection
+    qualified_or_stable_native_symbols:
+      - services.normalizeOwnerInput
+      - "(*services.PetService).validatePetInput"
+      - services.duplicatePetName
+      - services.trimASCIIWhitespace
+      - services.asciiFold
+      - services.isGregorianDate
+      - services.isASCIIPhone
+      - services.totalPages
+      - services.orderedSpecialties
+      - services.LoadOwnerPet
+    scoring_status: excluded
+    reason: private validation ordering paging and view-query helpers support the mapped operations
+  - helper_group: persistence_http_seed_and_tests
+    source_relative_paths:
+      - petclinic-go/internal/db/
+      - petclinic-go/internal/handlers/
+      - petclinic-go/internal/seed/fixture.go
+      - petclinic-go/cmd/seed/main.go
+      - petclinic-go/main.go
+      - petclinic-go/contract_v1_test.go
+      - petclinic-go/contract_cases_a_test.go
+      - petclinic-go/contract_cases_b_test.go
+    scoring_status: excluded
+    reason: repositories response adapters seed carriers wiring and tests are excluded source categories
+
+unscored_support:
+  - petclinic-go/internal/models/base.go
+  - petclinic-go/internal/services/result.go
+  - petclinic-go/internal/services/clock.go
+  - petclinic-go/internal/services/view_queries.go
+  - petclinic-go/internal/db/
+  - petclinic-go/internal/handlers/
+  - petclinic-go/internal/seed/fixture.go
+  - petclinic-go/cmd/seed/main.go
+  - petclinic-go/main.go
+  - petclinic-go/contract_v1_test.go
+  - petclinic-go/contract_cases_a_test.go
+  - petclinic-go/contract_cases_b_test.go

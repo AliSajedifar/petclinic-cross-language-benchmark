@@ -1,0 +1,15 @@
+<%- include('../_header', { title: 'New Visit' }) %>
+<h1>New Visit <small>for <%= pet.name %> (<%= owner.fullName %>)</small></h1>
+<form class="pc-form" method="post">
+
+    <label for="visit_date">Date</label>
+    <input type="date" id="visit_date" name="visit_date" value="<%= values.visit_date || '' %>">
+    <% (errors.visit_date || []).forEach(function(e) { %><div class="errors"><%= e %></div><% }); %>
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description"><%= values.description || '' %></textarea>
+    <% (errors.description || []).forEach(function(e) { %><div class="errors"><%= e %></div><% }); %>
+
+    <p><button class="btn" type="submit">Add Visit</button></p>
+</form>
+<%- include('../_footer') %>

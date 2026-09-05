@@ -1,0 +1,259 @@
+mapping:
+  mapping_version: v1.0.0
+  specification_id: controlled-petclinic-core
+  specification_version: v1.0.0
+  language: JavaScript-CommonJS
+  module_system: CommonJS
+  entity_mapping_count: 10
+  operation_mapping_count: 8
+  relation_mapping_count: 13
+  allowed_field_representation_kinds: [direct, relation_projected]
+
+entity_mappings:
+  - canonical_id: domain.owner
+    source_relative_file: petclinic-js/src/models/Owner.js
+    qualified_or_stable_native_symbol: Owner
+    native_carrier_type: class
+    scoring_status: scored
+    fields:
+      - {canonical_field_name: id, native_representation: id, representation_kind: direct}
+      - {canonical_field_name: firstName, native_representation: firstName, representation_kind: direct}
+      - {canonical_field_name: lastName, native_representation: lastName, representation_kind: direct}
+      - {canonical_field_name: address, native_representation: address, representation_kind: direct}
+      - {canonical_field_name: city, native_representation: city, representation_kind: direct}
+      - {canonical_field_name: telephone, native_representation: telephone, representation_kind: direct}
+
+  - canonical_id: domain.pet
+    source_relative_file: petclinic-js/src/models/Pet.js
+    qualified_or_stable_native_symbol: Pet
+    native_carrier_type: class
+    scoring_status: scored
+    fields:
+      - {canonical_field_name: id, native_representation: id, representation_kind: direct}
+      - {canonical_field_name: ownerId, native_representation: ownerId, representation_kind: direct}
+      - {canonical_field_name: name, native_representation: name, representation_kind: direct}
+      - {canonical_field_name: birthDate, native_representation: birthDate, representation_kind: direct}
+      - {canonical_field_name: petTypeId, native_representation: typeId, representation_kind: direct}
+
+  - canonical_id: domain.pet_type
+    source_relative_file: petclinic-js/src/models/PetType.js
+    qualified_or_stable_native_symbol: PetType
+    native_carrier_type: class
+    scoring_status: scored
+    fields:
+      - {canonical_field_name: id, native_representation: id, representation_kind: direct}
+      - {canonical_field_name: name, native_representation: name, representation_kind: direct}
+
+  - canonical_id: domain.visit
+    source_relative_file: petclinic-js/src/models/Visit.js
+    qualified_or_stable_native_symbol: Visit
+    native_carrier_type: class
+    scoring_status: scored
+    fields:
+      - {canonical_field_name: id, native_representation: id, representation_kind: direct}
+      - {canonical_field_name: petId, native_representation: petId, representation_kind: direct}
+      - {canonical_field_name: date, native_representation: visitDate, representation_kind: direct}
+      - {canonical_field_name: description, native_representation: description, representation_kind: direct}
+
+  - canonical_id: domain.vet
+    source_relative_file: petclinic-js/src/models/Vet.js
+    qualified_or_stable_native_symbol: Vet
+    native_carrier_type: class
+    scoring_status: scored
+    fields:
+      - {canonical_field_name: id, native_representation: id, representation_kind: direct}
+      - {canonical_field_name: firstName, native_representation: firstName, representation_kind: direct}
+      - {canonical_field_name: lastName, native_representation: lastName, representation_kind: direct}
+
+  - canonical_id: domain.specialty
+    source_relative_file: petclinic-js/src/models/Specialty.js
+    qualified_or_stable_native_symbol: Specialty
+    native_carrier_type: class
+    scoring_status: scored
+    fields:
+      - {canonical_field_name: id, native_representation: id, representation_kind: direct}
+      - {canonical_field_name: name, native_representation: name, representation_kind: direct}
+
+  - canonical_id: application.owner_service
+    source_relative_file: petclinic-js/src/services/OwnerService.js
+    qualified_or_stable_native_symbol: OwnerService
+    native_carrier_type: class
+    scoring_status: scored
+    fields: []
+    field_mapping_note: canonical application-service carrier defines no data fields
+
+  - canonical_id: application.pet_service
+    source_relative_file: petclinic-js/src/services/PetService.js
+    qualified_or_stable_native_symbol: PetService
+    native_carrier_type: class
+    scoring_status: scored
+    fields: []
+    field_mapping_note: canonical application-service carrier defines no data fields
+
+  - canonical_id: application.visit_service
+    source_relative_file: petclinic-js/src/services/VisitService.js
+    qualified_or_stable_native_symbol: VisitService
+    native_carrier_type: class
+    scoring_status: scored
+    fields: []
+    field_mapping_note: canonical application-service carrier defines no data fields
+
+  - canonical_id: application.vet_service
+    source_relative_file: petclinic-js/src/services/VetService.js
+    qualified_or_stable_native_symbol: VetService
+    native_carrier_type: class
+    scoring_status: scored
+    fields: []
+    field_mapping_note: canonical application-service carrier defines no data fields
+
+operation_mappings:
+  - canonical_id: operation.owner_service.searchOwners
+    canonical_operation_name: searchOwners
+    source_relative_file: petclinic-js/src/services/OwnerService.js
+    qualified_or_stable_native_symbol: OwnerService.prototype.searchOwners
+    native_carrier_type: class_instance_method
+    scoring_status: scored
+    native_method_name: searchOwners
+    implementation_specific_excluded_helpers: [compareOwners, compareText, asciiFold, isPositiveInteger, ServiceResult, store.listOwners]
+
+  - canonical_id: operation.owner_service.getOwner
+    canonical_operation_name: getOwner
+    source_relative_file: petclinic-js/src/services/OwnerService.js
+    qualified_or_stable_native_symbol: OwnerService.prototype.getOwner
+    native_carrier_type: class_instance_method
+    scoring_status: scored
+    native_method_name: getOwner
+    implementation_specific_excluded_helpers: [ServiceResult, store.findOwner]
+
+  - canonical_id: operation.owner_service.createOwner
+    canonical_operation_name: createOwner
+    source_relative_file: petclinic-js/src/services/OwnerService.js
+    qualified_or_stable_native_symbol: OwnerService.prototype.createOwner
+    native_carrier_type: class_instance_method
+    scoring_status: scored
+    native_method_name: createOwner
+    implementation_specific_excluded_helpers: [normalizeOwnerInput, ServiceResult, store.atomic, store.insertOwner]
+
+  - canonical_id: operation.owner_service.updateOwner
+    canonical_operation_name: updateOwner
+    source_relative_file: petclinic-js/src/services/OwnerService.js
+    qualified_or_stable_native_symbol: OwnerService.prototype.updateOwner
+    native_carrier_type: class_instance_method
+    scoring_status: scored
+    native_method_name: updateOwner
+    implementation_specific_excluded_helpers: [normalizeOwnerInput, ServiceResult, store.findOwner, store.atomic, store.updateOwner]
+
+  - canonical_id: operation.pet_service.createPet
+    canonical_operation_name: createPet
+    source_relative_file: petclinic-js/src/services/PetService.js
+    qualified_or_stable_native_symbol: PetService.prototype.createPet
+    native_carrier_type: class_instance_method
+    scoring_status: scored
+    native_method_name: createPet
+    implementation_specific_excluded_helpers: [normalizePetInput, asciiFold, ServiceResult, store.findOwner, store.findPetType, store.listPetsForOwner, store.atomic, store.insertPet]
+
+  - canonical_id: operation.pet_service.updatePet
+    canonical_operation_name: updatePet
+    source_relative_file: petclinic-js/src/services/PetService.js
+    qualified_or_stable_native_symbol: PetService.prototype.updatePet
+    native_carrier_type: class_instance_method
+    scoring_status: scored
+    native_method_name: updatePet
+    implementation_specific_excluded_helpers: [normalizePetInput, asciiFold, ServiceResult, store.findOwner, store.findPetForOwner, store.findPetType, store.listPetsForOwner, store.atomic, store.updatePet]
+
+  - canonical_id: operation.visit_service.createVisit
+    canonical_operation_name: createVisit
+    source_relative_file: petclinic-js/src/services/VisitService.js
+    qualified_or_stable_native_symbol: VisitService.prototype.createVisit
+    native_carrier_type: class_instance_method
+    scoring_status: scored
+    native_method_name: createVisit
+    implementation_specific_excluded_helpers: [normalizeVisitInput, ServiceResult, store.findOwner, store.findPetForOwner, store.atomic, store.insertVisit]
+
+  - canonical_id: operation.vet_service.listVets
+    canonical_operation_name: listVets
+    source_relative_file: petclinic-js/src/services/VetService.js
+    qualified_or_stable_native_symbol: VetService.prototype.listVets
+    native_carrier_type: class_instance_method
+    scoring_status: scored
+    native_method_name: listVets
+    implementation_specific_excluded_helpers: [compareVets, compareSpecialties, compareText, isPositiveInteger, ServiceResult, store.listVets]
+
+relation_mappings:
+  - canonical_id: relation.owner_owns_pet
+    from_canonical_id: domain.owner
+    to_canonical_id: domain.pet
+    native_evidence: Owner.pets with Pet.ownerId
+    mapping_status: mapped
+  - canonical_id: relation.pet_references_pet_type
+    from_canonical_id: domain.pet
+    to_canonical_id: domain.pet_type
+    native_evidence: Pet.type with direct Pet.typeId identifier
+    mapping_status: mapped
+  - canonical_id: relation.pet_owns_visit
+    from_canonical_id: domain.pet
+    to_canonical_id: domain.visit
+    native_evidence: Pet.visits with Visit.petId
+    mapping_status: mapped
+  - canonical_id: relation.vet_relates_specialty
+    from_canonical_id: domain.vet
+    to_canonical_id: domain.specialty
+    native_evidence: Vet.specialties populated from vet_specialties
+    mapping_status: mapped
+  - canonical_id: relation.owner_service_uses_owner
+    from_canonical_id: application.owner_service
+    to_canonical_id: domain.owner
+    native_evidence: OwnerService statically requires and constructs Owner
+    mapping_status: mapped
+  - canonical_id: relation.pet_service_uses_owner
+    from_canonical_id: application.pet_service
+    to_canonical_id: domain.owner
+    native_evidence: PetService statically requires Owner and resolves it through the store
+    mapping_status: mapped
+  - canonical_id: relation.pet_service_uses_pet
+    from_canonical_id: application.pet_service
+    to_canonical_id: domain.pet
+    native_evidence: PetService statically requires creates and resolves Pet
+    mapping_status: mapped
+  - canonical_id: relation.pet_service_uses_pet_type
+    from_canonical_id: application.pet_service
+    to_canonical_id: domain.pet_type
+    native_evidence: PetService statically requires and resolves PetType
+    mapping_status: mapped
+  - canonical_id: relation.visit_service_uses_owner
+    from_canonical_id: application.visit_service
+    to_canonical_id: domain.owner
+    native_evidence: VisitService statically requires and resolves Owner
+    mapping_status: mapped
+  - canonical_id: relation.visit_service_uses_pet
+    from_canonical_id: application.visit_service
+    to_canonical_id: domain.pet
+    native_evidence: VisitService statically requires and resolves owner-scoped Pet
+    mapping_status: mapped
+  - canonical_id: relation.visit_service_uses_visit
+    from_canonical_id: application.visit_service
+    to_canonical_id: domain.visit
+    native_evidence: VisitService statically requires constructs and persists Visit
+    mapping_status: mapped
+  - canonical_id: relation.vet_service_uses_vet
+    from_canonical_id: application.vet_service
+    to_canonical_id: domain.vet
+    native_evidence: VetService statically requires and returns Vet values
+    mapping_status: mapped
+  - canonical_id: relation.vet_service_uses_specialty
+    from_canonical_id: application.vet_service
+    to_canonical_id: domain.specialty
+    native_evidence: VetService statically requires and orders Specialty values
+    mapping_status: mapped
+
+implementation_specific_excluded_helpers:
+  - {source_relative_file: petclinic-js/src/models/base.js, qualified_or_stable_native_symbol: "Empty|mixBaseEntity|mixNamedEntity|mixPerson", native_carrier_type: trait_mixins, scoring_status: excluded, role: non-scored BaseEntity NamedEntity and Person traits}
+  - {source_relative_file: petclinic-js/src/services/ServiceResult.js, qualified_or_stable_native_symbol: ServiceResult, native_carrier_type: result_support_class, scoring_status: excluded, role: canonical result-category transport}
+  - {source_relative_file: petclinic-js/src/validators.js, qualified_or_stable_native_symbol: exported_validation_functions, native_carrier_type: helper_functions, scoring_status: excluded, role: normalization date parsing and validation support}
+  - {source_relative_file: petclinic-js/src/persistence/SqliteStore.js, qualified_or_stable_native_symbol: SqliteStore, native_carrier_type: persistence_adapter_class, scoring_status: excluded, role: database access and atomic transaction support}
+  - {source_relative_file: petclinic-js/src/routes/owners.js, qualified_or_stable_native_symbol: named_owner_adapter_functions, native_carrier_type: route_adapter_functions, scoring_status: excluded, role: HTTP and form adaptation}
+  - {source_relative_file: petclinic-js/src/routes/vets.js, qualified_or_stable_native_symbol: named_vet_adapter_functions, native_carrier_type: route_adapter_functions, scoring_status: excluded, role: HTTP and JSON adaptation}
+  - {source_relative_file: petclinic-js/src/http/viewData.js, qualified_or_stable_native_symbol: loadOwnerPet, native_carrier_type: view_query_helper_function, scoring_status: excluded, role: non-disclosing owner-scoped form data lookup}
+  - {source_relative_file: petclinic-js/src/seedFixture.js, qualified_or_stable_native_symbol: module.exports, native_carrier_type: seed_data_carrier, scoring_status: excluded, role: frozen fixture rows and relations}
+  - {source_relative_file: petclinic-js/seed.js, qualified_or_stable_native_symbol: resetDatabase, native_carrier_type: seed_runner_function, scoring_status: excluded, role: atomic reset adapter}
+  - {source_relative_file: petclinic-js/tests/contract_c0.test.js, qualified_or_stable_native_symbol: cases, native_carrier_type: table_driven_test_data, scoring_status: excluded, role: executable contract assertions}

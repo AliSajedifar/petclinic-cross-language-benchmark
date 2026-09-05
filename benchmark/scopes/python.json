@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0.0",
+  "language": "python",
+  "files": [
+    {
+      "relative_path": "petclinic-python/app/__init__.py",
+      "sha256": "1ecd8841ad3256eb57823fbbea7cb4213ac1a4c68b06448cbda30001f62bbfd3",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "python",
+      "inclusion_reason": "Package root, configuration application and ORM initialization/schema creation.",
+      "content_boundaries_if_needed": "Analyze imports and create_app configuration/ORM wiring. Blueprint registrations, error handlers and template strings are outside the bounded business-source analysis; do not recursively include route/template modules."
+    },
+    {
+      "relative_path": "petclinic-python/app/clock.py",
+      "sha256": "9f1f985c0ae28ec71dd534fc85c4287dcaf1ce5d55d64149d751b2487c3fd2f8",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "python",
+      "inclusion_reason": "Default/injected clock referenced by service constructors and configuration.",
+      "content_boundaries_if_needed": "Keep clock declaration unchanged. Constant fixture/condition values are not automatically eligible downstream features."
+    },
+    {
+      "relative_path": "petclinic-python/app/config.py",
+      "sha256": "30659ba68eebc7297092114f64c673585ce5df27f31eab5e2de0212563d100d0",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "python",
+      "inclusion_reason": "Selected startup-profile interpretation and inherited configuration declarations.",
+      "content_boundaries_if_needed": "Config and ControlledC0Config provide context. TestConfig is test-only content within the intact file; its settings are outside the selected source interpretation. Preserve all bytes."
+    },
+    {
+      "relative_path": "petclinic-python/app/extensions.py",
+      "sha256": "8f41fc8b35247041492c3c43d83f6e1a23d3e90c33239514ac2fb46510ea17d4",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "python",
+      "inclusion_reason": "ORM object construction resolves model declarations and application initialization.",
+      "content_boundaries_if_needed": "db and its import provide ORM context; csrf is adjacent infrastructure in the intact file and supplies no business carrier."
+    },
+    {
+      "relative_path": "petclinic-python/app/models.py",
+      "sha256": "c4d54f1827c371de1e57b42645e05c7c712574f03a0f3e7a2fa12d3064739dc4",
+      "file_role": "CARRIER_FILE",
+      "language": "python",
+      "inclusion_reason": "Domain model declarations and their ORM relations.",
+      "content_boundaries_if_needed": "Keep the entire module. BaseEntity, NamedEntity, Person and vet_specialties are resolution context within this mixed file; do not split, flatten or erase them. Preserve ORM metadata and original comments/docstrings; those text channels need separate exposure controls."
+    },
+    {
+      "relative_path": "petclinic-python/app/services/__init__.py",
+      "sha256": "74a1c88b9d2fa49b5463dc241e88b530db090c3b23dd915dceb553e00142fbc7",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "python",
+      "inclusion_reason": "Package exports resolve public service imports.",
+      "content_boundaries_if_needed": "Re-export declarations are context, not additional carrier declarations."
+    },
+    {
+      "relative_path": "petclinic-python/app/services/inputs.py",
+      "sha256": "c2be64a783d7bf545bece56e423b094c31fccfad93885b8a5d24a9717d8986b1",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "python",
+      "inclusion_reason": "Native input types and field adaptation helpers referenced by services.",
+      "content_boundaries_if_needed": "All declarations are context; key names are executable input adaptation, not evaluator labels."
+    },
+    {
+      "relative_path": "petclinic-python/app/services/owner_service.py",
+      "sha256": "c88e033e43d60104b4585ab8f9fc194ec5a8cb3ce1d469957422ace5179b26bd",
+      "file_role": "CARRIER_FILE",
+      "language": "python",
+      "inclusion_reason": "Owner application logic and native methods.",
+      "content_boundaries_if_needed": "Keep class, constructor, private validation helper, imports and constants intact; inclusion does not assign a uniform role to every declaration."
+    },
+    {
+      "relative_path": "petclinic-python/app/services/pet_service.py",
+      "sha256": "78ce67c5987e249b1ba165332e69cfab7bd44be1c5a2d704cd9289897d3fa04d",
+      "file_role": "CARRIER_FILE",
+      "language": "python",
+      "inclusion_reason": "Pet application logic and native methods.",
+      "content_boundaries_if_needed": "Keep class and all private helpers, including adapter-oriented _get_owned_pet, intact; actual call sites determine dependency attribution."
+    },
+    {
+      "relative_path": "petclinic-python/app/services/result.py",
+      "sha256": "215e1d3d1709563f79443120d8b13b008561f882dfc069fbe27414eb82423ec7",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "python",
+      "inclusion_reason": "Result, page and view types used by service return construction.",
+      "content_boundaries_if_needed": "Retain dataclass decorators and type annotations, including nested view membership."
+    },
+    {
+      "relative_path": "petclinic-python/app/services/validation.py",
+      "sha256": "17c9211a88adce6b3bea0f29d6bb8c6195ff23c581aaa1c54f3c701c6e280dc0",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "python",
+      "inclusion_reason": "Directly called shared validation and normalization helpers.",
+      "content_boundaries_if_needed": "Retain full helper declarations and constants; dependencies belong to their actual callers."
+    },
+    {
+      "relative_path": "petclinic-python/app/services/vet_service.py",
+      "sha256": "5ca552c0ef6db65aa5e5ded3ede7916073e3dcfe9ce78888a937103700a68905",
+      "file_role": "CARRIER_FILE",
+      "language": "python",
+      "inclusion_reason": "Vet application logic, ordering and result construction.",
+      "content_boundaries_if_needed": "Keep imports, constructor and complete result-projection logic."
+    },
+    {
+      "relative_path": "petclinic-python/app/services/visit_service.py",
+      "sha256": "574f579697add35f579af7be309cc1ff3acee76255a8753b3f461494ceeed530",
+      "file_role": "CARRIER_FILE",
+      "language": "python",
+      "inclusion_reason": "Visit application logic and native methods.",
+      "content_boundaries_if_needed": "Keep membership helper, constructor and imports; preserve helper call ownership."
+    },
+    {
+      "relative_path": "petclinic-python/requirements.txt",
+      "sha256": "cbe95108c874252dbf02fcfc96b40134df297ee4bb14454704f6d7838657c0e9",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "python",
+      "inclusion_reason": "Existing manifest identifies external Flask and ORM dependencies without inspecting vendor source.",
+      "content_boundaries_if_needed": "Dependency names/versions only; do not download libraries. Test dependency entry does not include tests in analysis."
+    },
+    {
+      "relative_path": "petclinic-python/run.py",
+      "sha256": "6ac1e980da2ef60bcc3901416e221ea5082142579bda562406d6c9f8cf08619f",
+      "file_role": "EXCLUDED",
+      "language": "python",
+      "inclusion_reason": "Default development runner is outside the explicitly selected startup configuration.",
+      "content_boundaries_if_needed": "Entire file excluded from parser delivery; no edits."
+    }
+  ],
+  "exclusion_policy": [
+    "Only listed CARRIER_FILE and RESOLUTION_CONTEXT files are delivered, with original bytes; role is per declaration/content boundary, not blanket file scoring.",
+    "Exclude petclinic-python/tests/**, seed.py, data/**, templates/**, static/**, README and documentation; no expected rows or test values enter source features.",
+    "Exclude petclinic-python/app/routes/** and app/forms.py from this bounded service/model slice; route imports retained in the package initializer do not cause recursive expansion.",
+    "Exclude audit/correction evidence, correspondence artifacts, evaluator references and generated analysis output from parser delivery.",
+    "Exclude dependency trees, virtual environments, caches, databases and build output; existing requirements.txt identifies dependencies without recursively inspecting them.",
+    "Keep original comments, strings, docstrings, annotations and configuration in included files. Parser availability does not imply permission to export every content channel to a later method."
+  ],
+  "context_required": []
+}

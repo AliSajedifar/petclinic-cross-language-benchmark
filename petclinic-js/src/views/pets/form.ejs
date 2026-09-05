@@ -1,0 +1,23 @@
+<%- include('../_header', { title: title }) %>
+<h1><%= title %> <small>for <%= owner.fullName %></small></h1>
+<form class="pc-form" method="post">
+
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" value="<%= values.name || '' %>">
+    <% (errors.name || []).forEach(function(e) { %><div class="errors"><%= e %></div><% }); %>
+
+    <label for="birth_date">Birth Date</label>
+    <input type="date" id="birth_date" name="birth_date" value="<%= values.birth_date || '' %>">
+    <% (errors.birth_date || []).forEach(function(e) { %><div class="errors"><%= e %></div><% }); %>
+
+    <label for="type_id">Type</label>
+    <select id="type_id" name="type_id">
+        <% petTypes.forEach(function(t) { %>
+            <option value="<%= t.id %>" <%= String(values.type_id) === String(t.id) ? 'selected' : '' %>><%= t.name %></option>
+        <% }); %>
+    </select>
+    <% (errors.type_id || []).forEach(function(e) { %><div class="errors"><%= e %></div><% }); %>
+
+    <p><button class="btn" type="submit">Save</button></p>
+</form>
+<%- include('../_footer') %>

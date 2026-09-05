@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0.0",
+  "language": "javascript",
+  "files": [
+    {
+      "relative_path": "petclinic-js/package.json",
+      "sha256": "5169b56bd5032f6f506054bc92958aa7fec2e86fadf307ad8122ea48f346b4ce",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "javascript",
+      "inclusion_reason": "Existing module-system and external dependency declarations identify CommonJS and SQLite adapter context.",
+      "content_boundaries_if_needed": "Use type and dependency declarations only; scripts, description, devDependencies and package branding are outside structural evidence. Do not execute scripts or inspect dependency source."
+    },
+    {
+      "relative_path": "petclinic-js/src/app.js",
+      "sha256": "640bc4444f6f8c4cc93db4902b0bbc33a4cff9cf8cf2b23f43a78df27f2574ac",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "javascript",
+      "inclusion_reason": "Concrete service/store/clock constructor wiring resolves injected receiver methods for the selected native application.",
+      "content_boundaries_if_needed": "Preserve bytes; analyze database import line 5, constructor imports lines 15-20, and wiring lines 22-31 only. HTTP routes, middleware, sessions, rendering and error handlers are outside this boundary; do not follow their imports."
+    },
+    {
+      "relative_path": "petclinic-js/src/db.js",
+      "sha256": "77d5f95e58138a18d5f7db28584a0d2f15c1239a135eaf85e04a6dc0c36fd320",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "javascript",
+      "inclusion_reason": "CommonJS database export, SQLite initialization and SQL schema declarations referenced by model fallbacks and injected store.",
+      "content_boundaries_if_needed": "Read-only analysis; never execute initialization. Preserve bytes. Use imports/export, database selection, foreign-key pragma, and schema declarations at lines 1-14 and 16-70; commentary remains source text rather than relational evidence."
+    },
+    {
+      "relative_path": "petclinic-js/src/models/Owner.js",
+      "sha256": "b1cffc4fb4bad5f4844578ba022c91664d409c200fd332d0fee8b7185d733905",
+      "file_role": "CARRIER_FILE",
+      "language": "javascript",
+      "inclusion_reason": "Named model declaration, direct constructor fields, CommonJS imports, and model-owned persistence or relation operations.",
+      "content_boundaries_if_needed": "Keep original file intact. Class members retain their native ownership; any module-level databaseFor helper remains separately owned. Preserve comments, SQL strings, lazy getters, and exports."
+    },
+    {
+      "relative_path": "petclinic-js/src/models/Pet.js",
+      "sha256": "604a026b2e97b36a918924bcb86eed50ac08a00ab733766f7925c5c50f2bc943",
+      "file_role": "CARRIER_FILE",
+      "language": "javascript",
+      "inclusion_reason": "Named model declaration, direct constructor fields, CommonJS imports, and model-owned persistence or relation operations.",
+      "content_boundaries_if_needed": "Keep original file intact. Class members retain their native ownership; any module-level databaseFor helper remains separately owned. Preserve comments, SQL strings, lazy getters, and exports."
+    },
+    {
+      "relative_path": "petclinic-js/src/models/PetType.js",
+      "sha256": "09a3e2aefa74ae434a7928148b38750a13a6e04116f61e93fc7cc3e95baac0d1",
+      "file_role": "CARRIER_FILE",
+      "language": "javascript",
+      "inclusion_reason": "Named model declaration, direct constructor fields, CommonJS imports, and model-owned persistence or relation operations.",
+      "content_boundaries_if_needed": "Keep original file intact. Class members retain their native ownership; any module-level databaseFor helper remains separately owned. Preserve comments, SQL strings, lazy getters, and exports."
+    },
+    {
+      "relative_path": "petclinic-js/src/models/Specialty.js",
+      "sha256": "c2c957a10416faee1068687ffd7873f3558886d0189604ceb3b855fbf78d9bcc",
+      "file_role": "CARRIER_FILE",
+      "language": "javascript",
+      "inclusion_reason": "Named model declaration, direct constructor fields, CommonJS imports, and model-owned persistence or relation operations.",
+      "content_boundaries_if_needed": "Keep original file intact. Class members retain their native ownership; any module-level databaseFor helper remains separately owned. Preserve comments, SQL strings, lazy getters, and exports."
+    },
+    {
+      "relative_path": "petclinic-js/src/models/Vet.js",
+      "sha256": "133bb7cf775bfb8cd65da5c8ca332fe4754fa280f853e609ef242c3c99b761f9",
+      "file_role": "CARRIER_FILE",
+      "language": "javascript",
+      "inclusion_reason": "Named model declaration, direct constructor fields, CommonJS imports, and model-owned persistence or relation operations.",
+      "content_boundaries_if_needed": "Keep original file intact. Class members retain their native ownership; any module-level databaseFor helper remains separately owned. Preserve comments, SQL strings, lazy getters, and exports."
+    },
+    {
+      "relative_path": "petclinic-js/src/models/Visit.js",
+      "sha256": "444d65fd93ece7d5e265ba7d641dd11a8f51280be1a5183f576d29bb7f8026da",
+      "file_role": "CARRIER_FILE",
+      "language": "javascript",
+      "inclusion_reason": "Named model declaration, direct constructor fields, CommonJS imports, and model-owned persistence or relation operations.",
+      "content_boundaries_if_needed": "Keep original file intact. Class members retain their native ownership; any module-level databaseFor helper remains separately owned. Preserve comments, SQL strings, lazy getters, and exports."
+    },
+    {
+      "relative_path": "petclinic-js/src/models/base.js",
+      "sha256": "d7f0cd7ae87641295dc5384acfb29b1360c881b3c8aed13a598e58b16e04e7ec",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "javascript",
+      "inclusion_reason": "Explicit mixin factory inheritance expressions and original isNew, toString, and fullName member declarations.",
+      "content_boundaries_if_needed": "Preserve the entire module. Empty and the classes returned by mixBaseEntity, mixNamedEntity, and mixPerson are separate support declarations. Comments do not establish inheritance or fields."
+    },
+    {
+      "relative_path": "petclinic-js/src/persistence/SqliteStore.js",
+      "sha256": "89bac5ec6a61b98aa01a1cc11b472f36f61a846b5df9dbe4637a62fdbddce540",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "javascript",
+      "inclusion_reason": "Concrete injected persistence adapter methods, target model construction, SQL queries, and transaction callback signature.",
+      "content_boundaries_if_needed": "Preserve entire adapter with SQL strings and imports; native ownership remains SqliteStore rather than every caller."
+    },
+    {
+      "relative_path": "petclinic-js/src/services/OwnerService.js",
+      "sha256": "60b7628173f0f61c44847384187ce0f4a9b210a1a140ff06218443a4dcf95db6",
+      "file_role": "CARRIER_FILE",
+      "language": "javascript",
+      "inclusion_reason": "Named service declaration with explicit methods, imports, injected members, and calls.",
+      "content_boundaries_if_needed": "Keep original file intact. Module-level constants and comparator functions retain separate declaration ownership; their calls remain available for resolution."
+    },
+    {
+      "relative_path": "petclinic-js/src/services/PetService.js",
+      "sha256": "f1f4f10cc401e4ef02278ac749728fa9496ffd3de2316e17f7cb540764b568d6",
+      "file_role": "CARRIER_FILE",
+      "language": "javascript",
+      "inclusion_reason": "Named service declaration with explicit methods, imports, injected members, and calls.",
+      "content_boundaries_if_needed": "Keep original file intact. Module-level constants and comparator functions retain separate declaration ownership; their calls remain available for resolution."
+    },
+    {
+      "relative_path": "petclinic-js/src/services/ServiceResult.js",
+      "sha256": "2b6907a66dc6036d82c23154e21f401f6b65cb888c541eec796f69c9289d101b",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "javascript",
+      "inclusion_reason": "Explicit result class and called result factory signatures.",
+      "content_boundaries_if_needed": "Preserve entire class, module constants, and exports; result transport is separate support context."
+    },
+    {
+      "relative_path": "petclinic-js/src/services/VetService.js",
+      "sha256": "479c323bc2e7cbea50bec60859162fa60e3c01a4d8d45dbc076da7ef8af2c82b",
+      "file_role": "CARRIER_FILE",
+      "language": "javascript",
+      "inclusion_reason": "Named service declaration with explicit methods, imports, injected members, and calls.",
+      "content_boundaries_if_needed": "Keep original file intact. Module-level constants and comparator functions retain separate declaration ownership; their calls remain available for resolution."
+    },
+    {
+      "relative_path": "petclinic-js/src/services/VisitService.js",
+      "sha256": "ca42891c360aebd92dcabdacf1196387314717787fa56335b7c959f048598f57",
+      "file_role": "CARRIER_FILE",
+      "language": "javascript",
+      "inclusion_reason": "Named service declaration with explicit methods, imports, injected members, and calls.",
+      "content_boundaries_if_needed": "Keep original file intact. Module-level constants and comparator functions retain separate declaration ownership; their calls remain available for resolution."
+    },
+    {
+      "relative_path": "petclinic-js/src/validators.js",
+      "sha256": "40524fd279eafb09699ab5837984aae779d7e06d540b2c2242dbd880fbe5c064",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "javascript",
+      "inclusion_reason": "Called normalization, integer/date validation, ASCII comparison, and clock helper declarations.",
+      "content_boundaries_if_needed": "Preserve full helper bodies, executable regular expressions, exports, and strings; retain each function as its original owner."
+    }
+  ],
+  "exclusion_policy": [
+    "Only listed original files and stated content boundaries are analysis inputs; retain original bytes without rewriting or stripping comments.",
+    "Exclude tests, fixture rows and seed data/programs, documentation, templates/assets, unrelated HTTP adapters and infrastructure, review/correction artifacts, mappings, annotation files, caches, generated output, and dependency trees.",
+    "If a retained file contains fixture or seed values, those values remain excluded as evidence; declarations do not inherit fixture expectations.",
+    "Resolve external package names from existing manifest metadata only; never recursively read vendor source or run subject code.",
+    "A file role does not assign the same role to every symbol; declarations and dependency edges retain their original owners."
+  ],
+  "context_required": []
+}

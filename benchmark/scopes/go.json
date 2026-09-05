@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0.0",
+  "language": "go",
+  "files": [
+    {
+      "relative_path": "petclinic-go/go.mod",
+      "sha256": "1e5ddaca39bb6d32a7d9ddfcd499505e28be02ebd9e7abcf04ab7cf4978e8f69",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "go",
+      "inclusion_reason": "Directly required embedding, helper, input/result, repository signature, schema/driver, or dependency-manifest context.",
+      "content_boundaries_if_needed": "Module name and existing dependency version identify imports only; external library source is not inspected."
+    },
+    {
+      "relative_path": "petclinic-go/internal/db/db.go",
+      "sha256": "ec355480b2e14adec26ee1c027961d60528b2e483267622fa0f01cb11dd2ac71",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "go",
+      "inclusion_reason": "Directly required embedding, helper, input/result, repository signature, schema/driver, or dependency-manifest context.",
+      "content_boundaries_if_needed": "Keep schema string and Open driver/schema application for resolution; DB plumbing and ordinary comments are unscored. SQL declarations retain structural meaning."
+    },
+    {
+      "relative_path": "petclinic-go/internal/db/owner_repo.go",
+      "sha256": "f113489c8b9aba2622f2745beafa7b75c3fe4192a4b7a16af3e6d272b79f7a28",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "go",
+      "inclusion_reason": "Directly required embedding, helper, input/result, repository signature, schema/driver, or dependency-manifest context.",
+      "content_boundaries_if_needed": "File inclusion does not score every symbol; package functions, constructors, comments, and support declarations remain distinct from receiver-owned declarations. Preserve all bytes. FindAllOwners is outside the selected operation witness chains; do not assign its body to SearchOwners."
+    },
+    {
+      "relative_path": "petclinic-go/internal/db/pet_repo.go",
+      "sha256": "7fb1c737a61d77d5c4a5050ba789000b89b821b6fa407e663147bcbf1b16e5d9",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "go",
+      "inclusion_reason": "Directly required embedding, helper, input/result, repository signature, schema/driver, or dependency-manifest context.",
+      "content_boundaries_if_needed": "File inclusion does not score every symbol; package functions, constructors, comments, and support declarations remain distinct from receiver-owned declarations. Preserve all bytes."
+    },
+    {
+      "relative_path": "petclinic-go/internal/db/pettype_repo.go",
+      "sha256": "8e5b2f678d5478f6905450c07cc70236404df4291f34ce20f472a6784089764c",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "go",
+      "inclusion_reason": "Directly required embedding, helper, input/result, repository signature, schema/driver, or dependency-manifest context.",
+      "content_boundaries_if_needed": "File inclusion does not score every symbol; package functions, constructors, comments, and support declarations remain distinct from receiver-owned declarations. Preserve all bytes."
+    },
+    {
+      "relative_path": "petclinic-go/internal/db/specialty_repo.go",
+      "sha256": "6db31a3ca1ad8e551c271907cad7836ab40cc53b96f9a6a93b8b0f707167a432",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "go",
+      "inclusion_reason": "Directly required embedding, helper, input/result, repository signature, schema/driver, or dependency-manifest context.",
+      "content_boundaries_if_needed": "File inclusion does not score every symbol; package functions, constructors, comments, and support declarations remain distinct from receiver-owned declarations. Preserve all bytes."
+    },
+    {
+      "relative_path": "petclinic-go/internal/db/vet_repo.go",
+      "sha256": "383e2a029791358c65f6839a220b81305396b2d2793164bc784b5eb2b5acc13d",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "go",
+      "inclusion_reason": "Directly required embedding, helper, input/result, repository signature, schema/driver, or dependency-manifest context.",
+      "content_boundaries_if_needed": "File inclusion does not score every symbol; package functions, constructors, comments, and support declarations remain distinct from receiver-owned declarations. Preserve all bytes. FindAllVetsUnpaginated is outside the selected operation witness chains."
+    },
+    {
+      "relative_path": "petclinic-go/internal/db/visit_repo.go",
+      "sha256": "242a0d31feadd994b6c29420e0cceebafb09273ec637884d424df230b6dd2b76",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "go",
+      "inclusion_reason": "Directly required embedding, helper, input/result, repository signature, schema/driver, or dependency-manifest context.",
+      "content_boundaries_if_needed": "File inclusion does not score every symbol; package functions, constructors, comments, and support declarations remain distinct from receiver-owned declarations. Preserve all bytes."
+    },
+    {
+      "relative_path": "petclinic-go/internal/models/base.go",
+      "sha256": "bff9af48bd25a23e0fbf3adf6d599e7798f5b236a18d0d0adcd8f542726c90cc",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "go",
+      "inclusion_reason": "Directly required embedding, helper, input/result, repository signature, schema/driver, or dependency-manifest context.",
+      "content_boundaries_if_needed": "BaseEntity, NamedEntity, Person and their methods remain unscored declarations. Correspondence comments stay in original source, with no semantic feature export."
+    },
+    {
+      "relative_path": "petclinic-go/internal/models/owner.go",
+      "sha256": "8791712e76fc4a0c1f8dd416150eb2a5c342b2c91319ebc0b8abe7e9a8d91c42",
+      "file_role": "CARRIER_FILE",
+      "language": "go",
+      "inclusion_reason": "Contains named struct declarations and receiver methods; native declaration and body facts remain available.",
+      "content_boundaries_if_needed": "File inclusion does not score every symbol; package functions, constructors, comments, and support declarations remain distinct from receiver-owned declarations. Preserve all bytes."
+    },
+    {
+      "relative_path": "petclinic-go/internal/models/pet.go",
+      "sha256": "85051e10aaf13c92fb7341c0e0a49572a86512bdc47b2fda92161d830cfcea73",
+      "file_role": "CARRIER_FILE",
+      "language": "go",
+      "inclusion_reason": "Contains named struct declarations and receiver methods; native declaration and body facts remain available.",
+      "content_boundaries_if_needed": "File inclusion does not score every symbol; package functions, constructors, comments, and support declarations remain distinct from receiver-owned declarations. Preserve all bytes."
+    },
+    {
+      "relative_path": "petclinic-go/internal/models/types.go",
+      "sha256": "2d17a626f2d649af673780523a38f701cba13f0a3db58731f7dc8e29cbaa99c3",
+      "file_role": "CARRIER_FILE",
+      "language": "go",
+      "inclusion_reason": "Contains named struct declarations and receiver methods; native declaration and body facts remain available.",
+      "content_boundaries_if_needed": "PetType and Specialty have separate declaration spans; shared file is not a merged symbol. Preserve comments as source text only."
+    },
+    {
+      "relative_path": "petclinic-go/internal/models/vet.go",
+      "sha256": "d558848a831b2f62bf6b365ced55311ecb23b7c890bb356bef98beb7fe4f4835",
+      "file_role": "CARRIER_FILE",
+      "language": "go",
+      "inclusion_reason": "Contains named struct declarations and receiver methods; native declaration and body facts remain available.",
+      "content_boundaries_if_needed": "File inclusion does not score every symbol; package functions, constructors, comments, and support declarations remain distinct from receiver-owned declarations. Preserve all bytes."
+    },
+    {
+      "relative_path": "petclinic-go/internal/models/visit.go",
+      "sha256": "799738c13c7acc35b7a3d24b262f82876c7b946a2db5565d3c29cfd1d7522e29",
+      "file_role": "CARRIER_FILE",
+      "language": "go",
+      "inclusion_reason": "Contains named struct declarations and receiver methods; native declaration and body facts remain available.",
+      "content_boundaries_if_needed": "File inclusion does not score every symbol; package functions, constructors, comments, and support declarations remain distinct from receiver-owned declarations. Preserve all bytes."
+    },
+    {
+      "relative_path": "petclinic-go/internal/services/clock.go",
+      "sha256": "a8e265b0bcc57532af7221de17e4205a94564a4592736129760c6eb0a4ca268e",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "go",
+      "inclusion_reason": "Directly required embedding, helper, input/result, repository signature, schema/driver, or dependency-manifest context.",
+      "content_boundaries_if_needed": "File inclusion does not score every symbol; package functions, constructors, comments, and support declarations remain distinct from receiver-owned declarations. Preserve all bytes."
+    },
+    {
+      "relative_path": "petclinic-go/internal/services/owner_service.go",
+      "sha256": "97746ef11241e590b671bf2d8fa67a4a8812c29af264d21e69de62e93e77060d",
+      "file_role": "CARRIER_FILE",
+      "language": "go",
+      "inclusion_reason": "Contains named struct declarations and receiver methods; native declaration and body facts remain available.",
+      "content_boundaries_if_needed": "File inclusion does not score every symbol; package functions, constructors, comments, and support declarations remain distinct from receiver-owned declarations. Preserve all bytes."
+    },
+    {
+      "relative_path": "petclinic-go/internal/services/pet_service.go",
+      "sha256": "28192c5e608c6e40915cd16e7ca64c5e7a8d9ff804017eec63089f6a3036422a",
+      "file_role": "CARRIER_FILE",
+      "language": "go",
+      "inclusion_reason": "Contains named struct declarations and receiver methods; native declaration and body facts remain available.",
+      "content_boundaries_if_needed": "File inclusion does not score every symbol; package functions, constructors, comments, and support declarations remain distinct from receiver-owned declarations. Preserve all bytes."
+    },
+    {
+      "relative_path": "petclinic-go/internal/services/result.go",
+      "sha256": "5b0eead4b6dfb2e5d379d3752649343265e0babb446c92e1b6a7f5773ab3a246",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "go",
+      "inclusion_reason": "Directly required embedding, helper, input/result, repository signature, schema/driver, or dependency-manifest context.",
+      "content_boundaries_if_needed": "File inclusion does not score every symbol; package functions, constructors, comments, and support declarations remain distinct from receiver-owned declarations. Preserve all bytes."
+    },
+    {
+      "relative_path": "petclinic-go/internal/services/vet_service.go",
+      "sha256": "ff7803b412579ed57995f3c4fb06a653572fc918dc3b1d0e3b479b0dab649cb9",
+      "file_role": "CARRIER_FILE",
+      "language": "go",
+      "inclusion_reason": "Contains named struct declarations and receiver methods; native declaration and body facts remain available.",
+      "content_boundaries_if_needed": "File inclusion does not score every symbol; package functions, constructors, comments, and support declarations remain distinct from receiver-owned declarations. Preserve all bytes."
+    },
+    {
+      "relative_path": "petclinic-go/internal/services/visit_service.go",
+      "sha256": "ce8a9d550fb38e8c025b26bc76e255ba1d58c6e2ca5cade9b42d0c5558273bdd",
+      "file_role": "CARRIER_FILE",
+      "language": "go",
+      "inclusion_reason": "Contains named struct declarations and receiver methods; native declaration and body facts remain available.",
+      "content_boundaries_if_needed": "File inclusion does not score every symbol; package functions, constructors, comments, and support declarations remain distinct from receiver-owned declarations. Preserve all bytes."
+    }
+  ],
+  "exclusion_policy": [
+    "Default deny: only CARRIER_FILE and RESOLUTION_CONTEXT entries are delivered as original source bytes.",
+    "All other authored files are EXCLUDED for this bounded scope, including HTTP adapters, view_queries.go, main.go and seed programs; no whole-package inclusion is implied.",
+    "Tests, fixture values, templates/assets, documentation, audit/correction evidence, mappings, annotations prepared for evaluation, dependency trees/vendor, caches and generated outputs are excluded.",
+    "Mixed included files retain their bytes; comments and schema strings are never deleted or stripped. Additional required authored context must be recorded before broadening scope."
+  ],
+  "context_required": []
+}

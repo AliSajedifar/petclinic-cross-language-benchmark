@@ -1,0 +1,14 @@
+{{define "content"}}
+<h1>New Visit <small>for {{.Pet.Name}} ({{.Owner.FullName}})</small></h1>
+<form class="pc-form" method="post">
+    <label for="visit_date">Date</label>
+    <input type="date" id="visit_date" name="visit_date" value="{{.Values.visit_date}}">
+    {{range .Errors.visit_date}}<div class="errors">{{.}}</div>{{end}}
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description">{{.Values.description}}</textarea>
+    {{range .Errors.description}}<div class="errors">{{.}}</div>{{end}}
+
+    <p><button class="btn" type="submit">Add Visit</button></p>
+</form>
+{{end}}

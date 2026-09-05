@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Veterinarians{% endblock %}
+{% block content %}
+<h1>Veterinarians</h1>
+<table>
+    <thead><tr><th>Name</th><th>Specialties</th></tr></thead>
+    <tbody>
+    {% for vet in vets %}
+        <tr>
+            <td>{{ vet.full_name }}</td>
+            <td>
+                {% if vet.specialties %}
+                    {{ vet.specialties | map(attribute='name') | join(', ') }}
+                {% else %}
+                    <em>none</em>
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+<p><a href="{{ url_for('vets.show_resources_vet_list') }}">View as JSON</a></p>
+
+{% if total_pages and total_pages > 1 %}
+<p class="pagination">
+    Page {{ current_page }} of {{ total_pages }} ({{ total_items }} vets total)
+    {% if current_page > 1 %}
+        <a href="{{ url_for('vets.show_vet_list', page=current_page - 1) }}">&laquo; Prev</a>
+    {% endif %}
+    {% if current_page < total_pages %}
+        <a href="{{ url_for('vets.show_vet_list', page=current_page + 1) }}">Next &raquo;</a>
+    {% endif %}
+</p>
+{% endif %}
+
+
+{% endblock %}

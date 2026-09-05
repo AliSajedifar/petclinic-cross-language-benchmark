@@ -1,0 +1,27 @@
+<%- include('../_header', { title: 'Owners' }) %>
+<h1>Owners</h1>
+<table>
+    <thead>
+        <tr><th>Name</th><th>Address</th><th>City</th><th>Telephone</th><th>Pets</th></tr>
+    </thead>
+    <tbody>
+        <% owners.forEach(function(owner) { %>
+        <tr>
+            <td><a href="/owners/<%= owner.id %>"><%= owner.fullName %></a></td>
+            <td><%= owner.address %></td>
+            <td><%= owner.city %></td>
+            <td><%= owner.telephone %></td>
+            <td><%= owner.pets.map(function(p){ return p.name; }).join(', ') %></td>
+        </tr>
+        <% }); %>
+    </tbody>
+</table>
+
+<% if (totalPages > 1) { %>
+<p class="pagination">
+    Page <%= currentPage %> of <%= totalPages %> (<%= totalItems %> owners total)
+    <% if (currentPage > 1) { %><a href="/owners?page=<%= currentPage - 1 %>">&laquo; Prev</a><% } %>
+    <% if (currentPage < totalPages) { %><a href="/owners?page=<%= currentPage + 1 %>">Next &raquo;</a><% } %>
+</p>
+<% } %>
+<%- include('../_footer') %>

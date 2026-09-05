@@ -1,0 +1,250 @@
+mapping:
+  specification: controlled-petclinic-core
+  specification_version: v1.0.0
+  language: Python
+  module_system: Python-modules
+  scored_entity_count: 10
+  canonical_operation_count: 8
+  required_relation_count: 13
+  allowed_field_representation_kinds: [direct, relation_projected]
+
+scored_entities:
+  - canonical_id: domain.owner
+    canonical_name: Owner
+    kind: domain
+    source_relative_file: petclinic-python/app/models.py
+    qualified_or_stable_native_symbol: app.models.Owner
+    native_carrier_type: class
+    scoring_status: scored
+    fields:
+      id: {native_representation: app.models.Owner.id, representation_kind: direct}
+      firstName: {native_representation: app.models.Owner.first_name, representation_kind: direct}
+      lastName: {native_representation: app.models.Owner.last_name, representation_kind: direct}
+      address: {native_representation: app.models.Owner.address, representation_kind: direct}
+      city: {native_representation: app.models.Owner.city, representation_kind: direct}
+      telephone: {native_representation: app.models.Owner.telephone, representation_kind: direct}
+  - canonical_id: domain.pet
+    canonical_name: Pet
+    kind: domain
+    source_relative_file: petclinic-python/app/models.py
+    qualified_or_stable_native_symbol: app.models.Pet
+    native_carrier_type: class
+    scoring_status: scored
+    fields:
+      id: {native_representation: app.models.Pet.id, representation_kind: direct}
+      ownerId: {native_representation: app.models.Pet.owner_id, representation_kind: direct}
+      name: {native_representation: app.models.Pet.name, representation_kind: direct}
+      birthDate: {native_representation: app.models.Pet.birth_date, representation_kind: direct}
+      petTypeId: {native_representation: app.models.Pet.type_id, representation_kind: direct}
+  - canonical_id: domain.pet_type
+    canonical_name: PetType
+    kind: domain
+    source_relative_file: petclinic-python/app/models.py
+    qualified_or_stable_native_symbol: app.models.PetType
+    native_carrier_type: class
+    scoring_status: scored
+    fields:
+      id: {native_representation: app.models.PetType.id, representation_kind: direct}
+      name: {native_representation: app.models.PetType.name, representation_kind: direct}
+  - canonical_id: domain.visit
+    canonical_name: Visit
+    kind: domain
+    source_relative_file: petclinic-python/app/models.py
+    qualified_or_stable_native_symbol: app.models.Visit
+    native_carrier_type: class
+    scoring_status: scored
+    fields:
+      id: {native_representation: app.models.Visit.id, representation_kind: direct}
+      petId: {native_representation: app.models.Visit.pet_id, representation_kind: direct}
+      date: {native_representation: app.models.Visit.visit_date, representation_kind: direct}
+      description: {native_representation: app.models.Visit.description, representation_kind: direct}
+  - canonical_id: domain.vet
+    canonical_name: Vet
+    kind: domain
+    source_relative_file: petclinic-python/app/models.py
+    qualified_or_stable_native_symbol: app.models.Vet
+    native_carrier_type: class
+    scoring_status: scored
+    fields:
+      id: {native_representation: app.models.Vet.id, representation_kind: direct}
+      firstName: {native_representation: app.models.Vet.first_name, representation_kind: direct}
+      lastName: {native_representation: app.models.Vet.last_name, representation_kind: direct}
+  - canonical_id: domain.specialty
+    canonical_name: Specialty
+    kind: domain
+    source_relative_file: petclinic-python/app/models.py
+    qualified_or_stable_native_symbol: app.models.Specialty
+    native_carrier_type: class
+    scoring_status: scored
+    fields:
+      id: {native_representation: app.models.Specialty.id, representation_kind: direct}
+      name: {native_representation: app.models.Specialty.name, representation_kind: direct}
+  - canonical_id: application.owner_service
+    canonical_name: OwnerService
+    kind: application_service
+    source_relative_file: petclinic-python/app/services/owner_service.py
+    qualified_or_stable_native_symbol: app.services.owner_service.OwnerService
+    native_carrier_type: class
+    scoring_status: scored
+    fields: {}
+  - canonical_id: application.pet_service
+    canonical_name: PetService
+    kind: application_service
+    source_relative_file: petclinic-python/app/services/pet_service.py
+    qualified_or_stable_native_symbol: app.services.pet_service.PetService
+    native_carrier_type: class
+    scoring_status: scored
+    fields: {}
+  - canonical_id: application.visit_service
+    canonical_name: VisitService
+    kind: application_service
+    source_relative_file: petclinic-python/app/services/visit_service.py
+    qualified_or_stable_native_symbol: app.services.visit_service.VisitService
+    native_carrier_type: class
+    scoring_status: scored
+    fields: {}
+  - canonical_id: application.vet_service
+    canonical_name: VetService
+    kind: application_service
+    source_relative_file: petclinic-python/app/services/vet_service.py
+    qualified_or_stable_native_symbol: app.services.vet_service.VetService
+    native_carrier_type: class
+    scoring_status: scored
+    fields: {}
+
+canonical_operations:
+  - canonical_id: operation.owner_service.searchOwners
+    canonical_operation_name: searchOwners
+    source_relative_file: petclinic-python/app/services/owner_service.py
+    qualified_or_stable_native_symbol: app.services.owner_service.OwnerService.search_owners
+    native_carrier_type: class
+    scoring_status: scored
+    native_method_name: search_owners
+    implementation_specific_excluded_helpers: []
+  - canonical_id: operation.owner_service.getOwner
+    canonical_operation_name: getOwner
+    source_relative_file: petclinic-python/app/services/owner_service.py
+    qualified_or_stable_native_symbol: app.services.owner_service.OwnerService.get_owner
+    native_carrier_type: class
+    scoring_status: scored
+    native_method_name: get_owner
+    implementation_specific_excluded_helpers: []
+  - canonical_id: operation.owner_service.createOwner
+    canonical_operation_name: createOwner
+    source_relative_file: petclinic-python/app/services/owner_service.py
+    qualified_or_stable_native_symbol: app.services.owner_service.OwnerService.create_owner
+    native_carrier_type: class
+    scoring_status: scored
+    native_method_name: create_owner
+    implementation_specific_excluded_helpers:
+      - app.services.owner_service.OwnerService._validated_values
+  - canonical_id: operation.owner_service.updateOwner
+    canonical_operation_name: updateOwner
+    source_relative_file: petclinic-python/app/services/owner_service.py
+    qualified_or_stable_native_symbol: app.services.owner_service.OwnerService.update_owner
+    native_carrier_type: class
+    scoring_status: scored
+    native_method_name: update_owner
+    implementation_specific_excluded_helpers:
+      - app.services.owner_service.OwnerService._validated_values
+  - canonical_id: operation.pet_service.createPet
+    canonical_operation_name: createPet
+    source_relative_file: petclinic-python/app/services/pet_service.py
+    qualified_or_stable_native_symbol: app.services.pet_service.PetService.create_pet
+    native_carrier_type: class
+    scoring_status: scored
+    native_method_name: create_pet
+    implementation_specific_excluded_helpers:
+      - app.services.pet_service.PetService._validated_values
+      - app.services.pet_service.PetService._has_duplicate
+  - canonical_id: operation.pet_service.updatePet
+    canonical_operation_name: updatePet
+    source_relative_file: petclinic-python/app/services/pet_service.py
+    qualified_or_stable_native_symbol: app.services.pet_service.PetService.update_pet
+    native_carrier_type: class
+    scoring_status: scored
+    native_method_name: update_pet
+    implementation_specific_excluded_helpers:
+      - app.services.pet_service.PetService._validated_values
+      - app.services.pet_service.PetService._has_duplicate
+  - canonical_id: operation.visit_service.createVisit
+    canonical_operation_name: createVisit
+    source_relative_file: petclinic-python/app/services/visit_service.py
+    qualified_or_stable_native_symbol: app.services.visit_service.VisitService.create_visit
+    native_carrier_type: class
+    scoring_status: scored
+    native_method_name: create_visit
+    implementation_specific_excluded_helpers:
+      - app.services.visit_service.VisitService._get_owned_pet
+  - canonical_id: operation.vet_service.listVets
+    canonical_operation_name: listVets
+    source_relative_file: petclinic-python/app/services/vet_service.py
+    qualified_or_stable_native_symbol: app.services.vet_service.VetService.list_vets
+    native_carrier_type: class
+    scoring_status: scored
+    native_method_name: list_vets
+    implementation_specific_excluded_helpers: []
+
+required_relations:
+  - {canonical_id: relation.owner_owns_pet, evidence: "Owner.pets and Pet.owner_id"}
+  - {canonical_id: relation.pet_references_pet_type, evidence: "Pet.type and Pet.type_id"}
+  - {canonical_id: relation.pet_owns_visit, evidence: "Pet.visits and Visit.pet_id"}
+  - {canonical_id: relation.vet_relates_specialty, evidence: "Vet.specialties"}
+  - {canonical_id: relation.owner_service_uses_owner, evidence: "OwnerService imports and queries Owner"}
+  - {canonical_id: relation.pet_service_uses_owner, evidence: "PetService imports and resolves Owner"}
+  - {canonical_id: relation.pet_service_uses_pet, evidence: "PetService imports and creates or resolves Pet"}
+  - {canonical_id: relation.pet_service_uses_pet_type, evidence: "PetService imports and resolves PetType"}
+  - {canonical_id: relation.visit_service_uses_owner, evidence: "VisitService imports and resolves Owner"}
+  - {canonical_id: relation.visit_service_uses_pet, evidence: "VisitService imports and resolves owner-scoped Pet"}
+  - {canonical_id: relation.visit_service_uses_visit, evidence: "VisitService imports and persists Visit"}
+  - {canonical_id: relation.vet_service_uses_vet, evidence: "VetService imports and queries Vet"}
+  - {canonical_id: relation.vet_service_uses_specialty, evidence: "VetService imports and projects Specialty"}
+
+relationship_identifier_representation:
+  Pet.ownerId: {native_representation: app.models.Pet.owner_id, representation_kind: direct}
+  Pet.petTypeId: {native_representation: app.models.Pet.type_id, representation_kind: direct}
+  Visit.petId: {native_representation: app.models.Visit.pet_id, representation_kind: direct}
+
+implementation_specific_excluded_helpers:
+  - qualified_or_stable_native_symbol: app.services.owner_service.OwnerService._validated_values
+    source_relative_file: petclinic-python/app/services/owner_service.py
+    exclusion_reason: private validation helper; not a canonical business operation
+  - qualified_or_stable_native_symbol: app.services.pet_service.PetService._get_owned_pet
+    source_relative_file: petclinic-python/app/services/pet_service.py
+    exclusion_reason: private owner-scoped adapter lookup; not a canonical business operation
+  - qualified_or_stable_native_symbol: app.services.pet_service.PetService._validated_values
+    source_relative_file: petclinic-python/app/services/pet_service.py
+    exclusion_reason: private validation helper; not a canonical business operation
+  - qualified_or_stable_native_symbol: app.services.pet_service.PetService._has_duplicate
+    source_relative_file: petclinic-python/app/services/pet_service.py
+    exclusion_reason: private duplicate-check helper; not a canonical business operation
+  - qualified_or_stable_native_symbol: app.services.visit_service.VisitService._get_owned_pet
+    source_relative_file: petclinic-python/app/services/visit_service.py
+    exclusion_reason: private owner-scoped lookup helper; not a canonical business operation
+  - qualified_or_stable_native_symbol: app.services.inputs.owner_values
+    source_relative_file: petclinic-python/app/services/inputs.py
+    exclusion_reason: input adaptation helper
+  - qualified_or_stable_native_symbol: app.services.inputs.pet_values
+    source_relative_file: petclinic-python/app/services/inputs.py
+    exclusion_reason: input adaptation helper
+  - qualified_or_stable_native_symbol: app.services.inputs.visit_values
+    source_relative_file: petclinic-python/app/services/inputs.py
+    exclusion_reason: input adaptation helper
+  - qualified_or_stable_native_symbol: app.services.validation
+    source_relative_file: petclinic-python/app/services/validation.py
+    exclusion_reason: normalization and validation helper module
+  - qualified_or_stable_native_symbol: app.routes.owners
+    source_relative_file: petclinic-python/app/routes/owners.py
+    exclusion_reason: HTTP adapter and its private helpers
+  - qualified_or_stable_native_symbol: app.routes.vets
+    source_relative_file: petclinic-python/app/routes/vets.py
+    exclusion_reason: HTTP adapter and its private helpers
+
+unscored_support:
+  - {source_relative_file: petclinic-python/app/services/inputs.py, category: input_types}
+  - {source_relative_file: petclinic-python/app/services/result.py, category: result_types}
+  - {source_relative_file: petclinic-python/app/services/validation.py, category: helpers}
+  - {source_relative_file: petclinic-python/app/clock.py, category: helper}
+  - {source_relative_file: petclinic-python/app/routes/owners.py, category: route}
+  - {source_relative_file: petclinic-python/app/routes/vets.py, category: route}
+  - {source_relative_file: petclinic-python/seed.py, category: schema_or_seed_carrier}

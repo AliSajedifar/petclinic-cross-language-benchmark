@@ -1,0 +1,32 @@
+{{define "base"}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{.Title}} :: a Go Spring PetClinic port</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a class="brand" href="/">🐾 PetClinic</a>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/owners/find">Find Owners</a></li>
+            <li><a href="/vets.html">Veterinarians</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        {{range .FlashMessages}}
+            <div class="flash flash-{{.Category}}">{{.Message}}</div>
+        {{end}}
+
+        {{template "content" .}}
+    </main>
+
+    <footer>
+        <p>Go PetClinic &mdash; a monolithic port of Spring PetClinic</p>
+    </footer>
+</body>
+</html>
+{{end}}

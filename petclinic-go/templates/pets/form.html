@@ -1,0 +1,23 @@
+{{define "content"}}
+<h1>{{.Title}} <small>for {{.Owner.FullName}}</small></h1>
+<form class="pc-form" method="post">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" value="{{.Values.name}}">
+    {{range .Errors.name}}<div class="errors">{{.}}</div>{{end}}
+
+    <label for="birth_date">Birth Date</label>
+    <input type="date" id="birth_date" name="birth_date" value="{{.Values.birth_date}}">
+    {{range .Errors.birth_date}}<div class="errors">{{.}}</div>{{end}}
+
+    <label for="type_id">Type</label>
+    <select id="type_id" name="type_id">
+        {{$selected := .Values.type_id}}
+        {{range .PetTypes}}
+            <option value="{{.ID}}" {{if eq (printf "%d" .ID) $selected}}selected{{end}}>{{.Name}}</option>
+        {{end}}
+    </select>
+    {{range .Errors.type_id}}<div class="errors">{{.}}</div>{{end}}
+
+    <p><button class="btn" type="submit">Save</button></p>
+</form>
+{{end}}

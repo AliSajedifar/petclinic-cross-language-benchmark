@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><%= typeof title !== "undefined" ? title : "PetClinic" %> :: a Node.js Spring PetClinic port</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a class="brand" href="/">🐾 PetClinic</a>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/owners/find">Find Owners</a></li>
+            <li><a href="/vets.html">Veterinarians</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <% if (typeof flashMessages !== "undefined") { %>
+            <% flashMessages.forEach(function(f) { %>
+                <div class="flash flash-<%= f.category %>"><%= f.message %></div>
+            <% }); %>
+        <% } %>

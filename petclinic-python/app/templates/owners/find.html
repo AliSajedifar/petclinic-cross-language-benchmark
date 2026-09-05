@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Find Owners{% endblock %}
+{% block content %}
+<h1>Find Owners</h1>
+<form class="pc-form" method="get" action="{{ url_for('owners.list_owners') }}">
+    <label for="lastName">Last name</label>
+    <input type="text" id="lastName" name="lastName" placeholder="e.g. Davis">
+    <p>
+        <button class="btn" type="submit">Find Owner</button>
+        <a class="btn" href="{{ url_for('owners.new_owner') }}">Add Owner</a>
+    </p>
+</form>
+{% endblock %}

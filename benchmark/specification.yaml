@@ -1,0 +1,321 @@
+specification:
+  id: controlled-petclinic-core
+  version: "v1.0.0"
+  freeze_date: "2026-09-04"
+  authoritative: true
+  primary_condition: C0-Core
+  study_claim: "single-subject cross-language calibration and implementation-sensitivity"
+  non_claim: "pure programming-language effect"
+  languages: [Java, Python, JavaScript-CommonJS, Go]
+
+clock:
+  zone: UTC
+  fixed_instant: "2026-09-04T12:00:00Z"
+  current_date: "2026-09-04"
+  date_grammar: "YYYY-MM-DD valid Gregorian calendar date"
+
+value_semantics:
+  ids: "positive integers; seed IDs below are immutable semantic IDs"
+  text_storage: "UTF-8; no Unicode normalization is required"
+  stored_free_text: "trim leading and trailing ASCII whitespace from names, address, city, and description before validation and storage"
+  case_insensitive_comparison: "map ASCII A-Z to a-z; compare other code points unchanged"
+  owner_phone: "exactly ten ASCII digits 0-9; no trimming or separators"
+  page_numbering: "one-based; page < 1 is VALIDATION_ERROR; a page past the end is SUCCESS with an empty items list"
+  page_size: 5
+  list_order: [lastName, firstName, id]
+  specialty_order: [name, id]
+
+result_categories:
+  - SUCCESS
+  - NOT_FOUND
+  - VALIDATION_ERROR
+  - CONFLICT
+
+result_precedence:
+  - "resolve the primary addressed resource when an operation has one"
+  - "for nested Pet or Visit operations, resolve Owner/Pet membership before validation, disclosure, or mutation"
+  - "validate syntax, required fields, dates, and referenced PetType"
+  - "check the owner-local duplicate rule where applicable"
+  - "persist atomically"
+result_contract:
+  non_success_mutation_count: 0
+  protected_pet_data_on_mismatch: null
+  concurrent_write_guarantees: out_of_scope
+
+state_comparison:
+  canonical_state:
+    definition: "the normalized, deterministically ordered rows and relations of pet_types, specialties, vets, vet_specialties, owners, pets, and visits"
+    table_order: [pet_types, specialties, vets, vet_specialties, owners, pets, visits]
+    row_order:
+      pet_types: [id]
+      specialties: [id]
+      vets: [id]
+      vet_specialties: [vetId, specialtyId]
+      owners: [id]
+      pets: [id]
+      visits: [id]
+  mutation_count:
+    definition: "the number of canonical rows inserted, deleted, or changed between before and after canonical_state snapshots"
+    non_success_required_value: 0
+
+source_mapping:
+  required_cardinality: "each canonical scored entity maps 1:1 to exactly one named primary source carrier in each language"
+  helper_policy: "additional helpers may exist but are not scored entities and must not replace the primary carrier"
+  operation_cardinality: "each canonical operation maps to exactly one method on its named application-service carrier"
+  canonical_field_mapping:
+    semantic_aliases: "canonical field names identify semantics rather than required source spellings"
+    native_names_allowed: [first_name, FirstName, OwnerID, relation_valued_properties]
+    explicit_mapping_required: "every canonical field must have an explicit mapping to its language-native representation"
+    relationship_identifier_representation: "Pet.ownerId, Pet.petTypeId, and Visit.petId may be direct scalar fields or values losslessly recoverable from the required explicit canonical relation"
+    projection_only_foreign_keys_forbidden: "no scalar foreign-key field may be added solely to imitate another language or satisfy canonical projection"
+  allowed_service_carriers:
+    Java: class
+    Python: class
+    JavaScript-CommonJS: class
+    Go: "struct with receiver methods"
+  service_carrier_rule:
+    allowed_contents:
+      - "one constructor"
+      - "private or internal helper methods"
+      - "dependency fields"
+      - "language-required lifecycle methods"
+    public_business_operations: "exactly the canonical public business operations specified for that carrier; no additional public business operation"
+    unscored_support_types: [helpers, result_types, input_types]
+  excluded_entity_categories:
+    - framework_configuration
+    - route
+    - handler
+    - controller
+    - repository
+    - template
+    - test
+    - documentation
+    - build_file
+    - security_or_session_infrastructure
+    - static_asset
+    - schema_or_seed_carrier
+    - response_adapter
+    - BaseEntity_trait
+    - NamedEntity_trait
+    - Person_trait
+
+entities:
+  - id: domain.owner
+    kind: domain
+    carrier_name: Owner
+    fields:
+      - {name: id, type: integer, required: true}
+      - {name: firstName, type: string, required: true}
+      - {name: lastName, type: string, required: true}
+      - {name: address, type: string, required: true}
+      - {name: city, type: string, required: true}
+      - {name: telephone, type: string, required: true}
+    conformance: "Exactly one named Owner carrier exposes all six fields; text fields are non-empty after canonical trimming and telephone satisfies owner_phone."
+  - id: domain.pet
+    kind: domain
+    carrier_name: Pet
+    fields:
+      - {name: id, type: integer, required: true}
+      - {name: ownerId, type: integer, required: true}
+      - {name: name, type: string, required: true}
+      - {name: birthDate, type: date, required: true}
+      - {name: petTypeId, type: integer, required: true}
+    conformance: "Exactly one named Pet carrier explicitly maps id, name, birthDate, ownerId, and petTypeId; relationship IDs may be scalar or losslessly recovered from the required Owner and PetType relations without adding projection-only foreign keys. Name is non-empty, birthDate is not after current_date, and both relations resolve."
+  - id: domain.pet_type
+    kind: domain
+    carrier_name: PetType
+    fields:
+      - {name: id, type: integer, required: true}
+      - {name: name, type: string, required: true}
+    conformance: "Exactly one named PetType carrier exposes an immutable positive ID and non-empty name for each frozen reference row."
+  - id: domain.visit
+    kind: domain
+    carrier_name: Visit
+    fields:
+      - {name: id, type: integer, required: true}
+      - {name: petId, type: integer, required: true}
+      - {name: date, type: date, required: true}
+      - {name: description, type: string, required: true}
+    conformance: "Exactly one named Visit carrier explicitly maps id, date, description, and petId; petId may be scalar or losslessly recovered from relation.pet_owns_visit without adding a projection-only foreign key. Date is strictly after current_date for new writes and description is non-empty after canonical trimming."
+  - id: domain.vet
+    kind: domain
+    carrier_name: Vet
+    fields:
+      - {name: id, type: integer, required: true}
+      - {name: firstName, type: string, required: true}
+      - {name: lastName, type: string, required: true}
+    conformance: "Exactly one named Vet carrier exposes all three fields and its Specialty memberships are recoverable through relation.vet_relates_specialty."
+  - id: domain.specialty
+    kind: domain
+    carrier_name: Specialty
+    fields:
+      - {name: id, type: integer, required: true}
+      - {name: name, type: string, required: true}
+    conformance: "Exactly one named Specialty carrier exposes an immutable positive ID and non-empty name for each frozen reference row."
+  - id: application.owner_service
+    kind: application_service
+    carrier_name: OwnerService
+    contract_members: [searchOwners, getOwner, createOwner, updateOwner]
+    conformance: "Exactly one allowed named OwnerService carrier exposes exactly the four listed canonical public business operations and no additional public business operation; permitted constructor, dependency fields, private/internal helpers, lifecycle methods, and unscored support types do not violate this rule."
+  - id: application.pet_service
+    kind: application_service
+    carrier_name: PetService
+    contract_members: [createPet, updatePet]
+    conformance: "Exactly one allowed named PetService carrier exposes exactly the two listed canonical public business operations and no additional public business operation; permitted constructor, dependency fields, private/internal helpers, lifecycle methods, and unscored support types do not violate this rule."
+  - id: application.visit_service
+    kind: application_service
+    carrier_name: VisitService
+    contract_members: [createVisit]
+    conformance: "Exactly one allowed named VisitService carrier exposes exactly the listed canonical public createVisit business operation and no additional public business operation; permitted constructor, dependency fields, private/internal helpers, lifecycle methods, and unscored support types do not violate this rule."
+  - id: application.vet_service
+    kind: application_service
+    carrier_name: VetService
+    contract_members: [listVets]
+    conformance: "Exactly one allowed named VetService carrier exposes exactly the listed canonical public listVets business operation and no additional public business operation; permitted constructor, dependency fields, private/internal helpers, lifecycle methods, and unscored support types do not violate this rule."
+
+operations:
+  - id: operation.owner_service.searchOwners
+    carrier: application.owner_service
+    signature: "searchOwners(prefix, page)"
+    rules: "Literal ASCII-case-insensitive lastName prefix search; %, _ and backslash are ordinary characters; order by lastName, firstName, id; return a one-based page of five."
+    conformance: "For every CONTRACT_V1 search vector, the category, ordered IDs, page metadata, and absence of wildcard expansion exactly match."
+  - id: operation.owner_service.getOwner
+    carrier: application.owner_service
+    signature: "getOwner(ownerId)"
+    rules: "Return the addressed Owner aggregate or NOT_FOUND without mutation."
+    conformance: "A seeded ID returns the matching aggregate and an absent positive ID returns NOT_FOUND."
+  - id: operation.owner_service.createOwner
+    carrier: application.owner_service
+    signature: "createOwner(input)"
+    rules: "Validate required trimmed text and exact phone; create one Owner atomically."
+    conformance: "Valid contract input adds exactly one matching Owner; invalid input returns VALIDATION_ERROR and leaves state unchanged."
+  - id: operation.owner_service.updateOwner
+    carrier: application.owner_service
+    signature: "updateOwner(ownerId, input)"
+    rules: "Resolve Owner, validate input, and atomically replace only the five mutable Owner fields."
+    conformance: "The valid contract vector changes only the addressed Owner; absent IDs and invalid input cause zero mutation."
+  - id: operation.pet_service.createPet
+    carrier: application.pet_service
+    signature: "createPet(ownerId, input)"
+    rules: "Resolve Owner; validate name, date and existing PetType; reject an owner-local ASCII-case-insensitive duplicate; atomically create one Pet."
+    conformance: "Contract vectors produce the specified SUCCESS, NOT_FOUND, VALIDATION_ERROR, or CONFLICT category and exact row-count delta."
+  - id: operation.pet_service.updatePet
+    carrier: application.pet_service
+    signature: "updatePet(ownerId, petId, input)"
+    rules: "Resolve Owner and Pet within that Owner before disclosure; then validate, apply the self-exempt duplicate rule, and atomically update only that Pet."
+    conformance: "Valid same-owner input changes only the addressed Pet; missing or mismatched IDs return NOT_FOUND with null protected data and zero side effects."
+  - id: operation.visit_service.createVisit
+    carrier: application.visit_service
+    signature: "createVisit(ownerId, petId, input)"
+    rules: "Resolve Owner and Pet membership before disclosure; require a valid date strictly after current_date and a non-empty description; atomically create one Visit."
+    conformance: "The success vector adds exactly one Visit to the addressed Pet; invalid, missing, or mismatched vectors add none and return the specified category."
+  - id: operation.vet_service.listVets
+    carrier: application.vet_service
+    signature: "listVets(page)"
+    rules: "Order Vets by lastName, firstName, id; order each Vet's Specialties by name, id; return a one-based page of five."
+    conformance: "Seeded page vectors return exactly the ordered Vet and Specialty IDs defined by this specification."
+
+relations:
+  - {id: relation.owner_owns_pet, from: domain.owner, to: domain.pet, cardinality: "1:N", conformance: "every Pet has exactly one Owner and nested operations enforce it"}
+  - {id: relation.pet_references_pet_type, from: domain.pet, to: domain.pet_type, cardinality: "N:1", conformance: "every Pet references one existing PetType"}
+  - {id: relation.pet_owns_visit, from: domain.pet, to: domain.visit, cardinality: "1:N", conformance: "every Visit belongs to exactly one Pet"}
+  - {id: relation.vet_relates_specialty, from: domain.vet, to: domain.specialty, cardinality: "N:M", conformance: "membership equals the frozen vet_specialties rows"}
+  - {id: relation.owner_service_uses_owner, from: application.owner_service, to: domain.owner, cardinality: "uses", conformance: "all four OwnerService methods reference Owner"}
+  - {id: relation.pet_service_uses_owner, from: application.pet_service, to: domain.owner, cardinality: "uses", conformance: "both PetService methods resolve Owner"}
+  - {id: relation.pet_service_uses_pet, from: application.pet_service, to: domain.pet, cardinality: "uses", conformance: "both PetService methods create or resolve Pet"}
+  - {id: relation.pet_service_uses_pet_type, from: application.pet_service, to: domain.pet_type, cardinality: "uses", conformance: "both PetService methods resolve PetType"}
+  - {id: relation.visit_service_uses_owner, from: application.visit_service, to: domain.owner, cardinality: "uses", conformance: "createVisit resolves Owner"}
+  - {id: relation.visit_service_uses_pet, from: application.visit_service, to: domain.pet, cardinality: "uses", conformance: "createVisit resolves owner-scoped Pet"}
+  - {id: relation.visit_service_uses_visit, from: application.visit_service, to: domain.visit, cardinality: "uses", conformance: "createVisit validates and persists Visit"}
+  - {id: relation.vet_service_uses_vet, from: application.vet_service, to: domain.vet, cardinality: "uses", conformance: "listVets returns Vet values"}
+  - {id: relation.vet_service_uses_specialty, from: application.vet_service, to: domain.specialty, cardinality: "uses", conformance: "listVets returns ordered Specialty values"}
+
+http_adapter:
+  authentication_required: false
+  csrf_required_for_controlled_writes: false
+  not_found_status: 404
+  mismatch_status: 404
+  owners_trailing_slash: {method: GET, path: "/owners/", status: 404}
+  vets_json:
+    request: "GET /vets?page={page}; absent page means page 1"
+    status: 200
+    media_type: application/json
+    charset_parameter: optional
+    body_schema:
+      vetList:
+        - id: integer
+          firstName: string
+          lastName: string
+          specialties:
+            - {id: integer, name: string}
+    additional_properties:
+      root: false
+      vet: false
+      specialty: false
+
+seed_fixture:
+  reset_rule: "replace all fixture rows atomically; reset generated-ID state; insert the following semantic IDs and relations exactly"
+  pet_types:
+    - {id: 1, name: cat}
+    - {id: 2, name: dog}
+    - {id: 3, name: lizard}
+    - {id: 4, name: snake}
+    - {id: 5, name: bird}
+    - {id: 6, name: hamster}
+  specialties:
+    - {id: 1, name: radiology}
+    - {id: 2, name: surgery}
+    - {id: 3, name: dentistry}
+  vets:
+    - {id: 1, firstName: James, lastName: Carter}
+    - {id: 2, firstName: Helen, lastName: Leary}
+    - {id: 3, firstName: Linda, lastName: Douglas}
+    - {id: 4, firstName: Rafael, lastName: Ortega}
+    - {id: 5, firstName: Henry, lastName: Stevens}
+    - {id: 6, firstName: Sharon, lastName: Jenkins}
+  vet_specialties:
+    - {vetId: 2, specialtyId: 1}
+    - {vetId: 3, specialtyId: 2}
+    - {vetId: 3, specialtyId: 3}
+    - {vetId: 4, specialtyId: 2}
+    - {vetId: 5, specialtyId: 1}
+  owners:
+    - {id: 1, firstName: George, lastName: Franklin, address: "110 W. Liberty St.", city: Madison, telephone: "6085551023"}
+    - {id: 2, firstName: Betty, lastName: Davis, address: "638 Cardinal Ave.", city: "Sun Prairie", telephone: "6085551749"}
+    - {id: 3, firstName: Eduardo, lastName: Rodriquez, address: "2693 Commerce St.", city: McFarland, telephone: "6085558763"}
+    - {id: 4, firstName: Harold, lastName: Davis, address: "563 Friendly St.", city: Windsor, telephone: "6085553198"}
+    - {id: 5, firstName: Peter, lastName: McTavish, address: "2387 S. Fair Way", city: Madison, telephone: "6085552765"}
+    - {id: 6, firstName: Jean, lastName: Coleman, address: "105 N. Lake St.", city: Monona, telephone: "6085552654"}
+    - {id: 7, firstName: Jeff, lastName: Black, address: "1450 Oak Blvd.", city: Monona, telephone: "6085555387"}
+    - {id: 8, firstName: Maria, lastName: Escobito, address: "345 Maple St.", city: Madison, telephone: "6085557683"}
+    - {id: 9, firstName: David, lastName: Schroeder, address: "2749 Blackhawk Trail", city: Madison, telephone: "6085559435"}
+    - {id: 10, firstName: Carlos, lastName: Estaban, address: "2335 Independence La.", city: Waunakee, telephone: "6085555487"}
+  pets:
+    - {id: 1, name: Leo, birthDate: "2010-09-07", petTypeId: 1, ownerId: 1}
+    - {id: 2, name: Basil, birthDate: "2012-08-06", petTypeId: 6, ownerId: 2}
+    - {id: 3, name: Rosy, birthDate: "2011-04-17", petTypeId: 2, ownerId: 3}
+    - {id: 4, name: Jewel, birthDate: "2010-03-07", petTypeId: 2, ownerId: 3}
+    - {id: 5, name: Iggy, birthDate: "2010-11-30", petTypeId: 3, ownerId: 4}
+    - {id: 6, name: George, birthDate: "2010-01-20", petTypeId: 4, ownerId: 5}
+    - {id: 7, name: Samantha, birthDate: "2012-09-04", petTypeId: 1, ownerId: 6}
+    - {id: 8, name: Max, birthDate: "2012-09-04", petTypeId: 1, ownerId: 6}
+    - {id: 9, name: Lucky, birthDate: "2011-08-06", petTypeId: 5, ownerId: 7}
+    - {id: 10, name: Mulligan, birthDate: "2007-02-24", petTypeId: 2, ownerId: 8}
+    - {id: 11, name: Freddy, birthDate: "2010-03-09", petTypeId: 5, ownerId: 9}
+    - {id: 12, name: Lucky, birthDate: "2010-06-24", petTypeId: 2, ownerId: 10}
+    - {id: 13, name: Sly, birthDate: "2012-06-08", petTypeId: 1, ownerId: 10}
+  visits:
+    - {id: 1, petId: 7, date: "2013-01-01", description: "rabies shot"}
+    - {id: 2, petId: 8, date: "2013-01-02", description: "rabies shot"}
+    - {id: 3, petId: 8, date: "2013-01-03", description: neutered}
+    - {id: 4, petId: 7, date: "2013-01-04", description: spayed}
+
+out_of_scope:
+  - Unicode_normalization_beyond_UTF-8_storage
+  - concurrent_write_guarantees
+  - exact_HTML_equality
+  - cookies_and_framework_generated_headers
+  - localization
+  - multiple_database_profiles
+  - TypeScript
+  - full_stack_decomposition_comparison

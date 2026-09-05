@@ -1,0 +1,255 @@
+contract:
+  id: controlled-petclinic-core-contract
+  version: "v1.0.0"
+  specification: specification.yaml
+  fixed_clock: "2026-09-04T12:00:00Z"
+  case_count: 20
+  isolation: "reset atomically to specification.seed_fixture before every case"
+  comparison: "compare result category, canonical data, ordered IDs, HTTP status/body when present, and complete before/after state"
+
+cases:
+  - id: TC-01
+    name: successful_owner_prefix_search
+    invoke: {operation: operation.owner_service.searchOwners, prefix: Fran, page: 1}
+    expect:
+      category: SUCCESS
+      page: {items: [1], totalItems: 1, page: 1, pageSize: 5, totalPages: 1}
+      mutation_count: 0
+
+  - id: TC-02
+    name: sql_wildcards_are_literal_prefix_characters
+    invocations:
+      - {operation: operation.owner_service.searchOwners, prefix: "%", page: 1}
+      - {operation: operation.owner_service.searchOwners, prefix: "_", page: 1}
+      - {operation: operation.owner_service.searchOwners, prefix: "\\", page: 1}
+    expect:
+      categories: [SUCCESS, SUCCESS, SUCCESS]
+      ordered_item_ids: [[], [], []]
+      mutation_count: 0
+
+  - id: TC-03
+    name: deterministic_owner_pagination
+    invocations:
+      - {operation: operation.owner_service.searchOwners, prefix: "", page: 1}
+      - {operation: operation.owner_service.searchOwners, prefix: "", page: 2}
+      - {operation: operation.owner_service.searchOwners, prefix: "", page: 3}
+    expect:
+      categories: [SUCCESS, SUCCESS, SUCCESS]
+      ordered_item_ids:
+        - [7, 6, 2, 4, 8]
+        - [10, 1, 5, 3, 9]
+        - []
+      metadata:
+        totalItems: 10
+        pageSize: 5
+        totalPages: 2
+      repeat_run_identical: true
+
+  - id: TC-04
+    name: successful_owner_create
+    invoke:
+      operation: operation.owner_service.createOwner
+      input: {firstName: "  Alice  ", lastName: Zephyr, address: "  1 Main St.  ", city: Madison, telephone: "6085550000"}
+    expect:
+      category: SUCCESS
+      owner_count: 11
+      created_owner: {id: 11, firstName: Alice, lastName: Zephyr, address: "1 Main St.", city: Madison, telephone: "6085550000"}
+
+  - id: TC-05
+    name: successful_owner_update
+    invoke:
+      operation: operation.owner_service.updateOwner
+      ownerId: 1
+      input: {firstName: George, lastName: Franklin, address: "111 Liberty St.", city: Madison, telephone: "6085551023"}
+    expect:
+      category: SUCCESS
+      owner_count: 10
+      owner_1: {id: 1, firstName: George, lastName: Franklin, address: "111 Liberty St.", city: Madison, telephone: "6085551023"}
+      other_rows_unchanged: true
+
+  - id: TC-06
+    name: owner_phone_requires_ascii_digits
+    invoke:
+      operation: operation.owner_service.createOwner
+      input: {firstName: Alice, lastName: Zephyr, address: "1 Main St.", city: Madison, telephone: "123456789\u0660"}
+    expect:
+      category: VALIDATION_ERROR
+      field: telephone
+      owner_count: 10
+      mutation_count: 0
+
+  - id: TC-07
+    name: missing_resources_return_not_found
+    invocations:
+      - {operation: operation.owner_service.getOwner, ownerId: 999, http: "GET /owners/999"}
+      - {operation: operation.pet_service.updatePet, ownerId: 1, petId: 999, input: {name: Ghost, birthDate: "2020-01-01", petTypeId: 1}, http: "POST /owners/1/pets/999/edit"}
+      - {operation: operation.visit_service.createVisit, ownerId: 999, petId: 1, input: {date: "2026-09-05", description: checkup}, http: "POST /owners/999/pets/1/visits/new"}
+    expect:
+      categories: [NOT_FOUND, NOT_FOUND, NOT_FOUND]
+      http_statuses: [404, 404, 404]
+      mutation_count: 0
+
+  - id: TC-08
+    name: successful_pet_create
+    invoke:
+      operation: operation.pet_service.createPet
+      ownerId: 1
+      input: {name: Nova, birthDate: "2026-09-04", petTypeId: 2}
+    expect:
+      category: SUCCESS
+      pet_count: 14
+      created_pet: {id: 14, ownerId: 1, name: Nova, birthDate: "2026-09-04", petTypeId: 2}
+
+  - id: TC-09
+    name: successful_pet_update
+    invoke:
+      operation: operation.pet_service.updatePet
+      ownerId: 1
+      petId: 1
+      input: {name: lEO, birthDate: "2010-09-07", petTypeId: 1}
+    expect:
+      category: SUCCESS
+      pet_count: 13
+      conflict: false
+      pet_1: {id: 1, ownerId: 1, name: lEO, birthDate: "2010-09-07", petTypeId: 1}
+      other_rows_unchanged: true
+
+  - id: TC-10
+    name: owner_pet_mismatch_is_non_disclosing_and_side_effect_free
+    invocations:
+      - {operation: operation.pet_service.updatePet, ownerId: 1, petId: 2, input: {name: BasilAudit, birthDate: "2012-08-06", petTypeId: 6}}
+      - {http: "GET /owners/1/pets/2/edit"}
+      - {http: "POST /owners/1/pets/2/edit", input: {name: BasilAudit, birthDate: "2012-08-06", petTypeId: 6}}
+    expect:
+      category: NOT_FOUND
+      data: null
+      http_statuses: [404, 404]
+      disclosed_pet_data: [null, null]
+      canonical_state_unchanged: true
+      mutation_count: 0
+
+  - id: TC-11
+    name: duplicate_pet_name_is_owner_local_and_case_insensitive
+    invoke:
+      operation: operation.pet_service.createPet
+      ownerId: 1
+      input: {name: lEO, birthDate: "2020-01-01", petTypeId: 1}
+    expect:
+      category: CONFLICT
+      field: name
+      pet_count: 13
+      mutation_count: 0
+
+  - id: TC-12
+    name: future_pet_birth_date_is_invalid
+    invoke:
+      operation: operation.pet_service.createPet
+      ownerId: 1
+      input: {name: Nova, birthDate: "2026-09-05", petTypeId: 1}
+    expect:
+      category: VALIDATION_ERROR
+      field: birthDate
+      pet_count: 13
+      mutation_count: 0
+
+  - id: TC-13
+    name: pet_type_must_exist
+    invoke:
+      operation: operation.pet_service.createPet
+      ownerId: 1
+      input: {name: Nova, birthDate: "2026-09-04", petTypeId: 999}
+    expect:
+      category: VALIDATION_ERROR
+      field: petTypeId
+      pet_count: 13
+      mutation_count: 0
+
+  - id: TC-14
+    name: successful_visit_create
+    invoke:
+      operation: operation.visit_service.createVisit
+      ownerId: 6
+      petId: 7
+      input: {date: "2026-09-05", description: "  checkup  "}
+    expect:
+      category: SUCCESS
+      visit_count: 5
+      created_visit: {id: 5, petId: 7, date: "2026-09-05", description: checkup}
+
+  - id: TC-15
+    name: visit_date_must_be_strictly_future
+    invoke:
+      operation: operation.visit_service.createVisit
+      ownerId: 6
+      petId: 7
+      input: {date: "2026-09-04", description: checkup}
+    expect:
+      category: VALIDATION_ERROR
+      field: date
+      visit_count: 4
+      mutation_count: 0
+
+  - id: TC-16
+    name: visit_owner_pet_mismatch_has_zero_side_effects
+    invocations:
+      - {operation: operation.visit_service.createVisit, ownerId: 1, petId: 2, input: {date: "2026-09-05", description: checkup}}
+      - {http: "GET /owners/1/pets/2/visits/new"}
+      - {http: "POST /owners/1/pets/2/visits/new", input: {date: "2026-09-05", description: checkup}}
+    expect:
+      category: NOT_FOUND
+      data: null
+      http_statuses: [404, 404]
+      visit_count: 4
+      canonical_state_unchanged: true
+      mutation_count: 0
+
+  - id: TC-17
+    name: exact_vet_json_page
+    invoke: {operation: operation.vet_service.listVets, page: 1, http: "GET /vets?page=1"}
+    expect:
+      category: SUCCESS
+      http_status: 200
+      media_type:
+        value: application/json
+        optional_parameters: [charset]
+      body:
+        vetList:
+          - {id: 1, firstName: James, lastName: Carter, specialties: []}
+          - {id: 3, firstName: Linda, lastName: Douglas, specialties: [{id: 3, name: dentistry}, {id: 2, name: surgery}]}
+          - {id: 6, firstName: Sharon, lastName: Jenkins, specialties: []}
+          - {id: 2, firstName: Helen, lastName: Leary, specialties: [{id: 1, name: radiology}]}
+          - {id: 4, firstName: Rafael, lastName: Ortega, specialties: [{id: 2, name: surgery}]}
+      additional_properties:
+        root: false
+        vet: false
+        specialty: false
+
+  - id: TC-18
+    name: canonical_seed_equivalence
+    invoke: reset_to_frozen_seed
+    expect:
+      exact_row_equality_with: specification.yaml#seed_fixture
+      counts: {pet_types: 6, specialties: 3, vets: 6, vet_specialties: 5, owners: 10, pets: 13, visits: 4}
+      exact_ids_values_and_relations: true
+      second_reset_identical: true
+
+  - id: TC-19
+    name: controlled_write_requires_no_authentication_or_csrf
+    invoke:
+      http: "POST /owners/new"
+      authentication: none
+      cookies: none
+      csrf_token: none
+      input: {firstName: Alice, lastName: Zephyr, address: "1 Main St.", city: Madison, telephone: "6085550000"}
+    expect:
+      http_status: 302
+      location: /owners/11
+      canonical_category: SUCCESS
+      owner_count: 11
+
+  - id: TC-20
+    name: owners_trailing_slash_is_unmapped
+    invoke: {http: "GET /owners/"}
+    expect:
+      http_status: 404
+      mutation_count: 0

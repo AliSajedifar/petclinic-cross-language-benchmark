@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0.0",
+  "language": "java",
+  "files": [
+    {
+      "relative_path": "petclinic-java/pom.xml",
+      "sha256": "7e61df0a43d538a5404e8130a55b8085541ec8e841fcf39f81bb6d3d81dcd2f4",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "java",
+      "inclusion_reason": "Identifies external framework, persistence, validation, XML and database dependencies from the existing manifest.",
+      "content_boundaries_if_needed": "Use parent/version, Java/source-encoding properties and relevant runtime dependency declarations for external symbol identification only. Test dependencies, web assets, build/plugin execution and inactive database dependencies remain outside analyzed facts; do not run Maven or inspect downloaded dependencies."
+    },
+    {
+      "relative_path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/application/CanonicalText.java",
+      "sha256": "613460f960b1d94babfb7bc615d43d977b92c8576d4f815b62450b3a81893e6d",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "java",
+      "inclusion_reason": "Resolves directly called validation, trimming and comparison helper bodies.",
+      "content_boundaries_if_needed": "Retain all bytes; declarations are resolution context and do not create additional primary carriers."
+    },
+    {
+      "relative_path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/application/ControlledCoreConfiguration.java",
+      "sha256": "966f8dc39d6f0028f67ad3a2cf86b2347c31c9e942351401602000fc7e5657ac",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "java",
+      "inclusion_reason": "Resolves the authored Clock provider used by constructor-injected date validation.",
+      "content_boundaries_if_needed": "Clock bean declaration is resolution context; retain its fixed-time literal as executable configuration, subject to explicit later feature-exposure handling."
+    },
+    {
+      "relative_path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/application/OwnerInput.java",
+      "sha256": "1547e21fe017fe8f17d82ca5838e5fb00ac44cece2e66c6e6a42077c465deb20",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "java",
+      "inclusion_reason": "Resolves method input record components.",
+      "content_boundaries_if_needed": "Retain all bytes; declarations are resolution context and do not create additional primary carriers."
+    },
+    {
+      "relative_path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/application/OwnerService.java",
+      "sha256": "cd9059e1399517ab2718b36cfbd3e87cc65928309ba0cdf704ad6fa09e85e379",
+      "file_role": "CARRIER_FILE",
+      "language": "java",
+      "inclusion_reason": "Contains a primary domain or application class and its native declarations.",
+      "content_boundaries_if_needed": "Retain the complete original file. Analyze class declarations, fields, constructors, annotations and native methods; file inclusion does not promote every method or helper into an independently evaluated business operation. Comments and strings remain intact; later text-feature exposure requires its own policy."
+    },
+    {
+      "relative_path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/application/PageResult.java",
+      "sha256": "bb16b89460576b1ad942f10d5bd5edb6827f78c2d5f8a293168aecd156538d4b",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "java",
+      "inclusion_reason": "Resolves generic page items and the record constructor.",
+      "content_boundaries_if_needed": "Retain all bytes; declarations are resolution context and do not create additional primary carriers."
+    },
+    {
+      "relative_path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/application/PetInput.java",
+      "sha256": "e717d42ef92a27185ea84be8070e7ca68dc5ac8bce8e22a1c5a42e405b2dbdea",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "java",
+      "inclusion_reason": "Resolves method input record components and LocalDate parameter types.",
+      "content_boundaries_if_needed": "Retain all bytes; declarations are resolution context and do not create additional primary carriers."
+    },
+    {
+      "relative_path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/application/PetService.java",
+      "sha256": "495d86b421683718dd98e5e7315c1b73d9039c7704ca459a21ab8f0d67171ff4",
+      "file_role": "CARRIER_FILE",
+      "language": "java",
+      "inclusion_reason": "Contains a primary domain or application class and its native declarations.",
+      "content_boundaries_if_needed": "Retain the complete original file. Analyze class declarations, fields, constructors, annotations and native methods; file inclusion does not promote every method or helper into an independently evaluated business operation. Comments and strings remain intact; later text-feature exposure requires its own policy."
+    },
+    {
+      "relative_path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/application/ResultCategory.java",
+      "sha256": "fa2e3aa8889fb4a2e40e000ac5836fd3e68d92d4addadb1bfc525a9a57590c85",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "java",
+      "inclusion_reason": "Resolves result enum referenced by ServiceResult.",
+      "content_boundaries_if_needed": "Retain all bytes; declarations are resolution context and do not create additional primary carriers."
+    },
+    {
+      "relative_path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/application/ServiceResult.java",
+      "sha256": "549879b531685770fcb51cfe97f531f82953ea529a1225a21562ed6509c8207f",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "java",
+      "inclusion_reason": "Resolves generic return container and factory methods.",
+      "content_boundaries_if_needed": "Retain all bytes; declarations are resolution context and do not create additional primary carriers."
+    },
+    {
+      "relative_path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/application/VetService.java",
+      "sha256": "54c6bdb2f546d3eff66ded3cc7eb28bc15dbf699994404762a273fd639a0db2c",
+      "file_role": "CARRIER_FILE",
+      "language": "java",
+      "inclusion_reason": "Contains a primary domain or application class and its native declarations.",
+      "content_boundaries_if_needed": "Retain the complete original file. Analyze class declarations, fields, constructors, annotations and native methods; file inclusion does not promote every method or helper into an independently evaluated business operation. Comments and strings remain intact; later text-feature exposure requires its own policy."
+    },
+    {
+      "relative_path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/application/VisitInput.java",
+      "sha256": "412afdbe7c2742a79f7ba18449fd96042e84dc0e498ca713dc0705339a877f74",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "java",
+      "inclusion_reason": "Resolves method input record components and LocalDate parameter types.",
+      "content_boundaries_if_needed": "Retain all bytes; declarations are resolution context and do not create additional primary carriers."
+    },
+    {
+      "relative_path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/application/VisitService.java",
+      "sha256": "2cb706890a85cafff8684bb5c34cd0a97de3f40650bdcaa9026eb054eff67d58",
+      "file_role": "CARRIER_FILE",
+      "language": "java",
+      "inclusion_reason": "Contains a primary domain or application class and its native declarations.",
+      "content_boundaries_if_needed": "Retain the complete original file. Analyze class declarations, fields, constructors, annotations and native methods; file inclusion does not promote every method or helper into an independently evaluated business operation. Comments and strings remain intact; later text-feature exposure requires its own policy."
+    },
+    {
+      "relative_path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/model/BaseEntity.java",
+      "sha256": "2c8f47a328f8bc4ad0ed887890dcf731469ec8f1032b5420d173c7aa5a352600",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "java",
+      "inclusion_reason": "Resolves inherited identity fields and lifecycle method declarations.",
+      "content_boundaries_if_needed": "Retain all bytes; declarations are resolution context and do not create additional primary carriers."
+    },
+    {
+      "relative_path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java",
+      "sha256": "0cbe79c21af7642f7933eeab765409389d8a15bc1970a0fc4603af5c4626094e",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "java",
+      "inclusion_reason": "Resolves inherited name fields/accessors and the parent inheritance chain.",
+      "content_boundaries_if_needed": "Retain all bytes; declarations are resolution context and do not create additional primary carriers."
+    },
+    {
+      "relative_path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/model/Person.java",
+      "sha256": "5f2a5e341f6b7bb8d43705916b37c8b388a2f0a65503634396d39843d4c6e430",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "java",
+      "inclusion_reason": "Resolves inherited person fields/accessors and their persistence metadata.",
+      "content_boundaries_if_needed": "Retain all bytes; declarations are resolution context and do not create additional primary carriers."
+    },
+    {
+      "relative_path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/owner/Owner.java",
+      "sha256": "b465e3407f9aa9e2ec8b40228a0485286ffdfa4cea0834c75bd9a6709531b957",
+      "file_role": "CARRIER_FILE",
+      "language": "java",
+      "inclusion_reason": "Contains a primary domain or application class and its native declarations.",
+      "content_boundaries_if_needed": "Retain the complete original file. Analyze class declarations, fields, constructors, annotations and native methods; file inclusion does not promote every method or helper into an independently evaluated business operation. Comments and strings remain intact; later text-feature exposure requires its own policy."
+    },
+    {
+      "relative_path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/owner/OwnerRepository.java",
+      "sha256": "654cc5a38b2806748116caf4fbd6a99010a35605db32a12707078c34ccec2cd9",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "java",
+      "inclusion_reason": "Resolves authored repository signatures and generic entity target.",
+      "content_boundaries_if_needed": "Retain all bytes; declarations are resolution context and do not create additional primary carriers."
+    },
+    {
+      "relative_path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/owner/Pet.java",
+      "sha256": "ec77c2d70ae043c6eb441e47ebc93a3d848d8ae9729068e8f4e997aedfa0bbd7",
+      "file_role": "CARRIER_FILE",
+      "language": "java",
+      "inclusion_reason": "Contains a primary domain or application class and its native declarations.",
+      "content_boundaries_if_needed": "Retain the complete original file. Analyze class declarations, fields, constructors, annotations and native methods; file inclusion does not promote every method or helper into an independently evaluated business operation. Comments and strings remain intact; later text-feature exposure requires its own policy."
+    },
+    {
+      "relative_path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/owner/PetType.java",
+      "sha256": "9e64329633ce98a96f18cecf7426338d57b753fd24b7b47f7af483467a3df92e",
+      "file_role": "CARRIER_FILE",
+      "language": "java",
+      "inclusion_reason": "Contains a primary domain or application class and its native declarations.",
+      "content_boundaries_if_needed": "Retain the complete original file. Analyze class declarations, fields, constructors, annotations and native methods; file inclusion does not promote every method or helper into an independently evaluated business operation. Comments and strings remain intact; later text-feature exposure requires its own policy."
+    },
+    {
+      "relative_path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/owner/PetTypeRepository.java",
+      "sha256": "696705e51ab5835ac28630397de2d3f3541d3f419f19461e11755a9aac2afa04",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "java",
+      "inclusion_reason": "Resolves authored repository generic target and framework parent.",
+      "content_boundaries_if_needed": "Retain all bytes; declarations are resolution context and do not create additional primary carriers."
+    },
+    {
+      "relative_path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/owner/PetValidator.java",
+      "sha256": "4aeb7e2c156265f0f4e083ae375f20855713215a330c0ffaaa38bf06bf21901a",
+      "file_role": "EXCLUDED",
+      "language": "java",
+      "inclusion_reason": "Form-adapter Validator; no invocation from the included application service methods.",
+      "content_boundaries_if_needed": "Preserve original bytes. Do not import its form checks or correspondence commentary into application service facts; relevant service validation is resolved through actual helper calls."
+    },
+    {
+      "relative_path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/owner/Visit.java",
+      "sha256": "e11cccaab2094099608829e7903ea7b38897bc6cc7a17b367f886ae08ddbef53",
+      "file_role": "CARRIER_FILE",
+      "language": "java",
+      "inclusion_reason": "Contains a primary domain or application class and its native declarations.",
+      "content_boundaries_if_needed": "Retain the complete original file. Analyze class declarations, fields, constructors, annotations and native methods; file inclusion does not promote every method or helper into an independently evaluated business operation. Comments and strings remain intact; later text-feature exposure requires its own policy."
+    },
+    {
+      "relative_path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/vet/Specialty.java",
+      "sha256": "0fa07bcb3b7b4ddb380a278d98dcfe03bec5e3a1e42b9f08c555d75a6be256d0",
+      "file_role": "CARRIER_FILE",
+      "language": "java",
+      "inclusion_reason": "Contains a primary domain or application class and its native declarations.",
+      "content_boundaries_if_needed": "Retain the complete original file. Analyze class declarations, fields, constructors, annotations and native methods; file inclusion does not promote every method or helper into an independently evaluated business operation. Comments and strings remain intact; later text-feature exposure requires its own policy."
+    },
+    {
+      "relative_path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/vet/Vet.java",
+      "sha256": "a21324446e61e9ccadaea76c3b6d9414acc67a257fe28639118db4f94f6ac703",
+      "file_role": "CARRIER_FILE",
+      "language": "java",
+      "inclusion_reason": "Contains a primary domain or application class and its native declarations.",
+      "content_boundaries_if_needed": "Retain the complete original file. Analyze class declarations, fields, constructors, annotations and native methods; file inclusion does not promote every method or helper into an independently evaluated business operation. Comments and strings remain intact; later text-feature exposure requires its own policy."
+    },
+    {
+      "relative_path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/vet/VetRepository.java",
+      "sha256": "732888e66084f9f94dd79c181e29dbbe2c752959c10ebf82b0940700f61c0dde",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "java",
+      "inclusion_reason": "Resolves findAll signature, generic target and framework metadata.",
+      "content_boundaries_if_needed": "Retain all bytes; declarations are resolution context and do not create additional primary carriers."
+    },
+    {
+      "relative_path": "petclinic-java/src/main/resources/application.properties",
+      "sha256": "67c1e7e0a0443d290301449110005ab75d223add305ed9c06897437df686de0e",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "java",
+      "inclusion_reason": "Resolves selected H2 SQL schema location and JPA DDL configuration.",
+      "content_boundaries_if_needed": "Interpret database and spring.sql.init/schema and spring.jpa properties; retain data-location text without loading data.sql. Web, logging, messages and actuator properties remain outside the analyzed feature scope."
+    },
+    {
+      "relative_path": "petclinic-java/src/main/resources/db/h2/schema.sql",
+      "sha256": "a335e9edacbf9c9095f3819c50e02a1ef3cf6961e7e1f542448bb36afc491610",
+      "file_role": "RESOLUTION_CONTEXT",
+      "language": "java",
+      "inclusion_reason": "Resolves selected SQL tables, columns, foreign keys, indexes and uniqueness declarations.",
+      "content_boundaries_if_needed": "Interpret CREATE/ALTER/INDEX schema declarations at lines 10-65. Keep DROP statements at lines 1-7 intact but do not execute them. This file has no seed rows."
+    }
+  ],
+  "exclusion_policy": [
+    "Only files with CARRIER_FILE or RESOLUTION_CONTEXT roles are admitted; EXCLUDED records document the boundary and are not parser inputs.",
+    "Exclude unrelated application bootstrap, controllers, formatters, response adapters, cache/web/runtime-hint infrastructure and package documentation unless a directly needed resolution gap is later recorded.",
+    "Exclude src/test/**, test resources, seed/data.sql rows, fixture values, documentation, templates, messages, static assets and inactive mysql/postgres properties/schema files.",
+    "Exclude audit/correction evidence, specifications, mappings, evaluator annotations, dependency trees, caches, generated output and historical copies.",
+    "Preserve source bytes, comments, docstrings, annotations, strings and build directives; do not strip or rewrite them. Their later use as text features is not enabled by source admission."
+  ],
+  "context_required": []
+}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}New Visit{% endblock %}
+{% block content %}
+<h1>New Visit <small>for {{ pet.name }} ({{ owner.full_name }})</small></h1>
+<form class="pc-form" method="post">
+    {{ form.hidden_tag() }}
+
+    {{ form.visit_date.label }}
+    {{ form.visit_date() }}
+    {% for e in form.visit_date.errors %}<div class="errors">{{ e }}</div>{% endfor %}
+
+    {{ form.description.label }}
+    {{ form.description() }}
+    {% for e in form.description.errors %}<div class="errors">{{ e }}</div>{% endfor %}
+
+    <p><button class="btn" type="submit">Add Visit</button></p>
+</form>
+{% endblock %}

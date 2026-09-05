@@ -1,0 +1,11 @@
+<%- include('../_header', { title: 'Find Owners' }) %>
+<h1>Find Owners</h1>
+<form class="pc-form" method="get" action="/owners">
+    <label for="lastName">Last name</label>
+    <input type="text" id="lastName" name="lastName" placeholder="e.g. Davis">
+    <p>
+        <button class="btn" type="submit">Find Owner</button>
+        <a class="btn" href="/owners/new">Add Owner</a>
+    </p>
+</form>
+<%- include('../_footer') %>

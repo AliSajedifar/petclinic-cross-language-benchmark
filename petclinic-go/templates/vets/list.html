@@ -1,0 +1,29 @@
+{{define "content"}}
+<h1>Veterinarians</h1>
+<table>
+    <thead><tr><th>Name</th><th>Specialties</th></tr></thead>
+    <tbody>
+    {{range .Vets}}
+        <tr>
+            <td>{{.FullName}}</td>
+            <td>
+                {{if .Specialties}}
+                    {{specialtyNames .Specialties}}
+                {{else}}
+                    <em>none</em>
+                {{end}}
+            </td>
+        </tr>
+    {{end}}
+    </tbody>
+</table>
+<p><a href="/vets">View as JSON</a></p>
+
+{{if gt .TotalPages 1}}
+<p class="pagination">
+    Page {{.CurrentPage}} of {{.TotalPages}} ({{.TotalItems}} vets total)
+    {{if gt .CurrentPage 1}}<a href="/vets.html?page={{sub .CurrentPage 1}}">&laquo; Prev</a>{{end}}
+    {{if lt .CurrentPage .TotalPages}}<a href="/vets.html?page={{add .CurrentPage 1}}">Next &raquo;</a>{{end}}
+</p>
+{{end}}
+{{end}}

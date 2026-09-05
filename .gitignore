@@ -1,0 +1,51 @@
+# Local environments and dependency caches
+**/node_modules/
+**/.venv/
+**/venv/
+**/.pnpm-store/
+**/.gradle/
+**/__pycache__/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.tox/
+**/.nox/
+*.py[cod]
+
+# Generated build/test output
+/petclinic-java/target/
+/petclinic-java/build/
+/petclinic-java/out/
+/petclinic-go/petclinic-go
+/petclinic-go/petclinic-go.exe
+**/coverage/
+**/htmlcov/
+.coverage
+coverage.xml
+*.log
+*.tmp
+*.temp
+*.pid
+/petclinic-python/tests/petclinic-*/
+
+# Local databases and private configuration
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+.env
+.env.*
+!.env.example
+
+# IDE and OS state
+**/.idea/
+**/.vscode/
+.DS_Store
+Thumbs.db
+
+# Local workspace metadata
+/.agents/
+/.codex/
+/AGENTS.md

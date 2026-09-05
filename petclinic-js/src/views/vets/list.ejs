@@ -1,0 +1,29 @@
+<%- include('../_header', { title: 'Veterinarians' }) %>
+<h1>Veterinarians</h1>
+<table>
+    <thead><tr><th>Name</th><th>Specialties</th></tr></thead>
+    <tbody>
+    <% vets.forEach(function(vet) { %>
+        <tr>
+            <td><%= vet.fullName %></td>
+            <td>
+                <% if (vet.specialties.length > 0) { %>
+                    <%= vet.specialties.map(function(s){ return s.name; }).join(', ') %>
+                <% } else { %>
+                    <em>none</em>
+                <% } %>
+            </td>
+        </tr>
+    <% }); %>
+    </tbody>
+</table>
+<p><a href="/vets">View as JSON</a></p>
+
+<% if (totalPages > 1) { %>
+<p class="pagination">
+    Page <%= currentPage %> of <%= totalPages %> (<%= totalItems %> vets total)
+    <% if (currentPage > 1) { %><a href="/vets.html?page=<%= currentPage - 1 %>">&laquo; Prev</a><% } %>
+    <% if (currentPage < totalPages) { %><a href="/vets.html?page=<%= currentPage + 1 %>">Next &raquo;</a><% } %>
+</p>
+<% } %>
+<%- include('../_footer') %>

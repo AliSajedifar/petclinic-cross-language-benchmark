@@ -1,0 +1,41 @@
+{{define "content"}}
+<h1>Owner Information</h1>
+
+<table>
+    <tr><th>Name</th><td>{{.Owner.FullName}}</td></tr>
+    <tr><th>Address</th><td>{{.Owner.Address}}</td></tr>
+    <tr><th>City</th><td>{{.Owner.City}}</td></tr>
+    <tr><th>Telephone</th><td>{{.Owner.Telephone}}</td></tr>
+</table>
+
+<p>
+    <a class="btn" href="/owners/{{.Owner.ID}}/edit">Edit Owner</a>
+    <a class="btn" href="/owners/{{.Owner.ID}}/pets/new">Add New Pet</a>
+</p>
+
+<h2>Pets and Visits</h2>
+{{if not .Owner.Pets}}
+<p><em>No pets registered yet.</em></p>
+{{end}}
+{{range .Owner.Pets}}
+<div class="pet-card">
+    <h3>{{.Name}} <small>({{.Type.Name}}, born {{.BirthDate}})</small></h3>
+    <p>
+        <a href="/owners/{{$.Owner.ID}}/pets/{{.ID}}/edit">Edit Pet</a> &middot;
+        <a href="/owners/{{$.Owner.ID}}/pets/{{.ID}}/visits/new">Add Visit</a>
+    </p>
+    {{if .Visits}}
+    <table>
+        <thead><tr><th>Date</th><th>Description</th></tr></thead>
+        <tbody>
+        {{range .Visits}}
+            <tr><td>{{.VisitDate}}</td><td>{{.Description}}</td></tr>
+        {{end}}
+        </tbody>
+    </table>
+    {{else}}
+    <p><em>No visits recorded.</em></p>
+    {{end}}
+</div>
+{{end}}
+{{end}}

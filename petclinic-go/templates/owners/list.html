@@ -1,0 +1,27 @@
+{{define "content"}}
+<h1>Owners</h1>
+<table>
+    <thead>
+        <tr><th>Name</th><th>Address</th><th>City</th><th>Telephone</th><th>Pets</th></tr>
+    </thead>
+    <tbody>
+        {{range .Owners}}
+        <tr>
+            <td><a href="/owners/{{.ID}}">{{.FullName}}</a></td>
+            <td>{{.Address}}</td>
+            <td>{{.City}}</td>
+            <td>{{.Telephone}}</td>
+            <td>{{petNames .Pets}}</td>
+        </tr>
+        {{end}}
+    </tbody>
+</table>
+
+{{if gt .TotalPages 1}}
+<p class="pagination">
+    Page {{.CurrentPage}} of {{.TotalPages}} ({{.TotalItems}} owners total)
+    {{if gt .CurrentPage 1}}<a href="/owners?page={{sub .CurrentPage 1}}">&laquo; Prev</a>{{end}}
+    {{if lt .CurrentPage .TotalPages}}<a href="/owners?page={{add .CurrentPage 1}}">Next &raquo;</a>{{end}}
+</p>
+{{end}}
+{{end}}

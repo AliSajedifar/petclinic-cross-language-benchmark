@@ -1,0 +1,1674 @@
+{
+  "schema_version": "1.0.0",
+  "artifact": "PetClinic cross-language public distribution",
+  "generated_at": "2026-09-05T10:52:50.521586+00:00",
+  "specification_version": "v1.0.0",
+  "parent_implementation_revision": "c0-v1.0.0-r1",
+  "distribution_revision": "c0-v1.0.0-r1-public4",
+  "packaging_result": "READY_FOR_GITHUB_PUBLICATION",
+  "parent_publication_manifest": {
+    "distribution_revision": "c0-v1.0.0-r1-public3",
+    "sha256": "045499aa72929d92fd51b4d2d2949d59b409168d13eb3362f3af035ccad9b151"
+  },
+  "benchmark": {
+    "specification": {
+      "path": "benchmark/specification.yaml",
+      "sha256": "35797777459d3d6ee296a8c2018ab85e0fbdbfab1927deed2039e5c3deda045d"
+    },
+    "contract": {
+      "path": "benchmark/contract.yaml",
+      "sha256": "8ee1b0579ac9f5913c49b6f859e6ce076899e4d3727d58e7319f9a8af60e47fb"
+    },
+    "mappings": {
+      "java": {
+        "path": "benchmark/mappings/java_c0_v1.yaml",
+        "sha256": "3c5b13573b95393824f4f765ce79232c9cb9b2441e5d6b5da304121d2fd579bb"
+      },
+      "python": {
+        "path": "benchmark/mappings/python_c0_v1.yaml",
+        "sha256": "e31a7dde35dbf2fbe8e4bbf078648b9a5f38bbb4ca30050b5c631c96c57fd00a"
+      },
+      "javascript": {
+        "path": "benchmark/mappings/javascript_c0_v1.yaml",
+        "sha256": "3dc68f0edc59ea16cc159b141c064d71075d285c0effb0862e93c8a61707d877"
+      },
+      "go": {
+        "path": "benchmark/mappings/go_c0_v1.yaml",
+        "sha256": "159f74e3a4f53b4fbc7cb92122460e7f9eb91f8aa29ad7ddb017927185115279"
+      }
+    },
+    "scopes": {
+      "java": {
+        "path": "benchmark/scopes/java.json",
+        "sha256": "eb078c33ca6fcad10a715c76a18f2e524f2a3afec384411cf02cf2fe078e213a"
+      },
+      "python": {
+        "path": "benchmark/scopes/python.json",
+        "sha256": "2b7baad788758965f761e96f01a10263c4d3b531e6ba5cc54153ade68fbef21c"
+      },
+      "javascript": {
+        "path": "benchmark/scopes/javascript.json",
+        "sha256": "59a7f242e54b5af5002268dc4f8cec94c72c8d17aeefc9df5bdc2186382f06da"
+      },
+      "go": {
+        "path": "benchmark/scopes/go.json",
+        "sha256": "4977b9353341f585aad12658c002750007d98393ee70958960b7474ec612b00d"
+      }
+    },
+    "methodology_path": "docs/benchmark.md",
+    "mapping_role": "Evaluator correspondence; not parser input.",
+    "scope_role": "Source admission and bounded resolution context; not scoring answers."
+  },
+  "public_file_inventory": [
+    {
+      "path": ".gitignore",
+      "sha256": "3dc16e2be8cde6fff984ffdc69d6fff0f01e5f3c05c5366e7e58c55933d4c6b3",
+      "size": 714
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358
+    },
+    {
+      "path": "README.md",
+      "sha256": "77ea4929e9a27a2a8069130f8f7c79e92267b3a3ac9f973625ef11208389ddc3",
+      "size": 8444
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "c6e7e21d0c76afdd3956969b5059432fb3e02f1dd718624991b6b4633b5b3429",
+      "size": 2971
+    },
+    {
+      "path": "benchmark/contract.yaml",
+      "sha256": "8ee1b0579ac9f5913c49b6f859e6ce076899e4d3727d58e7319f9a8af60e47fb",
+      "size": 8828
+    },
+    {
+      "path": "benchmark/mappings/go_c0_v1.yaml",
+      "sha256": "159f74e3a4f53b4fbc7cb92122460e7f9eb91f8aa29ad7ddb017927185115279",
+      "size": 15153
+    },
+    {
+      "path": "benchmark/mappings/java_c0_v1.yaml",
+      "sha256": "3c5b13573b95393824f4f765ce79232c9cb9b2441e5d6b5da304121d2fd579bb",
+      "size": 17666
+    },
+    {
+      "path": "benchmark/mappings/javascript_c0_v1.yaml",
+      "sha256": "3dc68f0edc59ea16cc159b141c064d71075d285c0effb0862e93c8a61707d877",
+      "size": 14275
+    },
+    {
+      "path": "benchmark/mappings/python_c0_v1.yaml",
+      "sha256": "e31a7dde35dbf2fbe8e4bbf078648b9a5f38bbb4ca30050b5c631c96c57fd00a",
+      "size": 13485
+    },
+    {
+      "path": "benchmark/scopes/go.json",
+      "sha256": "4977b9353341f585aad12658c002750007d98393ee70958960b7474ec612b00d",
+      "size": 12619
+    },
+    {
+      "path": "benchmark/scopes/java.json",
+      "sha256": "eb078c33ca6fcad10a715c76a18f2e524f2a3afec384411cf02cf2fe078e213a",
+      "size": 18148
+    },
+    {
+      "path": "benchmark/scopes/javascript.json",
+      "sha256": "59a7f242e54b5af5002268dc4f8cec94c72c8d17aeefc9df5bdc2186382f06da",
+      "size": 10775
+    },
+    {
+      "path": "benchmark/scopes/python.json",
+      "sha256": "2b7baad788758965f761e96f01a10263c4d3b531e6ba5cc54153ade68fbef21c",
+      "size": 8454
+    },
+    {
+      "path": "benchmark/specification.yaml",
+      "sha256": "35797777459d3d6ee296a8c2018ab85e0fbdbfab1927deed2039e5c3deda045d",
+      "size": 18753
+    },
+    {
+      "path": "docs/PROVENANCE.md",
+      "sha256": "c92e28f25b215f983b7b77c7186a7e60ed801ab5ce90a0fa07f6f297054713b8",
+      "size": 2991
+    },
+    {
+      "path": "docs/REPRODUCIBILITY.md",
+      "sha256": "945ba47c432440f7871fc1c99583a62a0fae57081568d8a373c563446271b2a4",
+      "size": 3299
+    },
+    {
+      "path": "docs/benchmark.md",
+      "sha256": "70d2ec621e6170da0533e084a136a694b0c9300265250748bfa9925dbb8cc81f",
+      "size": 4090
+    },
+    {
+      "path": "licenses/Bootstrap-MIT.txt",
+      "sha256": "4620c84ad5ce8602ff65640ed6b7c8b78ebb9e036584f0ebc1ccc88206a4bb51",
+      "size": 1093
+    },
+    {
+      "path": "licenses/Montserrat-OFL.txt",
+      "sha256": "e47ae69fc5acf21bc0e0bab43fabacf12d3e2b800412e1a16205139b1b60199b",
+      "size": 4415
+    },
+    {
+      "path": "licenses/Varela-Round-OFL.txt",
+      "sha256": "eafd8e43af89632a56a07537a8ed280b741588b4b71bf1a743154399b7a8d4d9",
+      "size": 4418
+    },
+    {
+      "path": "petclinic-go/README.md",
+      "sha256": "4fa0159e325546c99ff4b1f5160515bcebb1c40dcd0fd02fe5e34552634b3266",
+      "size": 3296
+    },
+    {
+      "path": "petclinic-go/cmd/seed/main.go",
+      "sha256": "83fa3da642b1c963dda4a51ea5c8f8dea8052360b1b1a9be4a03c34341f045a2",
+      "size": 442
+    },
+    {
+      "path": "petclinic-go/contract_cases_a_test.go",
+      "sha256": "512ed39965e70332e901d0915aa00f341b826c88200e50e077de487c34ea71fe",
+      "size": 8352
+    },
+    {
+      "path": "petclinic-go/contract_cases_b_test.go",
+      "sha256": "cc65332bd083eff8472b0ffe65e71c7acaabf19c0ecf354e85bb5ac5cf78aa15",
+      "size": 9981
+    },
+    {
+      "path": "petclinic-go/contract_v1_test.go",
+      "sha256": "689aed999ef780e93b6eb4f3f119833a6e606e7d809da9a1691173b74186a416",
+      "size": 6011
+    },
+    {
+      "path": "petclinic-go/go.mod",
+      "sha256": "1e5ddaca39bb6d32a7d9ddfcd499505e28be02ebd9e7abcf04ab7cf4978e8f69",
+      "size": 89
+    },
+    {
+      "path": "petclinic-go/go.sum",
+      "sha256": "ebdfc8319747f80dce2a1fa396ae2ed7930b4a5fb5fb9a98b848c6dae5feac83",
+      "size": 177
+    },
+    {
+      "path": "petclinic-go/internal/db/db.go",
+      "sha256": "ec355480b2e14adec26ee1c027961d60528b2e483267622fa0f01cb11dd2ac71",
+      "size": 3074
+    },
+    {
+      "path": "petclinic-go/internal/db/owner_repo.go",
+      "sha256": "f113489c8b9aba2622f2745beafa7b75c3fe4192a4b7a16af3e6d272b79f7a28",
+      "size": 3005
+    },
+    {
+      "path": "petclinic-go/internal/db/pet_repo.go",
+      "sha256": "7fb1c737a61d77d5c4a5050ba789000b89b821b6fa407e663147bcbf1b16e5d9",
+      "size": 1803
+    },
+    {
+      "path": "petclinic-go/internal/db/pettype_repo.go",
+      "sha256": "8e5b2f678d5478f6905450c07cc70236404df4291f34ce20f472a6784089764c",
+      "size": 757
+    },
+    {
+      "path": "petclinic-go/internal/db/specialty_repo.go",
+      "sha256": "6db31a3ca1ad8e551c271907cad7836ab40cc53b96f9a6a93b8b0f707167a432",
+      "size": 590
+    },
+    {
+      "path": "petclinic-go/internal/db/vet_repo.go",
+      "sha256": "383e2a029791358c65f6839a220b81305396b2d2793164bc784b5eb2b5acc13d",
+      "size": 1298
+    },
+    {
+      "path": "petclinic-go/internal/db/visit_repo.go",
+      "sha256": "242a0d31feadd994b6c29420e0cceebafb09273ec637884d424df230b6dd2b76",
+      "size": 1161
+    },
+    {
+      "path": "petclinic-go/internal/handlers/field_errors.go",
+      "sha256": "8ff3c2505f638fd48a8db0fc2dde50193b9572256b156020d837d780d27e8b9e",
+      "size": 117
+    },
+    {
+      "path": "petclinic-go/internal/handlers/flash.go",
+      "sha256": "4919f6194bd0c684bfe249784232098d271915a9ddb4e971d75fd45cdf152089",
+      "size": 1248
+    },
+    {
+      "path": "petclinic-go/internal/handlers/funcs.go",
+      "sha256": "fbe4c9d168f16175b8f889d57240203a31a2ce65bd95b134f9dc8ef558de0675",
+      "size": 580
+    },
+    {
+      "path": "petclinic-go/internal/handlers/main.go",
+      "sha256": "2d9bbbf63d4fc0194583b9187d93106aa43ca0a15ef771096bb3737c5cae82b9",
+      "size": 155
+    },
+    {
+      "path": "petclinic-go/internal/handlers/owners.go",
+      "sha256": "729cf0a39a568181ad41e1dea76370f4140c198ea69de8c37b7e8062b2ddc5c4",
+      "size": 12152
+    },
+    {
+      "path": "petclinic-go/internal/handlers/render.go",
+      "sha256": "3ffbe16034610a4f0190cd93b69715eab51f427703386d80bb5ac9df3081ef18",
+      "size": 2243
+    },
+    {
+      "path": "petclinic-go/internal/handlers/vets.go",
+      "sha256": "65ac27a4ad4d9f356ef7c4b11223f77e6db0fc112d260cb9836fd70f8b631d4e",
+      "size": 1820
+    },
+    {
+      "path": "petclinic-go/internal/models/base.go",
+      "sha256": "bff9af48bd25a23e0fbf3adf6d599e7798f5b236a18d0d0adcd8f542726c90cc",
+      "size": 883
+    },
+    {
+      "path": "petclinic-go/internal/models/owner.go",
+      "sha256": "8791712e76fc4a0c1f8dd416150eb2a5c342b2c91319ebc0b8abe7e9a8d91c42",
+      "size": 1345
+    },
+    {
+      "path": "petclinic-go/internal/models/pet.go",
+      "sha256": "85051e10aaf13c92fb7341c0e0a49572a86512bdc47b2fda92161d830cfcea73",
+      "size": 495
+    },
+    {
+      "path": "petclinic-go/internal/models/types.go",
+      "sha256": "2d17a626f2d649af673780523a38f701cba13f0a3db58731f7dc8e29cbaa99c3",
+      "size": 193
+    },
+    {
+      "path": "petclinic-go/internal/models/vet.go",
+      "sha256": "d558848a831b2f62bf6b365ced55311ecb23b7c890bb356bef98beb7fe4f4835",
+      "size": 276
+    },
+    {
+      "path": "petclinic-go/internal/models/visit.go",
+      "sha256": "799738c13c7acc35b7a3d24b262f82876c7b946a2db5565d3c29cfd1d7522e29",
+      "size": 166
+    },
+    {
+      "path": "petclinic-go/internal/seed/fixture.go",
+      "sha256": "86e043848889b42918b1bf71953691010d990761e18a9abda29f4b05eb1ad65e",
+      "size": 4347
+    },
+    {
+      "path": "petclinic-go/internal/services/clock.go",
+      "sha256": "a8e265b0bcc57532af7221de17e4205a94564a4592736129760c6eb0a4ca268e",
+      "size": 1424
+    },
+    {
+      "path": "petclinic-go/internal/services/owner_service.go",
+      "sha256": "97746ef11241e590b671bf2d8fa67a4a8812c29af264d21e69de62e93e77060d",
+      "size": 3147
+    },
+    {
+      "path": "petclinic-go/internal/services/pet_service.go",
+      "sha256": "28192c5e608c6e40915cd16e7ca64c5e7a8d9ff804017eec63089f6a3036422a",
+      "size": 3163
+    },
+    {
+      "path": "petclinic-go/internal/services/result.go",
+      "sha256": "5b0eead4b6dfb2e5d379d3752649343265e0babb446c92e1b6a7f5773ab3a246",
+      "size": 1126
+    },
+    {
+      "path": "petclinic-go/internal/services/vet_service.go",
+      "sha256": "ff7803b412579ed57995f3c4fb06a653572fc918dc3b1d0e3b479b0dab649cb9",
+      "size": 1241
+    },
+    {
+      "path": "petclinic-go/internal/services/view_queries.go",
+      "sha256": "919c9e82c115f1628a254dc4efb6b65d410074ac8fbac26e633c522b330dcd8c",
+      "size": 590
+    },
+    {
+      "path": "petclinic-go/internal/services/visit_service.go",
+      "sha256": "ce8a9d550fb38e8c025b26bc76e255ba1d58c6e2ca5cade9b42d0c5558273bdd",
+      "size": 1284
+    },
+    {
+      "path": "petclinic-go/main.go",
+      "sha256": "fc8a24e90f83edef93d0547b013878712a89b8849cad7c577071f7e18a9c4a28",
+      "size": 2355
+    },
+    {
+      "path": "petclinic-go/main_test.go",
+      "sha256": "0ac74ff5c982b22510a098871cacb8b389e4fea87b4f4e5740d520e2d2c50bc7",
+      "size": 14412
+    },
+    {
+      "path": "petclinic-go/readiness_r1_test.go",
+      "sha256": "67fff478c319e035a76a95bab3a295b4003cf4b285aa72bd5af1b810278b3645",
+      "size": 4741
+    },
+    {
+      "path": "petclinic-go/static/css/style.css",
+      "sha256": "d82ae50bd065395ce73d78c2e43887ceb06ba342cc94a93da22d30b8ecc995ca",
+      "size": 2516
+    },
+    {
+      "path": "petclinic-go/templates/base.html",
+      "sha256": "62ebd6b6ba4cd801524b2ff512ba1bd4a0265cc999f835b7a7d5909ac5678b81",
+      "size": 816
+    },
+    {
+      "path": "petclinic-go/templates/error.html",
+      "sha256": "f5d7ae6358536656731e1e72de3beedefac6253645caf931f506f5fe844bf2fe",
+      "size": 127
+    },
+    {
+      "path": "petclinic-go/templates/owners/details.html",
+      "sha256": "865f3e278420f299fd7ec38047cafecd829674886d1fb8af9bb681770ff753e7",
+      "size": 1179
+    },
+    {
+      "path": "petclinic-go/templates/owners/find.html",
+      "sha256": "df8bb8972818f41bab2bcefe775a731be3364da1ae7d65ea8241bd93fb0a6a5b",
+      "size": 369
+    },
+    {
+      "path": "petclinic-go/templates/owners/form.html",
+      "sha256": "e46ed3877f177b7e7af0ae59fdd416f6b9eb9bd673d75945ae7f09eb130530a7",
+      "size": 1127
+    },
+    {
+      "path": "petclinic-go/templates/owners/list.html",
+      "sha256": "634ef8938bece3754588042fdf9ea6fc6574f14fdc02ba43a7ebe2c37d091289",
+      "size": 821
+    },
+    {
+      "path": "petclinic-go/templates/pets/form.html",
+      "sha256": "487ee6dd8198a4b86a3966de62208d9018b03fc71e46df8262b9e00f54efe6fb",
+      "size": 927
+    },
+    {
+      "path": "petclinic-go/templates/vets/list.html",
+      "sha256": "6385061d869b91ce1d9ce9f436b5b3b0510b5631bfdb336c099aeb992b22fefb",
+      "size": 843
+    },
+    {
+      "path": "petclinic-go/templates/visits/form.html",
+      "sha256": "c8014c8345bb3d298b44c55a2d0f4fc18512c898c40122e480674e454c0e1edd",
+      "size": 621
+    },
+    {
+      "path": "petclinic-go/templates/welcome.html",
+      "sha256": "ced2217805c5a75b1a1035ae34ec89215c88f24e7426dbd965b6d73980762fdc",
+      "size": 324
+    },
+    {
+      "path": "petclinic-go/vets_test.go",
+      "sha256": "1c5f4945ecc8e506b99c6ee3da6fbab4a7b95737b6c91e073011c22dd4ce8ca0",
+      "size": 3228
+    },
+    {
+      "path": "petclinic-java/.editorconfig",
+      "sha256": "a9a457ecb098f2f27c2b76bd6a7b0eeb5575aaf3939c125af3500c347754809d",
+      "size": 344
+    },
+    {
+      "path": "petclinic-java/.gitattributes",
+      "sha256": "bf25544e3fccf82fe3cf2cafbd744ff2302619c24001fdf566ba813392618ee8",
+      "size": 145
+    },
+    {
+      "path": "petclinic-java/.gitignore",
+      "sha256": "f363f3959ef3fa0c56d8d756141d6f8852e468606b443cf97e481ea929ec8c31",
+      "size": 598
+    },
+    {
+      "path": "petclinic-java/.mvn/wrapper/maven-wrapper.properties",
+      "sha256": "488e1b3f2e641779d4636abf9390845f901e64607261bc3c0b0bfe4fe96e6706",
+      "size": 168
+    },
+    {
+      "path": "petclinic-java/LICENSE.txt",
+      "sha256": "56dfc19e0dc836e30177332f73e8e6fbc297941acf3d906eec6eaaa46c2c452a",
+      "size": 11360
+    },
+    {
+      "path": "petclinic-java/README.md",
+      "sha256": "bb6b072a905df601e6d5db943dfba030375013cebddaa149a0fdc8dee8093be7",
+      "size": 4042
+    },
+    {
+      "path": "petclinic-java/build.gradle",
+      "sha256": "e69845805301a92db8877b0f73a3705cf9131b4f548b1b270929c15b3f113afe",
+      "size": 3382
+    },
+    {
+      "path": "petclinic-java/docker-compose.yml",
+      "sha256": "59e0a7d8a893bc73608ed0472910b85217e0832d10c06a6810f96b88d4970ebf",
+      "size": 488
+    },
+    {
+      "path": "petclinic-java/gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "497c8c2a7e5031f6aa847f88104aa80a93532ec32ee17bdb8d1d2f67a194a9c7",
+      "size": 48462
+    },
+    {
+      "path": "petclinic-java/gradle/wrapper/gradle-wrapper.properties",
+      "sha256": "e0846bd420bf1543f500e0c9b35c01d84611b0f1afe01e24a82d0eca53c33ccb",
+      "size": 281
+    },
+    {
+      "path": "petclinic-java/gradlew",
+      "sha256": "ab5c0cad16305af2e619c159c1f58dd68d07fab9c11e36701e109c0277407f7a",
+      "size": 8654
+    },
+    {
+      "path": "petclinic-java/gradlew.bat",
+      "sha256": "475c4f08cd57cf2faa819e7f36d72aa93f0ad646ea23a8f7fa3ef54dee1cbc52",
+      "size": 2846
+    },
+    {
+      "path": "petclinic-java/mvnw",
+      "sha256": "eefa96061192845dd75578d38480582ff7850a496ee0759737c1833504611e23",
+      "size": 11850
+    },
+    {
+      "path": "petclinic-java/mvnw.cmd",
+      "sha256": "445754976aeea416c176f0bcadd45d74cafe8b47192f9bbbe7c152376ed6fadc",
+      "size": 8541
+    },
+    {
+      "path": "petclinic-java/pom.xml",
+      "sha256": "7e61df0a43d538a5404e8130a55b8085541ec8e841fcf39f81bb6d3d81dcd2f4",
+      "size": 15955
+    },
+    {
+      "path": "petclinic-java/settings.gradle",
+      "sha256": "f6468724ac5adae1f9e17c61eac5f20f849c6af43c8e2a94222d6e59ce6abce1",
+      "size": 38
+    },
+    {
+      "path": "petclinic-java/src/checkstyle/nohttp-checkstyle-suppressions.xml",
+      "sha256": "696098a186b1c0b7c77f0ecb3a66d181222386cea4e9ddefb06f6a56c8521e45",
+      "size": 470
+    },
+    {
+      "path": "petclinic-java/src/checkstyle/nohttp-checkstyle.xml",
+      "sha256": "c2d2e71ea2f598085dd25140e6820a3131b1d55d5544fe6a43ce5d4184e91045",
+      "size": 412
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java",
+      "sha256": "9d99b4b59cc6e185e9a27964b24ede04180ca34211a7e19f968249ee3dac9df3",
+      "size": 1144
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/PetClinicRuntimeHints.java",
+      "sha256": "2a365e4c85ec16300ccc6101e2543980a30ea72c34c6a0c51d5e56c0d5ad6633",
+      "size": 1715
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/application/CanonicalText.java",
+      "sha256": "613460f960b1d94babfb7bc615d43d977b92c8576d4f815b62450b3a81893e6d",
+      "size": 1360
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/application/ControlledCoreConfiguration.java",
+      "sha256": "966f8dc39d6f0028f67ad3a2cf86b2347c31c9e942351401602000fc7e5657ac",
+      "size": 453
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/application/OwnerInput.java",
+      "sha256": "1547e21fe017fe8f17d82ca5838e5fb00ac44cece2e66c6e6a42077c465deb20",
+      "size": 172
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/application/OwnerService.java",
+      "sha256": "cd9059e1399517ab2718b36cfbd3e87cc65928309ba0cdf704ad6fa09e85e379",
+      "size": 3311
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/application/PageResult.java",
+      "sha256": "bb16b89460576b1ad942f10d5bd5edb6827f78c2d5f8a293168aecd156538d4b",
+      "size": 244
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/application/PetInput.java",
+      "sha256": "e717d42ef92a27185ea84be8070e7ca68dc5ac8bce8e22a1c5a42e405b2dbdea",
+      "size": 170
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/application/PetService.java",
+      "sha256": "495d86b421683718dd98e5e7315c1b73d9039c7704ca459a21ab8f0d67171ff4",
+      "size": 3544
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/application/ResultCategory.java",
+      "sha256": "fa2e3aa8889fb4a2e40e000ac5836fd3e68d92d4addadb1bfc525a9a57590c85",
+      "size": 147
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/application/ServiceResult.java",
+      "sha256": "549879b531685770fcb51cfe97f531f82953ea529a1225a21562ed6509c8207f",
+      "size": 669
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/application/VetService.java",
+      "sha256": "54c6bdb2f546d3eff66ded3cc7eb28bc15dbf699994404762a273fd639a0db2c",
+      "size": 1232
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/application/VisitInput.java",
+      "sha256": "412afdbe7c2742a79f7ba18449fd96042e84dc0e498ca713dc0705339a877f74",
+      "size": 155
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/application/VisitService.java",
+      "sha256": "2cb706890a85cafff8684bb5c34cd0a97de3f40650bdcaa9026eb054eff67d58",
+      "size": 1828
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/model/BaseEntity.java",
+      "sha256": "2c8f47a328f8bc4ad0ed887890dcf731469ec8f1032b5420d173c7aa5a352600",
+      "size": 1344
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java",
+      "sha256": "0cbe79c21af7642f7933eeab765409389d8a15bc1970a0fc4603af5c4626094e",
+      "size": 1429
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/model/Person.java",
+      "sha256": "5f2a5e341f6b7bb8d43705916b37c8b388a2f0a65503634396d39843d4c6e430",
+      "size": 1415
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/model/package-info.java",
+      "sha256": "60ad8255055c10e2af03b3b456527ba28f8def8d520037eb7230f647a634b387",
+      "size": 755
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/owner/Owner.java",
+      "sha256": "b465e3407f9aa9e2ec8b40228a0485286ffdfa4cea0834c75bd9a6709531b957",
+      "size": 4861
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+      "sha256": "1b8d018791c5b1191613d533f36f685c743c589e0ca111328a0e32e80e346868",
+      "size": 6161
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/owner/OwnerRepository.java",
+      "sha256": "654cc5a38b2806748116caf4fbd6a99010a35605db32a12707078c34ccec2cd9",
+      "size": 2298
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/owner/Pet.java",
+      "sha256": "ec77c2d70ae043c6eb441e47ebc93a3d848d8ae9729068e8f4e997aedfa0bbd7",
+      "size": 2186
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/owner/PetController.java",
+      "sha256": "f18ae92830756abc5d75af0fca23e6ed5e783bcd896eb2805f905a597c1c6e23",
+      "size": 5604
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/owner/PetType.java",
+      "sha256": "9e64329633ce98a96f18cecf7426338d57b753fd24b7b47f7af483467a3df92e",
+      "size": 951
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/owner/PetTypeFormatter.java",
+      "sha256": "af232944dba211094ee5f6b5b3e2bc9696e46ba8f40cad0e5bf7e0b283aacac7",
+      "size": 1987
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/owner/PetTypeRepository.java",
+      "sha256": "696705e51ab5835ac28630397de2d3f3541d3f419f19461e11755a9aac2afa04",
+      "size": 1208
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/owner/PetValidator.java",
+      "sha256": "4aeb7e2c156265f0f4e083ae375f20855713215a330c0ffaaa38bf06bf21901a",
+      "size": 1926
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/owner/Visit.java",
+      "sha256": "e11cccaab2094099608829e7903ea7b38897bc6cc7a17b367f886ae08ddbef53",
+      "size": 1760
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/owner/VisitController.java",
+      "sha256": "2b4591495f80811522be2686b15d2913602267f483d002faa0e0307e4b8d2337",
+      "size": 4119
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/owner/package-info.java",
+      "sha256": "ef81fe2aec55635182295f564699812c334c9a6ccf85b0bae1fe7e38d487c05a",
+      "size": 675
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/package-info.java",
+      "sha256": "517071851080c7b62c81842b14d0abf5a8cbc2b270fecd00b19ef580c9e29d59",
+      "size": 669
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/system/CacheConfiguration.java",
+      "sha256": "1375dfc554a1efa859d2e54cf6fe82724aecea8b46d0c2ab06aabd1aa14ef9da",
+      "size": 2014
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/system/CrashController.java",
+      "sha256": "d7c003dc6357596eefa345eff63ecf3909a50238e030e3c93f09426e537ba517",
+      "size": 1204
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/system/WebConfiguration.java",
+      "sha256": "d9eb227f4ffcd434b2000ac30fce9b5e341f85e893c4b3536b50fbbc15384b92",
+      "size": 1947
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/system/WelcomeController.java",
+      "sha256": "cfdffa794c8ec7a0c634a7d39d39f9abc1dd2ddc4b4d7a591b341136015a6f66",
+      "size": 898
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/system/package-info.java",
+      "sha256": "0abef93e8f17f46c984af46d98e7e5308dea22b4bce4cca6c7776d6773aa968a",
+      "size": 676
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/vet/Specialty.java",
+      "sha256": "0fa07bcb3b7b4ddb380a278d98dcfe03bec5e3a1e42b9f08c555d75a6be256d0",
+      "size": 998
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/vet/Vet.java",
+      "sha256": "a21324446e61e9ccadaea76c3b6d9414acc67a257fe28639118db4f94f6ac703",
+      "size": 2218
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/vet/VetController.java",
+      "sha256": "9e7d4e7c57eae83986f3783e028225989563a418f57872391ee1f2bd21fb1347",
+      "size": 3022
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/vet/VetRepository.java",
+      "sha256": "732888e66084f9f94dd79c181e29dbbe2c752959c10ebf82b0940700f61c0dde",
+      "size": 1994
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/vet/Vets.java",
+      "sha256": "8a9b86de5dd337047eacd492f03526974d82e3765e0a628341a190ffb1bb1707",
+      "size": 1215
+    },
+    {
+      "path": "petclinic-java/src/main/java/org/springframework/samples/petclinic/vet/package-info.java",
+      "sha256": "a30b355dc2cfabd423e1c9171331288f5e343d8746ad8d12363e9d3f87816fc3",
+      "size": 673
+    },
+    {
+      "path": "petclinic-java/src/main/resources/application-mysql.properties",
+      "sha256": "a9c49d859a6df2d2c0d3ebc9cfbef7b633593ad2610f162f5a09466b73a08123",
+      "size": 299
+    },
+    {
+      "path": "petclinic-java/src/main/resources/application-postgres.properties",
+      "sha256": "8ce709f68cabbd711d47856a73ec03a42f8fd1035aa6f4a96ae240ca768af4c5",
+      "size": 319
+    },
+    {
+      "path": "petclinic-java/src/main/resources/application.properties",
+      "sha256": "67c1e7e0a0443d290301449110005ab75d223add305ed9c06897437df686de0e",
+      "size": 981
+    },
+    {
+      "path": "petclinic-java/src/main/resources/banner.txt",
+      "sha256": "a1f737eeeb0a9b3dc9d6f9e0b991c9a1dced6db109d7309e7b7cb90f687f48e3",
+      "size": 709
+    },
+    {
+      "path": "petclinic-java/src/main/resources/db/h2/data.sql",
+      "sha256": "161d21917b67dc3c5e2dad7b506237dedbb9edaaf52a7b382deecf5a495d5c65",
+      "size": 3243
+    },
+    {
+      "path": "petclinic-java/src/main/resources/db/h2/schema.sql",
+      "sha256": "a335e9edacbf9c9095f3819c50e02a1ef3cf6961e7e1f542448bb36afc491610",
+      "size": 2162
+    },
+    {
+      "path": "petclinic-java/src/main/resources/db/mysql/data.sql",
+      "sha256": "de5983e3f63069e89fdd5bfc4294b2a8458e1883f23b2cdb44abb216f26d0aee",
+      "size": 3200
+    },
+    {
+      "path": "petclinic-java/src/main/resources/db/mysql/petclinic_db_setup_mysql.txt",
+      "sha256": "90ec2a23f78709c4e909dad0fac260acc6b54907cddd59fca24d1de9c6e532fc",
+      "size": 1690
+    },
+    {
+      "path": "petclinic-java/src/main/resources/db/mysql/schema.sql",
+      "sha256": "f09e50bf4e8cec8a32df3aef0e00b815d89481fc386fad82f8ca1493caf0fa9c",
+      "size": 1573
+    },
+    {
+      "path": "petclinic-java/src/main/resources/db/mysql/user.sql",
+      "sha256": "a0eb9310bd5a01dd47b622538d1d808a217a4a22478cd91bb6fee83c994c8002",
+      "size": 277
+    },
+    {
+      "path": "petclinic-java/src/main/resources/db/postgres/data.sql",
+      "sha256": "2d9e8bbf98d5267a15adb141342a67c5efef1e08de580fc7efa98c6d97b763a4",
+      "size": 6422
+    },
+    {
+      "path": "petclinic-java/src/main/resources/db/postgres/petclinic_db_setup_postgres.txt",
+      "sha256": "19fb0228e4ca8c07d89f123204e7def18dcda519ff74819d0251dbcdbd958b29",
+      "size": 857
+    },
+    {
+      "path": "petclinic-java/src/main/resources/db/postgres/schema.sql",
+      "sha256": "c6e4b61e9ffabf2d89e2237738ac8a3a8b766030bd0a1b235e3f7b4be63221d0",
+      "size": 1699
+    },
+    {
+      "path": "petclinic-java/src/main/resources/messages/messages.properties",
+      "sha256": "a42ec599fdd39375aa6ba848f4560f2c6366b09fa360631c9ab69051eb88328a",
+      "size": 1232
+    },
+    {
+      "path": "petclinic-java/src/main/resources/messages/messages_de.properties",
+      "sha256": "2196a3bdfa98d7faa69567a67868933e98bcf370488ee184e977612ca2e4c420",
+      "size": 1447
+    },
+    {
+      "path": "petclinic-java/src/main/resources/messages/messages_en.properties",
+      "sha256": "9a73ca97a971bcb58cf5819b00454e63c7339331d93f9ee4662162a838ad413b",
+      "size": 110
+    },
+    {
+      "path": "petclinic-java/src/main/resources/messages/messages_es.properties",
+      "sha256": "2150d5da4b9e486eb9907d4226e7ef4c06274cd99aa3e464860eac267fd36c9b",
+      "size": 1431
+    },
+    {
+      "path": "petclinic-java/src/main/resources/messages/messages_fa.properties",
+      "sha256": "c80a395eee9cc7147b48fb4705401f57dbff6cfaf46da15050016c450d436ae6",
+      "size": 1687
+    },
+    {
+      "path": "petclinic-java/src/main/resources/messages/messages_hi.properties",
+      "sha256": "4aca6c8603333662d9a9507d9d40f922718157b43a1ec9df49ee885f1ec7b440",
+      "size": 4164
+    },
+    {
+      "path": "petclinic-java/src/main/resources/messages/messages_ja.properties",
+      "sha256": "f375a79014b4289571ef85ed290903bb08229afae77d55af452d0e45bd719b1b",
+      "size": 1602
+    },
+    {
+      "path": "petclinic-java/src/main/resources/messages/messages_ko.properties",
+      "sha256": "7e8d64e2de5fed35b413c2215eff23dcac797e93a56efbe30b0b9fa51fb10bf0",
+      "size": 1493
+    },
+    {
+      "path": "petclinic-java/src/main/resources/messages/messages_pt.properties",
+      "sha256": "f372835f966a8793d1b6553b04e50f92dcd19ea013dd8d0633dc680dd5ff2fe3",
+      "size": 1474
+    },
+    {
+      "path": "petclinic-java/src/main/resources/messages/messages_ru.properties",
+      "sha256": "4fcb4afd2d30138996c019608c30f670b961647466dc9c37f173a899cc7d1d39",
+      "size": 2032
+    },
+    {
+      "path": "petclinic-java/src/main/resources/messages/messages_tr.properties",
+      "sha256": "f73d06f2fc12d159b3b9fed831b3437f8b0245fb22f97e509df571b4f4cde103",
+      "size": 1318
+    },
+    {
+      "path": "petclinic-java/src/main/resources/static/resources/css/petclinic.css",
+      "sha256": "839570356c80e992cba922021e8f12e0baf84563e2aca688b15791dec8ea693a",
+      "size": 278931
+    },
+    {
+      "path": "petclinic-java/src/main/resources/static/resources/fonts/montserrat-webfont.eot",
+      "sha256": "29e202a22d1ee04e74893ebd3adf4103d09b191477077d10a7785915e7b62ee4",
+      "size": 20979
+    },
+    {
+      "path": "petclinic-java/src/main/resources/static/resources/fonts/montserrat-webfont.svg",
+      "sha256": "b0f7c984e112956977df1ca3833838150b2fe786732411df9693cd9ec5a9f91c",
+      "size": 84634
+    },
+    {
+      "path": "petclinic-java/src/main/resources/static/resources/fonts/montserrat-webfont.ttf",
+      "sha256": "de07c23f54404d0a3be116a48378b27ee588a63999f6e14e3276d807ec422e59",
+      "size": 42692
+    },
+    {
+      "path": "petclinic-java/src/main/resources/static/resources/fonts/montserrat-webfont.woff",
+      "sha256": "effdf66928d36c8e909bd6ab7a976f1cc52647655d9c507cccbaed7c5fac4d4d",
+      "size": 24240
+    },
+    {
+      "path": "petclinic-java/src/main/resources/static/resources/fonts/varela_round-webfont.eot",
+      "sha256": "a5a520a5875692ae39c2f99dcef268181bf53711636a450e9d4112c222ad4668",
+      "size": 28963
+    },
+    {
+      "path": "petclinic-java/src/main/resources/static/resources/fonts/varela_round-webfont.svg",
+      "sha256": "79c3ac674e684446998f4dbfb72f5eea37a2d5a3d98504e47de478c7298f725f",
+      "size": 370273
+    },
+    {
+      "path": "petclinic-java/src/main/resources/static/resources/fonts/varela_round-webfont.ttf",
+      "sha256": "43ae2535586cf9167c65c0a75143cf3e0e07e4eedb8d3de9adaaa003fec640c5",
+      "size": 63044
+    },
+    {
+      "path": "petclinic-java/src/main/resources/static/resources/fonts/varela_round-webfont.woff",
+      "sha256": "65bafcfe682d2c1e13579ab9b44a72d4d4c7d13cfc114123051124e6f3907f33",
+      "size": 32712
+    },
+    {
+      "path": "petclinic-java/src/main/resources/static/resources/images/favicon.png",
+      "sha256": "0bc3f6a4f2d564abab734219d24f2c33662c2fff62d3e0e484b0a0fe7d4e0b6c",
+      "size": 528
+    },
+    {
+      "path": "petclinic-java/src/main/resources/static/resources/images/pets.png",
+      "sha256": "b6c2e3df2f52fc3b31373cf8951778e41545591df0a8be0eca92e4f574769aef",
+      "size": 67721
+    },
+    {
+      "path": "petclinic-java/src/main/resources/static/resources/images/spring-logo-dataflow-mobile.png",
+      "sha256": "298ad70d96d8acfd8e5084b756e03dfdc882579482222c44a62a6fa268effdbb",
+      "size": 3705
+    },
+    {
+      "path": "petclinic-java/src/main/resources/static/resources/images/spring-logo-dataflow.png",
+      "sha256": "377d7fec1dd74c6990393d4c5638376d1ba0419e5160675774e6a326fbd0eb9c",
+      "size": 6888
+    },
+    {
+      "path": "petclinic-java/src/main/resources/static/resources/images/spring-logo.svg",
+      "sha256": "00069072121a38646c0823eb053d62b7cae6eb07cd879402a042ce4ed0f30e21",
+      "size": 7935
+    },
+    {
+      "path": "petclinic-java/src/main/resources/templates/error.html",
+      "sha256": "4803734326c42e1ba07b0f1b8e5471fbb919821188984f0abd6b28d02e7dea53",
+      "size": 776
+    },
+    {
+      "path": "petclinic-java/src/main/resources/templates/fragments/inputField.html",
+      "sha256": "5c6a3aca6d40db30508890d3e4833a0d0505d8deb36a751bc8eb554206ec9ad7",
+      "size": 1091
+    },
+    {
+      "path": "petclinic-java/src/main/resources/templates/fragments/layout.html",
+      "sha256": "ed52e1986bad09c16367bdf97e5bafb6ca55f6754c7a24eab14d718b4cc44bd3",
+      "size": 3211
+    },
+    {
+      "path": "petclinic-java/src/main/resources/templates/fragments/selectField.html",
+      "sha256": "bae17ba02ad58fbf59139cff8346c62352d56c4f977a06c414c8fdeec4a3eb98",
+      "size": 980
+    },
+    {
+      "path": "petclinic-java/src/main/resources/templates/owners/createOrUpdateOwnerForm.html",
+      "sha256": "a4672fd8918978eb6cbc975a202c948f7b1d525b596c7cb54fa7f637a3803c7f",
+      "size": 1073
+    },
+    {
+      "path": "petclinic-java/src/main/resources/templates/owners/findOwners.html",
+      "sha256": "8e18cd0058ac41b8746aa21e6084f3e39b7c0a774defa918cfdc25513bf05c83",
+      "size": 1150
+    },
+    {
+      "path": "petclinic-java/src/main/resources/templates/owners/ownerDetails.html",
+      "sha256": "adf2ef3ba0e6994f67bed35b6bf3ee9f7d3197af96bec35c90c003dba74bfbf2",
+      "size": 2887
+    },
+    {
+      "path": "petclinic-java/src/main/resources/templates/owners/ownersList.html",
+      "sha256": "0592b5f3bd373b806e9bc7149f5d9667403f1b47cdb38d454cbffabdde82b6a0",
+      "size": 2423
+    },
+    {
+      "path": "petclinic-java/src/main/resources/templates/pets/createOrUpdatePetForm.html",
+      "sha256": "b1af6097ef7275d1a59aa32e50835dc134702eb51a67aa0ed62e68b73deed268",
+      "size": 1230
+    },
+    {
+      "path": "petclinic-java/src/main/resources/templates/pets/createOrUpdateVisitForm.html",
+      "sha256": "7c225e4ff3b1acf9bef865ca0c33b098f7c2581fba3923a4c02f6f42df0a7553",
+      "size": 1788
+    },
+    {
+      "path": "petclinic-java/src/main/resources/templates/vets/vetList.html",
+      "sha256": "f3d365c7fbb347f829732f3d7d52b28a3256f026438e320b32da6df54d381ebb",
+      "size": 2192
+    },
+    {
+      "path": "petclinic-java/src/main/resources/templates/welcome.html",
+      "sha256": "5c210fb0a3b5c32b1a2986beed3e4ca279df08b92e369ccc15cc65eda96d55ea",
+      "size": 375
+    },
+    {
+      "path": "petclinic-java/src/main/scss/header.scss",
+      "sha256": "d821032e01174e208f52eacc9a15987a63bc01eac3e0f1ed2682244ac30e5745",
+      "size": 1386
+    },
+    {
+      "path": "petclinic-java/src/main/scss/petclinic.scss",
+      "sha256": "df8919d8604ea40035ef07bb0b47d617692b06d4be38b12b6796e71856de2294",
+      "size": 4403
+    },
+    {
+      "path": "petclinic-java/src/main/scss/responsive.scss",
+      "sha256": "45c953ffce047758ef33c17793392397a2dc9d535fce79ea19a06a4b640c7ab4",
+      "size": 678
+    },
+    {
+      "path": "petclinic-java/src/main/scss/typography.scss",
+      "sha256": "5091e9376e4cf8117dde2fdb08ed3d91d1334966cfef0f7fe0e6b5d2879933a4",
+      "size": 1472
+    },
+    {
+      "path": "petclinic-java/src/test/java/org/springframework/samples/petclinic/MySqlIntegrationTests.java",
+      "sha256": "d6d45501b3bf141644683974cab727d2982062962f74eb38a1f08c5087256fcd",
+      "size": 2645
+    },
+    {
+      "path": "petclinic-java/src/test/java/org/springframework/samples/petclinic/MysqlTestApplication.java",
+      "sha256": "c74523e82c36e1d4fbde13fd308a47d1eb11c32c3265edae6930e4213b2d1a70",
+      "size": 1529
+    },
+    {
+      "path": "petclinic-java/src/test/java/org/springframework/samples/petclinic/PetClinicConcurrencyTests.java",
+      "sha256": "2c85f0bc9e40966997c5ceab5d54de39a54f58973a9240d3e58178c36da3fc4a",
+      "size": 4629
+    },
+    {
+      "path": "petclinic-java/src/test/java/org/springframework/samples/petclinic/PetClinicIntegrationTests.java",
+      "sha256": "17efbf458ce0a5c54a4b46cedd6c7b16dd05d5bef2f332e94913bd46e28f5674",
+      "size": 2478
+    },
+    {
+      "path": "petclinic-java/src/test/java/org/springframework/samples/petclinic/PostgresIntegrationTests.java",
+      "sha256": "2226b14986be562f616c55d25b61de358dd71633e3e3584990150c79f2aa69e8",
+      "size": 5148
+    },
+    {
+      "path": "petclinic-java/src/test/java/org/springframework/samples/petclinic/application/ControlledCoreContractTests.java",
+      "sha256": "a81dbed2f30e8479d6423ef35a65900a955e9a99ca63d4d8324c40b9895313d8",
+      "size": 23251
+    },
+    {
+      "path": "petclinic-java/src/test/java/org/springframework/samples/petclinic/application/ReadinessRegressionTests.java",
+      "sha256": "5b50881dc6d37599713df01f24691303508830907bf23e90da1f547fa184da78",
+      "size": 11829
+    },
+    {
+      "path": "petclinic-java/src/test/java/org/springframework/samples/petclinic/model/ValidatorTests.java",
+      "sha256": "86acf10e72cb775f8126c2dcc1aa52995004cc6c1f02595c5d821d69b359ee9e",
+      "size": 2793
+    },
+    {
+      "path": "petclinic-java/src/test/java/org/springframework/samples/petclinic/owner/OwnerControllerTests.java",
+      "sha256": "4ed0e06781198bb0958ad756c2355066d9ea2c139ecb90fd015a013c19e89892",
+      "size": 2929
+    },
+    {
+      "path": "petclinic-java/src/test/java/org/springframework/samples/petclinic/owner/OwnerTests.java",
+      "sha256": "a0c5366440acf52c330729cc301419acbc279d22c4bc252e0ae70aa02098095d",
+      "size": 1331
+    },
+    {
+      "path": "petclinic-java/src/test/java/org/springframework/samples/petclinic/owner/PetControllerTests.java",
+      "sha256": "8338af8bff24b300d6a3de7be1dae080ca298b2d65509e279df56745b95a6dcf",
+      "size": 3398
+    },
+    {
+      "path": "petclinic-java/src/test/java/org/springframework/samples/petclinic/owner/PetTypeFormatterTests.java",
+      "sha256": "137f03c4bc02c86f2d1cf100124ac67dd863e8281b4942b099b49e4a2fb95fc5",
+      "size": 2616
+    },
+    {
+      "path": "petclinic-java/src/test/java/org/springframework/samples/petclinic/owner/PetValidatorTests.java",
+      "sha256": "1fd2612b118bded2dbbfded1b9c6c34f1237de60cf224cd510e6fe471c6ef959",
+      "size": 3365
+    },
+    {
+      "path": "petclinic-java/src/test/java/org/springframework/samples/petclinic/owner/VisitControllerTests.java",
+      "sha256": "0bd7d871e810c2bdeece266806122aad1cdcaa343d600c9a3227d1998afd9a65",
+      "size": 3102
+    },
+    {
+      "path": "petclinic-java/src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java",
+      "sha256": "e5217512ab6583eb7ceb1298906daff13c48e416aa2b5303b2b152b410faa8c2",
+      "size": 10298
+    },
+    {
+      "path": "petclinic-java/src/test/java/org/springframework/samples/petclinic/service/EntityUtils.java",
+      "sha256": "9e54d9b9976128b9aff1845201a8a8ced8ebfa0b7fdfd0904a6763ba31efa2a9",
+      "size": 1901
+    },
+    {
+      "path": "petclinic-java/src/test/java/org/springframework/samples/petclinic/system/CrashControllerIntegrationTests.java",
+      "sha256": "e3237a6754842dccf92abc2ebfb7a515d79de55a482e165580ed2f39e529dbf3",
+      "size": 4213
+    },
+    {
+      "path": "petclinic-java/src/test/java/org/springframework/samples/petclinic/system/CrashControllerTests.java",
+      "sha256": "1b7da80161788a0429a1949b421931aadd72fd5a1422b7cc0c2823c499c329df",
+      "size": 1326
+    },
+    {
+      "path": "petclinic-java/src/test/java/org/springframework/samples/petclinic/system/I18nPropertiesSyncTest.java",
+      "sha256": "b99f0289c84aaa6d3fb1503ea9fdf8472171fe6e65dbb25f1cc9b820764c83f6",
+      "size": 4231
+    },
+    {
+      "path": "petclinic-java/src/test/java/org/springframework/samples/petclinic/system/WelcomeControllerTests.java",
+      "sha256": "805bc085bfd0132307e82c20db0a36132df04bfec5b1f21addbefcf2a32ccfae",
+      "size": 1575
+    },
+    {
+      "path": "petclinic-java/src/test/java/org/springframework/samples/petclinic/vet/VetControllerTests.java",
+      "sha256": "8f1e1a711dad04677cc6cdfa0da8406850d45236725b65ea12cc04a59e038808",
+      "size": 2476
+    },
+    {
+      "path": "petclinic-java/src/test/java/org/springframework/samples/petclinic/vet/VetTests.java",
+      "sha256": "d481304b6cfaa573b08d8c727402bb4f3fe61736e1a8b762a34a5571da86ac44",
+      "size": 1313
+    },
+    {
+      "path": "petclinic-java/src/test/jmeter/petclinic_test_plan.jmx",
+      "sha256": "82a070eeb3e438731cc1066b8f9777717437dbb96b262a51c1f869ec3cfbd151",
+      "size": 32098
+    },
+    {
+      "path": "petclinic-js/README.md",
+      "sha256": "d1c0b26f2da72ba864c3f4b648c914fff2ba6a5285fb40681c9c0bb67727937b",
+      "size": 3823
+    },
+    {
+      "path": "petclinic-js/package-lock.json",
+      "sha256": "c6330cc6091f255f0e244a12a0c8f09aa63978422182f74dc27114d34fbcc47c",
+      "size": 58458
+    },
+    {
+      "path": "petclinic-js/package.json",
+      "sha256": "5169b56bd5032f6f506054bc92958aa7fec2e86fadf307ad8122ea48f346b4ce",
+      "size": 594
+    },
+    {
+      "path": "petclinic-js/seed.js",
+      "sha256": "1cccce10ee4158715239f7b63f42d745adde58c8e3bad8733e6eaf555cabacec",
+      "size": 2233
+    },
+    {
+      "path": "petclinic-js/server.js",
+      "sha256": "8b3575d93a2b945f711c007065a85d683713e567f245adc81830fb72e720f9c3",
+      "size": 211
+    },
+    {
+      "path": "petclinic-js/src/app.js",
+      "sha256": "640bc4444f6f8c4cc93db4902b0bbc33a4cff9cf8cf2b23f43a78df27f2574ac",
+      "size": 2138
+    },
+    {
+      "path": "petclinic-js/src/db.js",
+      "sha256": "77d5f95e58138a18d5f7db28584a0d2f15c1239a135eaf85e04a6dc0c36fd320",
+      "size": 2045
+    },
+    {
+      "path": "petclinic-js/src/http/viewData.js",
+      "sha256": "f114567cba4373674491957649f32120d823c14d0dd3193b71e0431ed2cb1668",
+      "size": 488
+    },
+    {
+      "path": "petclinic-js/src/middleware/flash.js",
+      "sha256": "3809051ca39ebe1b90d946a38cfece354440e36c5425410e3c702509d9dec1ba",
+      "size": 934
+    },
+    {
+      "path": "petclinic-js/src/models/Owner.js",
+      "sha256": "b1cffc4fb4bad5f4844578ba022c91664d409c200fd332d0fee8b7185d733905",
+      "size": 3335
+    },
+    {
+      "path": "petclinic-js/src/models/Pet.js",
+      "sha256": "604a026b2e97b36a918924bcb86eed50ac08a00ab733766f7925c5c50f2bc943",
+      "size": 2072
+    },
+    {
+      "path": "petclinic-js/src/models/PetType.js",
+      "sha256": "09a3e2aefa74ae434a7928148b38750a13a6e04116f61e93fc7cc3e95baac0d1",
+      "size": 788
+    },
+    {
+      "path": "petclinic-js/src/models/Specialty.js",
+      "sha256": "c2c957a10416faee1068687ffd7873f3558886d0189604ceb3b855fbf78d9bcc",
+      "size": 545
+    },
+    {
+      "path": "petclinic-js/src/models/Vet.js",
+      "sha256": "133bb7cf775bfb8cd65da5c8ca332fe4754fa280f853e609ef242c3c99b761f9",
+      "size": 1772
+    },
+    {
+      "path": "petclinic-js/src/models/Visit.js",
+      "sha256": "444d65fd93ece7d5e265ba7d641dd11a8f51280be1a5183f576d29bb7f8026da",
+      "size": 1109
+    },
+    {
+      "path": "petclinic-js/src/models/base.js",
+      "sha256": "d7f0cd7ae87641295dc5384acfb29b1360c881b3c8aed13a598e58b16e04e7ec",
+      "size": 1225
+    },
+    {
+      "path": "petclinic-js/src/persistence/SqliteStore.js",
+      "sha256": "89bac5ec6a61b98aa01a1cc11b472f36f61a846b5df9dbe4637a62fdbddce540",
+      "size": 3575
+    },
+    {
+      "path": "petclinic-js/src/public/css/style.css",
+      "sha256": "d82ae50bd065395ce73d78c2e43887ceb06ba342cc94a93da22d30b8ecc995ca",
+      "size": 2516
+    },
+    {
+      "path": "petclinic-js/src/routes/main.js",
+      "sha256": "4bd223b4190dbd0108fbac42d66f14356be62d8c090da65c61da3bf3c364b2e7",
+      "size": 157
+    },
+    {
+      "path": "petclinic-js/src/routes/owners.js",
+      "sha256": "8f1196569827a1b3322b9dfeda1103e45025feb7ead461ce00310f65748853ab",
+      "size": 9579
+    },
+    {
+      "path": "petclinic-js/src/routes/vets.js",
+      "sha256": "0b6e07822141abe8ca8fe3b1f26be5a4c98c9d6d6034802f5f6c072e2b17d860",
+      "size": 1608
+    },
+    {
+      "path": "petclinic-js/src/seedFixture.js",
+      "sha256": "df1eb8139967e797ce589fd49f850951ac365ac07ee371834b44d973e68ce78e",
+      "size": 3564
+    },
+    {
+      "path": "petclinic-js/src/services/OwnerService.js",
+      "sha256": "60b7628173f0f61c44847384187ce0f4a9b210a1a140ff06218443a4dcf95db6",
+      "size": 2364
+    },
+    {
+      "path": "petclinic-js/src/services/PetService.js",
+      "sha256": "f1f4f10cc401e4ef02278ac749728fa9496ffd3de2316e17f7cb540764b568d6",
+      "size": 2439
+    },
+    {
+      "path": "petclinic-js/src/services/ServiceResult.js",
+      "sha256": "2b6907a66dc6036d82c23154e21f401f6b65cb888c541eec796f69c9289d101b",
+      "size": 740
+    },
+    {
+      "path": "petclinic-js/src/services/VetService.js",
+      "sha256": "479c323bc2e7cbea50bec60859162fa60e3c01a4d8d45dbc076da7ef8af2c82b",
+      "size": 1387
+    },
+    {
+      "path": "petclinic-js/src/services/VisitService.js",
+      "sha256": "ca42891c360aebd92dcabdacf1196387314717787fa56335b7c959f048598f57",
+      "size": 1060
+    },
+    {
+      "path": "petclinic-js/src/validators.js",
+      "sha256": "40524fd279eafb09699ab5837984aae779d7e06d540b2c2242dbd880fbe5c064",
+      "size": 3002
+    },
+    {
+      "path": "petclinic-js/src/views/_footer.ejs",
+      "sha256": "45af21688d0d3f103679415ac3499c346ed65de7f7784ddbfd7c866a08f1c795",
+      "size": 135
+    },
+    {
+      "path": "petclinic-js/src/views/_header.ejs",
+      "sha256": "f7bed86e2223f90b695c34905a583522cc92e6069273e5251271ab6351f3497b",
+      "size": 784
+    },
+    {
+      "path": "petclinic-js/src/views/error.ejs",
+      "sha256": "abf67215f4dc5c7c14b3fe88ae8e60cc69ba38eb90ebf179012c262abed1918f",
+      "size": 172
+    },
+    {
+      "path": "petclinic-js/src/views/owners/details.ejs",
+      "sha256": "add99cd67dc89d18b541cc24c58c76dc507af94159780de33dc9cdcb4fc290cc",
+      "size": 1394
+    },
+    {
+      "path": "petclinic-js/src/views/owners/find.ejs",
+      "sha256": "877f79f9cc666dee33d891a981ed96b4e2dc59c4b2a3f58296346da6401c5a5f",
+      "size": 424
+    },
+    {
+      "path": "petclinic-js/src/views/owners/form.ejs",
+      "sha256": "c3a54dd56fc8e800008b68107f1bf3bb9a3538ece27d15f125b5ef902f433219",
+      "size": 1367
+    },
+    {
+      "path": "petclinic-js/src/views/owners/list.ejs",
+      "sha256": "d671b77c10cd0a3b4a96e64daedb26f1720e13607cdbc5ccfc97c29aac404966",
+      "size": 996
+    },
+    {
+      "path": "petclinic-js/src/views/pets/form.ejs",
+      "sha256": "4410743cfba94d855a79922e3d135e1c5e5985f11a995cb73a412a97d8a2cb58",
+      "size": 1083
+    },
+    {
+      "path": "petclinic-js/src/views/vets/list.ejs",
+      "sha256": "24ef101ae3e6e712066ac48585130de498ce09970c86a7847d2301c7215c31d1",
+      "size": 1007
+    },
+    {
+      "path": "petclinic-js/src/views/visits/form.ejs",
+      "sha256": "152d35736bfa00ef685b7c383ae907fc51cadd84b6ef6846fcb2184e9b8ba553",
+      "size": 755
+    },
+    {
+      "path": "petclinic-js/src/views/welcome.ejs",
+      "sha256": "7abd99abef0627d02673a689b51707d9f4702a1b6017eeb0c670f620e48177af",
+      "size": 373
+    },
+    {
+      "path": "petclinic-js/tests/contract_c0.test.js",
+      "sha256": "ff16957d222264dbaab278758aeab2bfd56d2b11d01f0c592683636083c7ad0a",
+      "size": 15878
+    },
+    {
+      "path": "petclinic-js/tests/helpers.js",
+      "sha256": "9a7f35af5dc25804ac88eec08228ea6bcb8da73f7507f423f22b19d94c4de54c",
+      "size": 1419
+    },
+    {
+      "path": "petclinic-js/tests/native_contract_c0.test.js",
+      "sha256": "9a85351913401c88dfc975b5cae0eb565a9e2944c99b5ec7bcd63e65194155e2",
+      "size": 21923
+    },
+    {
+      "path": "petclinic-js/tests/support/MemoryStore.js",
+      "sha256": "a38a826d5ab8a3c84de12a8531bc297846ef45afbf9a45273ae923afe627895b",
+      "size": 4037
+    },
+    {
+      "path": "petclinic-js/tests/support/authoritative_seed_v1.json",
+      "sha256": "0273cb453571919debef3ebccac1f5eafab8b2cac5106b2422bbfad9294cd7c5",
+      "size": 5238
+    },
+    {
+      "path": "petclinic-js/tests/support/httpHarness.js",
+      "sha256": "4b4ca8c31dc6d7ab8778de1d19777f82cc6dd9c5bb1bc3b6fbb9fa8f2d40b3bd",
+      "size": 1024
+    },
+    {
+      "path": "petclinic-js/tests/test_owners.js",
+      "sha256": "ea72c9eb4e1d065de162c674510790c8a38a97c918aa85bc257a18942e0551ac",
+      "size": 14900
+    },
+    {
+      "path": "petclinic-js/tests/test_vets.js",
+      "sha256": "106f08715268a6adbde63fc8147b165725bf42f352aa93e66e75eb9853563a34",
+      "size": 3240
+    },
+    {
+      "path": "petclinic-python/README.md",
+      "sha256": "acff1139006e570a85ce6482824d7c0a0bd4ff92cc943e96e06a3e5173caf791",
+      "size": 3455
+    },
+    {
+      "path": "petclinic-python/app/__init__.py",
+      "sha256": "1ecd8841ad3256eb57823fbbea7cb4213ac1a4c68b06448cbda30001f62bbfd3",
+      "size": 1216
+    },
+    {
+      "path": "petclinic-python/app/clock.py",
+      "sha256": "9f1f985c0ae28ec71dd534fc85c4287dcaf1ce5d55d64149d751b2487c3fd2f8",
+      "size": 162
+    },
+    {
+      "path": "petclinic-python/app/config.py",
+      "sha256": "30659ba68eebc7297092114f64c673585ce5df27f31eab5e2de0212563d100d0",
+      "size": 847
+    },
+    {
+      "path": "petclinic-python/app/extensions.py",
+      "sha256": "8f41fc8b35247041492c3c43d83f6e1a23d3e90c33239514ac2fb46510ea17d4",
+      "size": 114
+    },
+    {
+      "path": "petclinic-python/app/forms.py",
+      "sha256": "0369b0085017707c6f30ff3fee292ed01af0056c37f15366ce47f2b1f0dd58c6",
+      "size": 1553
+    },
+    {
+      "path": "petclinic-python/app/models.py",
+      "sha256": "c4d54f1827c371de1e57b42645e05c7c712574f03a0f3e7a2fa12d3064739dc4",
+      "size": 5352
+    },
+    {
+      "path": "petclinic-python/app/routes/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "petclinic-python/app/routes/main.py",
+      "sha256": "c711b9c9649ece38e5f8eea886084155a97a2c68c687c285429739f940df1195",
+      "size": 164
+    },
+    {
+      "path": "petclinic-python/app/routes/owners.py",
+      "sha256": "599c368224b2db418ddbd5854751ae3c12a737ac3aa719bf6a9434f117bb631a",
+      "size": 8503
+    },
+    {
+      "path": "petclinic-python/app/routes/vets.py",
+      "sha256": "bdf3f4b722181d978a64defa2a91531a480eaf10d0b753261e415bae6ed23a7b",
+      "size": 1337
+    },
+    {
+      "path": "petclinic-python/app/services/__init__.py",
+      "sha256": "74a1c88b9d2fa49b5463dc241e88b530db090c3b23dd915dceb553e00142fbc7",
+      "size": 272
+    },
+    {
+      "path": "petclinic-python/app/services/inputs.py",
+      "sha256": "c2be64a783d7bf545bece56e423b094c31fccfad93885b8a5d24a9717d8986b1",
+      "size": 1354
+    },
+    {
+      "path": "petclinic-python/app/services/owner_service.py",
+      "sha256": "c88e033e43d60104b4585ab8f9fc194ec5a8cb3ce1d469957422ace5179b26bd",
+      "size": 3506
+    },
+    {
+      "path": "petclinic-python/app/services/pet_service.py",
+      "sha256": "78ce67c5987e249b1ba165332e69cfab7bd44be1c5a2d704cd9289897d3fa04d",
+      "size": 3731
+    },
+    {
+      "path": "petclinic-python/app/services/result.py",
+      "sha256": "215e1d3d1709563f79443120d8b13b008561f882dfc069fbe27414eb82423ec7",
+      "size": 896
+    },
+    {
+      "path": "petclinic-python/app/services/validation.py",
+      "sha256": "17c9211a88adce6b3bea0f29d6bb8c6195ff23c581aaa1c54f3c701c6e280dc0",
+      "size": 1605
+    },
+    {
+      "path": "petclinic-python/app/services/vet_service.py",
+      "sha256": "5ca552c0ef6db65aa5e5ded3ede7916073e3dcfe9ce78888a937103700a68905",
+      "size": 1543
+    },
+    {
+      "path": "petclinic-python/app/services/visit_service.py",
+      "sha256": "574f579697add35f579af7be309cc1ff3acee76255a8753b3f461494ceeed530",
+      "size": 1863
+    },
+    {
+      "path": "petclinic-python/app/static/css/style.css",
+      "sha256": "560d219bff5c3d1117b6e16380722f9ea850bbf314d466abd85b5d818e9d67af",
+      "size": 2575
+    },
+    {
+      "path": "petclinic-python/app/templates/base.html",
+      "sha256": "9e3e1615779d0029cf27e8bcada91d95135f0d0833755ee09529a826fc50793b",
+      "size": 1157
+    },
+    {
+      "path": "petclinic-python/app/templates/error.html",
+      "sha256": "bbf630de3ccb4eb53d3d5bb3c5d068435e9d895c66b4fafb70633c96c3fdfed3",
+      "size": 225
+    },
+    {
+      "path": "petclinic-python/app/templates/owners/details.html",
+      "sha256": "7e630c6510fad4eea41b299a4226b0d06c4c0f398ebdaeafb644049655d9e369",
+      "size": 1405
+    },
+    {
+      "path": "petclinic-python/app/templates/owners/find.html",
+      "sha256": "8189b7868c9ace1fe30654cbd61daaf74b5bf516a43f816805e0db70713caf1e",
+      "size": 494
+    },
+    {
+      "path": "petclinic-python/app/templates/owners/form.html",
+      "sha256": "4ec8520e5c9643462f70d69c0e6e544d9b26914a591a14858599b2f5d6220128",
+      "size": 965
+    },
+    {
+      "path": "petclinic-python/app/templates/owners/list.html",
+      "sha256": "43c864400e5b61df6bb7499b7582922e17d95c00e98da2100a5c366e3937d5ac",
+      "size": 1188
+    },
+    {
+      "path": "petclinic-python/app/templates/pets/form.html",
+      "sha256": "d12fd393269157a8224b3ceaf92de7683f2b7ac3df9d963c7060a2ac2d05a76e",
+      "size": 716
+    },
+    {
+      "path": "petclinic-python/app/templates/vets/list.html",
+      "sha256": "a9258ec8e8d46d19d1c873341a5b6dbed92ec23fb9d3d2badcf050e3314dab04",
+      "size": 1122
+    },
+    {
+      "path": "petclinic-python/app/templates/visits/form.html",
+      "sha256": "74045c062ac6796f2cdd6167044ddfd5007e4fd526b94b6c960e4cbeadd2e711",
+      "size": 616
+    },
+    {
+      "path": "petclinic-python/app/templates/welcome.html",
+      "sha256": "4abec86427ae01bf26806cc9a7ea2b747188526c1475f3bb4065a5a4d17daf04",
+      "size": 437
+    },
+    {
+      "path": "petclinic-python/requirements.txt",
+      "sha256": "cbe95108c874252dbf02fcfc96b40134df297ee4bb14454704f6d7838657c0e9",
+      "size": 106
+    },
+    {
+      "path": "petclinic-python/run.py",
+      "sha256": "6ac1e980da2ef60bcc3901416e221ea5082142579bda562406d6c9f8cf08619f",
+      "size": 126
+    },
+    {
+      "path": "petclinic-python/seed.py",
+      "sha256": "b13cb3103f9b9019a060fb2097d81d5f2e88cbd0a3d3c2c926d0e45bb6ac6140",
+      "size": 4626
+    },
+    {
+      "path": "petclinic-python/tests/conftest.py",
+      "sha256": "5e1034ed25373db75dbffa4dd390fe34bd26c1a704dfa8f22d0b7f0976a5b919",
+      "size": 1437
+    },
+    {
+      "path": "petclinic-python/tests/test_contract_v1.py",
+      "sha256": "19633778837f272c272a2292a197937c28e836110f5774f121ae46c8595c5817",
+      "size": 19013
+    },
+    {
+      "path": "petclinic-python/tests/test_owners.py",
+      "sha256": "b322e9b21bff6d24612b567dc91c608eee3f3f3df0e8e146c96bda336979faf0",
+      "size": 4953
+    },
+    {
+      "path": "petclinic-python/tests/test_readiness_r1.py",
+      "sha256": "7e61b4c3d3d07ea316b2c71902469d68694b980303ce8b6ac03c386f7bcf2393",
+      "size": 4687
+    },
+    {
+      "path": "petclinic-python/tests/test_security_profiles.py",
+      "sha256": "c474f78668bc260ab333cd71052a94a1bb0e0c0652b64ffc81bc225a294df985",
+      "size": 1247
+    },
+    {
+      "path": "petclinic-python/tests/test_vets.py",
+      "sha256": "0723ac970ffc3f7fcbd6dd34cd61d3a8bf5d7a963587622fa9648028a7af341a",
+      "size": 1209
+    }
+  ],
+  "inventory_file_count_excluding_self": 293,
+  "self_hash_policy": "The publication manifest is excluded from its own inventory.",
+  "validation": {
+    "layout_status": "PASS",
+    "native_execution_for_public4": "NOT_REQUIRED_NO_EXECUTABLE_CONSUMER_CHANGED",
+    "new_runtime_results_claimed": false,
+    "prior_native_results": {
+      "java": {
+        "evidence_id": "RELEASE_FIX_PUBLIC3_20260905",
+        "status": "PASS",
+        "collected": 109,
+        "passed": 107,
+        "failed": 0,
+        "skipped": 2,
+        "skip_scope": "MySQL/Docker only",
+        "canonical_tc_passed": 20,
+        "supplementary_passed": 9,
+        "compatibility_passed": 30,
+        "project_validation": "PASS",
+        "runtime": "Temurin 21.0.12+8-LTS / Maven 3.9.16",
+        "result_sha256": "98ece2fa6297749fa6bb4437abdaa2d7ae4faac03323cbcbfe405713579a6a8d",
+        "rerun_for_public4": false,
+        "executable_inputs_unchanged_from_public3": true
+      },
+      "go": {
+        "evidence_id": "RELEASE_FIX_PUBLIC3_20260905",
+        "status": "PASS",
+        "top_level_tests_passed": 27,
+        "canonical_tc_leaf_passed": 20,
+        "supplementary_leaf_passed": 9,
+        "failed": 0,
+        "test_skips": 0,
+        "packages_without_tests": 6,
+        "module_verification": "PASS",
+        "build": "PASS",
+        "runtime": "Go 1.26.5 / Clang 23.1.0 / CGO_ENABLED=1",
+        "result_sha256": "d9dd5c8dfd8e8662c98e7b67eaa0a0596f94301160cb960efa133f2296629ac7",
+        "rerun_for_public4": false,
+        "executable_inputs_unchanged_from_public3": true
+      },
+      "python": {
+        "evidence_id": "PUBLIC2_RUNTIME_VERIFICATION_20260905",
+        "status": "PASS",
+        "collected": 42,
+        "passed": 42,
+        "failed": 0,
+        "skipped": 0,
+        "canonical_tc_passed": 20,
+        "supplementary_passed": 9,
+        "default_security_passed": 1,
+        "result_sha256": "266ec6383264fdf743ec7bcbb87e9002cefcc3572297193fe9ff563f5cf644b5",
+        "rerun_for_public4": false,
+        "executable_inputs_unchanged_from_public3": true
+      },
+      "javascript": {
+        "evidence_id": "PUBLIC2_RUNTIME_VERIFICATION_20260905",
+        "status": "PASS",
+        "collected": 74,
+        "passed": 74,
+        "failed": 0,
+        "skipped": 0,
+        "native_canonical_tc_passed": 20,
+        "dependency_free_tc_passed": 20,
+        "supplementary_passed": 9,
+        "result_sha256": "836a5529a377e6a7de6ee27278b0e1585f4830347cf85a50ca59a73fecbdaf77",
+        "rerun_for_public4": false,
+        "executable_inputs_unchanged_from_public3": true
+      }
+    },
+    "prior_release_report": {
+      "evidence_id": "RELEASE_FIX_PUBLIC3_20260905",
+      "sha256": "e1169809b82bc5fdea9f8107887b020b2c08e370b0ad976642957caae95a6410"
+    },
+    "evidence_limitations": [
+      "Native results are from separate prior executions; public4 runs no native suite.",
+      "Prior native execution used disposable public-only copies; OS-enforced archive read denial was not tested. No hermetic execution is claimed.",
+      "Java runtime JAR paths and versions matched R1; historical JAR-byte hashes were unavailable.",
+      "Historical evidence identifiers and hashes are provenance references, not required runtime inputs."
+    ],
+    "layout_evidence": {
+      "evidence_id": "LAYOUT_CLEANUP_PUBLIC4_20260905",
+      "checks_sha256": "c4756ee69793b73ec06edb88ff7fd1f6148834577f1b852c49693345edfed117"
+    },
+    "layout_checks": {
+      "json_files_parsed": 8,
+      "yaml_files_parsed": 7,
+      "local_references_resolved": 607,
+      "markdown_local_links_resolved": 60,
+      "yaml_semantics_and_scalar_types": "PRESERVED_WITH_FOUR_DECLARED_FILE_REFERENCE_SUBSTITUTIONS",
+      "unchanged_implementation_files": 273,
+      "production_test_dependency_license_notice_changes": 0,
+      "admitted_source_hashes_verified": 78,
+      "excluded_source_hashes_verified": 2,
+      "canonical_entities_per_language": 10,
+      "canonical_operations_per_language": 8,
+      "canonical_fields_per_language": 22,
+      "conceptual_relations_per_language": 13,
+      "independent_test_oracles": "PRESERVED",
+      "old_layout_removed": true,
+      "private_archive_runtime_dependency": false,
+      "correction_passes_required": 0
+    }
+  },
+  "licensing": {
+    "selected_license": "Apache-2.0",
+    "status": "RESOLVED_FOR_DECLARED_SCOPE",
+    "root_license_path": "LICENSE",
+    "approved_scope": "Original project material the researcher/team is entitled to license, including Python/JavaScript/Go ports, original Java additions, tests, benchmark specification, and documentation.",
+    "spring_petclinic": "Existing Apache-2.0 obligations, copyrights, and notices retained; exact upstream ancestry remains unknown.",
+    "third_party_notices_path": "THIRD_PARTY_NOTICES.md",
+    "third_party_exceptions": [
+      {
+        "component": "Bootstrap 5.3.8 CSS",
+        "license": "MIT",
+        "license_path": "licenses/Bootstrap-MIT.txt"
+      },
+      {
+        "component": "Montserrat font bundle",
+        "license": "OFL-1.1",
+        "license_path": "licenses/Montserrat-OFL.txt"
+      },
+      {
+        "component": "Varela Round font bundle",
+        "license": "OFL-1.1",
+        "license_path": "licenses/Varela-Round-OFL.txt"
+      }
+    ],
+    "external_dependencies": "Their own licenses; not relicensed by this decision.",
+    "exact_java_upstream_ancestry": "UNKNOWN"
+  },
+  "separate_statuses": {
+    "subject_available_for_bounded_parser_engineering": true,
+    "candidate_annotations_human_validated": false,
+    "parser_validity": "NOT_ASSESSED",
+    "final_experiment": "NOT_AUTHORIZED"
+  },
+  "retained_limitations": [
+    "Single-subject calibration does not isolate pure language causality or establish language/framework/method-wide generality.",
+    "Finite application tests do not establish universal behavioral equivalence.",
+    "Ten identities, eight operations, and thirteen conceptual requirements do not force a thirteen-edge graph or target partition.",
+    "Candidates are LLM-assisted partial positive references, not human-validated gold or exhaustive graph labels.",
+    "D1-D5 projection rules, framework/SQL normalization, attribution, deduplication, weights, and exposure enforcement remain unvalidated and unapproved.",
+    "Demo/benchmark settings are not production deployment guidance; alternate builds/databases/platforms are outside selected evidence.",
+    "No final decomposition experiment, method input, production IR, or parser validity claim is authorized."
+  ]
+}

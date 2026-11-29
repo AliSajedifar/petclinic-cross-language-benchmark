@@ -1,0 +1,4 @@
+# Keep benchmark inputs byte-identical to their Git blobs on every platform.
+benchmark/** -text
+petclinic-*/** -text
+release/** -text

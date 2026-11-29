@@ -1,92 +1,47 @@
-# PetClinic — JavaScript CommonJS
+# Run PetClinic in JavaScript
 
-This implementation uses Node.js, CommonJS, Express, EJS,
-express-session, and better-sqlite3. Tests use node:test and supertest.
-It is JavaScript CommonJS, not TypeScript.
-Shared purpose and versions are in the [root README](../README.md).
+Start in `petclinic-js/` with PowerShell on Windows x64. Use Node.js 22.23.2 and its npm 10.9.8 for the verified route. This CommonJS application uses Express, EJS, express-session and better-sqlite3. [package.json](package.json) declares dependency ranges and no Node engine range. [package-lock.json](package-lock.json) records the resolutions.
 
-## Prerequisites and recorded environment
+## Install and seed
 
-`package.json` does not declare a Node engine range.
-Recorded verification used Node 22.23.2, npm 10.9.8, Windows x64,
-module ABI 127, Express 4.22.2, better-sqlite3 11.10.0, and supertest 7.2.2.
-The matching native SQLite binding was loaded and used in that environment.
-A different Node major/ABI may require a different native binary.
-Do not assume the recorded binding works with an arbitrary newer Node runtime.
-If no compatible binary is available, better-sqlite3 needs its native build
-prerequisites; packaging did not install or verify an alternate native build setup.
-
-## Install
-
-From `petclinic-js/`, with the intended Node/npm installation:
-
-```text
-npm ci
+```powershell
+npm.cmd ci
 ```
 
-This uses [package.json](package.json) and [package-lock.json](package-lock.json).
-Keep development dependencies installed for supertest and the complete test suite.
-The manifest uses dependency ranges; the lockfile records resolved versions.
-Publication validation reuses the recorded native dependency cache without upgrades.
+Keep development dependencies installed for supertest. The SQLite addon must match the Node ABI and platform. The tested Node runtime uses ABI 127. If installation falls back to node-gyp, check the Node version and availability of the matching prebuilt binary. Compiling the addon locally requires a compatible C++ build toolchain.
 
-## Seed and reset
+Use a new SQLite filename under an existing directory. Keep this terminal open for startup and cleanup.
 
-From `petclinic-js/`:
-
-```text
-npm run seed
+```powershell
+$dbFile = Join-Path ([IO.Path]::GetTempPath()) ('petclinic-js-' + [guid]::NewGuid() + '.db')
+$env:DATABASE_PATH = $dbFile
+npm.cmd run seed
 ```
 
-This creates the schema as needed, then transactionally replaces all canonical
-rows and SQLite generated-ID state with the frozen seed.
-Existing records in the selected database are destroyed.
-The default database is `data/petclinic.db` under this implementation.
-`DATABASE_PATH` overrides the file; create its parent directory if needed.
-Use the same selected database for the seed command and server.
+[Database initialization](src/db.js) creates missing tables. [The seed command](seed.js) replaces canonical rows, links and generated-ID state in one transaction. Without `DATABASE_PATH`, the app selects `data/petclinic.db` under this implementation.
 
 ## Start
 
-From `petclinic-js/`:
-
-```text
-npm start
+```powershell
+npm.cmd start
 ```
 
-This runs `node server.js`. Open `http://localhost:8001`.
-`PORT` overrides the default; the listener does not explicitly restrict its host.
-`SECRET_KEY` overrides the demo session key in `src/app.js`.
-Sessions support flash messages. There is no authentication or CSRF protection.
-These are disposable local/research settings, not production deployment guidance.
+Open [the seeded owner search](http://localhost:8001/owners?lastName=Fran). George Franklin's detail page includes Leo. `server.js` listens on port 8001 by default and accepts `PORT`. The listener can accept connections beyond loopback. `SECRET_KEY` overrides the demo flash-session key. Use sample data on a local development machine.
 
-## Complete selected test sequence
+## Test and clean up
 
-From `petclinic-js/`, with the recorded compatible native environment:
-
-```text
-node --test tests/test_owners.js tests/test_vets.js tests/contract_c0.test.js tests/native_contract_c0.test.js
+```powershell
+node --test tests/native_contract_c0.test.js
+npm.cmd test
 ```
 
-The four-file sequence is required for selected native coverage.
-`npm test` currently omits `tests/native_contract_c0.test.js`.
-`npm run test:contract` runs only dependency-free contract tests.
-Neither shorter command alone establishes native SQLite/HTTP conformance.
-Package scripts stay unchanged to preserve the parent dependency manifest.
+The first command exercises real SQLite and HTTP handlers. The default test script now includes all four suites, including those native cases. The dependency-free contract suite exercises service behavior with a memory store. They cover the same 20 case identities. TC-18 checks the seed against an [independent expected fixture](tests/support/authoritative_seed_v1.json).
 
-The full sequence includes twenty native TC cases, twenty dependency-free TC
-executions, nine R1 supplementary checks, and 25 existing tests.
-There are still twenty canonical TC identities, not forty or forty-nine.
-R1 recorded 74 passes with no skips; the
-[publication manifest](../release/PUBLICATION_MANIFEST.json) reports new executions.
-Both TC-18 paths retain the independent test-only
-[authoritative seed oracle](tests/support/authoritative_seed_v1.json).
-MemoryStore is supplementary; native tests use real better-sqlite3.
+Stop the server with Ctrl+C, then remove the quickstart database.
 
-## Boundaries
+```powershell
+Remove-Item -LiteralPath $dbFile
+Remove-Item Env:DATABASE_PATH
+```
 
-The clock is fixed at `2026-09-04T12:00:00Z` in UTC.
-Birth dates may equal the fixed date; Visit dates must be strictly later.
-Missing resources and Owner/Pet membership mismatches return HTTP 404.
-No alternate Node ABI or universal input equivalence is established here.
-Project-controlled original material, including this port and its tests, is licensed
-under [Apache-2.0](../LICENSE). Third-party components retain their respective terms;
-see [provenance](../docs/PROVENANCE.md).
+[Project overview](../README.md) · [Developer guide](../docs/DEVELOPMENT.md) · [License and provenance](../docs/PROVENANCE.md)

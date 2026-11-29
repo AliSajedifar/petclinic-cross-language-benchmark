@@ -36,10 +36,10 @@ adapters are outside the scored identity universe.
 
 ## Selected conditions
 
-The implementations use Java with Maven/H2 on Temurin 21, Python 3.11.9 with SQLite,
+The public4 verification used Java with Maven/H2 on Temurin 21, Python 3.11.9 with SQLite,
 JavaScript CommonJS on Node 22.23.2 with native better-sqlite3, and Go 1.26.5
-with CGO/Clang 23.1.0 and native SQLite. Exact packages and commands are in the
-implementation READMEs and [reproducibility notes](REPRODUCIBILITY.md).
+with CGO/Clang 23.1.0 and native SQLite. See the implementation READMEs for current
+commands and the [reproducibility notes](REPRODUCIBILITY.md) for the verification conditions.
 The fixed UTC instant is 2026-09-04T12:00:00Z and date is 2026-09-04.
 Pet birth dates may equal that date; Visit dates must be strictly later.
 Twenty canonical TC identities define conformance; supplementary regressions and
@@ -52,8 +52,8 @@ remain test inputs. Finite conformance tests do not prove universal equivalence.
 [mappings](../benchmark/mappings/) support evaluator alignment only.
 Each language has at most twenty additional authored context files.
 Mappings, specification answers, tests, seed values, and candidate annotations are
-not parser-discovered facts or decomposition features. Candidate annotations are
-LLM-assisted, external, and not human-validated ground truth.
+not parser-discovered facts or decomposition features. External candidate annotations
+contain partial positive witnesses. They have no independent validation as reference labels.
 
 Parser validity is NOT_ASSESSED; D1-D5 projections, exposure enforcement, attribution,
 deduplication, and framework/SQL normalization remain unvalidated and unapproved.
@@ -65,4 +65,4 @@ Full-stack, oracle-experiment, method-native, TypeScript, and full-stack
 decomposition comparisons are outside this condition.
 Decomposition output does not revise the specification. Changes to entities,
 operations, relations, fixtures, result rules, or contract meanings require a new
-specification version. Public4 changes layout only.
+specification version. The public4 inventory describes the tagged source revision.

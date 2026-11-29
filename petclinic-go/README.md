@@ -1,88 +1,50 @@
-# PetClinic — Go
+# Run PetClinic in Go
 
-This implementation uses net/http, html/template, database/sql,
-and github.com/mattn/go-sqlite3. Templates and static assets are embedded.
-Native tests use testing and net/http/httptest.
-Shared purpose and versions are in the [root README](../README.md).
+The Go application uses `net/http`, embedded HTML templates and static assets, and `database/sql` with the native go-sqlite3 driver. Start in `petclinic-go/` with PowerShell on Windows x64. [go.mod](go.mod) declares Go 1.22.2 and pins go-sqlite3 v1.14.50. [go.sum](go.sum) supplies its checksums.
 
-## Prerequisites and recorded environment
+## Install and build
 
-[go.mod](go.mod) declares `go 1.22.2`; this minimum module directive
-is not the compiler used in the recorded verification.
-The recorded environment used Go 1.26.5 on Windows amd64 and Clang 23.1.0
-from LLVM-MinGW, with the UCRT x86_64 target and `CGO_ENABLED=1`.
-The pinned SQLite driver is go-sqlite3 v1.14.50.
+The verified combination is [Go 1.26.5](https://go.dev/dl/go1.26.5.windows-amd64.zip) and [LLVM-MinGW 20260826, UCRT x86_64](https://github.com/mstorsjo/llvm-mingw/releases/tag/20260826). Put the extracted Go and LLVM-MinGW `bin` directories on PATH in the current terminal. SQLite requires a C compiler targeting Windows amd64. Selecting the compiler by executable name works with spaces in its installation path.
 
-The driver requires CGO and a working C compiler for the selected target.
-Set `CGO_ENABLED=1`; if discovery requires it, set `CC` to the existing compatible
-compiler executable and include its tool directory on PATH.
-This is not a pure-Go SQLite build. Other compilers/platforms are unverified here.
-
-## Install dependencies
-
-From `petclinic-go/`, with the intended Go and C compiler selected:
-
-```text
+```powershell
+go version
+clang-23 --version
+$env:CGO_ENABLED = '1'
+$env:CC = 'clang-23'
 go mod download
 go mod verify
+go build -mod=readonly -o petclinic-go.exe .
 ```
 
-The existing `go.mod` and [go.sum](go.sum) define dependency inputs.
-Do not disable checksum verification as general installation guidance.
-Publication validation reuses recorded caches without installing tools,
-changing versions, or downloading dependencies.
+## Seed and start
 
-## Seed and reset
+Choose a disposable SQLite file and keep the same terminal for both programs.
 
-From `petclinic-go/`:
-
-```text
+```powershell
+$dbFile = Join-Path ([IO.Path]::GetTempPath()) ('petclinic-go-' + [guid]::NewGuid() + '.db')
+$env:DATABASE_PATH = $dbFile
 go run ./cmd/seed
+.\petclinic-go.exe
 ```
 
-This creates the schema as needed and transactionally replaces canonical
-rows, relations, and generated-ID state with the frozen seed.
-Existing benchmark records in the selected database are destroyed.
-Default SQLite path: `data/petclinic.db`, relative to the working directory.
-`DATABASE_PATH` selects another file for both seed and server.
-The database helper creates the necessary parent directories.
+Open [the seeded owner search](http://localhost:8002/owners?lastName=Fran). George Franklin's detail page includes Leo. Stop with Ctrl+C. `PORT` overrides 8002. The listener binds to all interfaces. Use sample data on a local development machine.
 
-## Start
+[db.Open](internal/db/db.go) creates the parent directory and missing tables. [seed.Reset](internal/seed/fixture.go) replaces fixture rows and sequence state in one transaction. With no `DATABASE_PATH`, seed and server use `data/petclinic.db` relative to their working directory. The compiled server carries its templates and assets.
 
-From `petclinic-go/`:
+## Test and clean up
 
-```text
-go run .
-```
+The first command selects 20 contract subtests. The second runs the full package suite, including HTTP handlers and the supplementary cases. Tests use the standard testing package and httptest.
 
-Open `http://localhost:8002`. `PORT` overrides the default port.
-The server binds `:<port>`, so it is not restricted to loopback.
-Embedded templates/assets must remain present when compiling.
-A plain cookie supports flash messages; there is no login or CSRF middleware.
-These demo settings are not production deployment guidance.
-
-## Complete selected build and test sequence
-
-From `petclinic-go/`, with CGO and the recorded compiler environment configured:
-
-```text
-go mod verify
-go build -mod=readonly ./...
+```powershell
+go test -mod=readonly -count=1 -run '^TestControlledCoreContractV1$' .
 go test -mod=readonly -count=1 -timeout=5m -json ./...
 ```
 
-This covers all packages, twenty TC leaf cases, nine R1 supplementary leaf
-cases, and existing native tests. Parent functions are not additional TC cases.
-R1 recorded 27 passing top-level functions, no failures/skips, and successful
-module verification/build. The
-[publication manifest](../release/PUBLICATION_MANIFEST.json) reports new executions.
+After stopping the server, remove the file created by this quickstart.
 
-## Boundaries
+```powershell
+Remove-Item -LiteralPath $dbFile
+Remove-Item Env:DATABASE_PATH
+```
 
-The wired clock uses `2026-09-04T12:00:00Z` in UTC, not the current date.
-Birth dates may equal the fixed date; Visit dates must be strictly later.
-Connection pooling and the shared-cache in-memory DSN remain unchanged.
-Concurrent-write guarantees are outside the canonical contract.
-Project-controlled original material, including this port and its tests, is licensed
-under [Apache-2.0](../LICENSE). Third-party components retain their respective terms;
-see [provenance](../docs/PROVENANCE.md).
+[Project overview](../README.md) · [Developer guide](../docs/DEVELOPMENT.md) · [License and provenance](../docs/PROVENANCE.md)

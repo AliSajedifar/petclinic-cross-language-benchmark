@@ -8,7 +8,6 @@ The Java tree derives from Spring PetClinic. Exact upstream commit, tag,
 and acquisition ancestry remain unknown.
 Python, JavaScript CommonJS, and Go are supplied PetClinic ports, subsequently
 corrected against the shared language-neutral contract.
-No claim of entirely handwritten code or invented human authorship is made.
 
 ## Licensing scope
 

@@ -1,93 +1,57 @@
-# PetClinic — Python
+# Run PetClinic in Python
 
-This implementation uses Flask, Flask-SQLAlchemy, SQLAlchemy, Jinja2,
-Flask-WTF/WTForms, and SQLite, with pytest for native and contract tests.
-Shared purpose and benchmark versions are in the [root README](../README.md).
+Start in `petclinic-python/` with PowerShell and CPython 3.11.9. Flask serves the forms, Flask-SQLAlchemy persists the models to SQLite and Jinja renders the pages. The project pins six direct packages in [requirements.txt](requirements.txt). It has no transitive lockfile or declared minimum Python version.
 
-## Prerequisites and recorded environment
+## Install and seed
 
-No formal minimum Python version is declared in project metadata.
-The recorded environment used CPython 3.11.9 on Windows amd64, SQLite 3.45.1,
-Flask 3.0.3, Flask-SQLAlchemy 3.1.1, Flask-WTF 1.2.1, WTForms 3.1.2,
-email-validator 2.1.1, pytest 8.2.0, and SQLAlchemy 2.0.52.
-The [requirements](requirements.txt) pin direct packages; transitive dependencies
-are not fully locked. Other runtime versions are unverified here.
+Use a fresh virtual environment. Calling its interpreter directly also works in shells that restrict activation scripts.
 
-## Install
-
-From `petclinic-python/`, using the intended interpreter:
-
-```text
-python -m venv .venv
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
 ```
 
-Activate the environment using your shell's normal activation command, then run:
+Set an absolute SQLite URL **before** the seed or server imports the configuration. This example selects a new file in the system temp directory. Keep this terminal open for startup and cleanup.
 
-```text
-python -m pip install -r requirements.txt
+```powershell
+$dbFile = Join-Path ([IO.Path]::GetTempPath()) ('petclinic-python-' + [guid]::NewGuid() + '.db')
+$env:DATABASE_URL = 'sqlite:///' + $dbFile.Replace('\', '/')
+.\.venv\Scripts\python.exe seed.py
 ```
 
-Publication validation reuses recorded dependencies without reinstalling them.
+The app creates missing tables from its ORM models. Seeding replaces the seven fixture tables/relations in one transaction. Without `DATABASE_URL`, the app uses `data/petclinic.db` under this implementation. `SECRET_KEY` overrides the demo session key.
 
-## Seed and reset
+## Start
 
-From `petclinic-python/`:
+For ordinary browser use, start the Flask factory on loopback with CSRF protection.
 
-```text
-python seed.py
+```powershell
+.\.venv\Scripts\python.exe -m flask --app app:create_app run --host 127.0.0.1 --port 8000
 ```
 
-This creates the schema as needed and transactionally replaces all seven canonical
-tables/relations with frozen rows and IDs. Existing benchmark records are lost.
-The default database is `data/petclinic.db` under this implementation root.
-`DATABASE_URL` overrides the SQLAlchemy URI for both seed and application.
-Alternate databases need their own drivers and are outside selected verification.
+Open [the seeded owner search](http://127.0.0.1:8000/owners?lastName=Fran). George Franklin's detail page includes Leo. Stop with Ctrl+C. For a controlled comparison with tokenless writes, use the same database and terminal and explicitly select `ControlledC0Config`.
 
-## Default startup: CSRF protected
-
-From `petclinic-python/`:
-
-```text
-python run.py
+```powershell
+.\.venv\Scripts\python.exe -c "from app import create_app; from app.config import ControlledC0Config; create_app(ControlledC0Config).run(host='127.0.0.1', port=8000)"
 ```
 
-Open `http://localhost:8000`. The runner binds `0.0.0.0:8000` with debug enabled.
-Default `Config` enables CSRF and sets `CONTROLLED_C0_ENABLED=False`.
-This ordinary demo startup is separate from tokenless C0 execution.
+The configuration class selects C0 at startup. The separate `run.py` entry point uses the ordinary configuration with debug mode enabled and listens on all interfaces.
 
-## Explicit C0 startup
+## Test and clean up
 
-After seeding, select the existing configuration class from `petclinic-python/`:
+The first command runs the 20 contract cases. The second adds the application, readiness and security-profile tests. Each uses disposable test databases.
 
-```text
-python -c "from app import create_app; from app.config import ControlledC0Config; create_app(ControlledC0Config).run(host='127.0.0.1', port=8000)"
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests/test_contract_v1.py -q -p no:cacheprovider
+.\.venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider
 ```
 
-`ControlledC0Config` enables the C0 marker and disables CSRF for controlled writes.
-There is no environment-variable switch selecting this configuration class.
-`SECRET_KEY` overrides the named demo session key; keep local keys private.
-This command uses the current factory/configuration API; it is not a claim
-of an additional startup smoke test performed during publication packaging.
+After stopping the server, remove the file created by this quickstart.
 
-## Complete selected test sequence
-
-From `petclinic-python/`, with the recorded interpreter and dependencies:
-
-```text
-python -m pytest tests -v --tb=short -p no:cacheprovider
+```powershell
+Remove-Item -LiteralPath $dbFile
+Remove-Item Env:DATABASE_URL
 ```
 
-This includes twenty TC cases, nine R1 supplementary regressions, twelve existing
-app tests, and a separate default-security regression.
-R1 recorded 42 passes with no skips; the
-[publication manifest](../release/PUBLICATION_MANIFEST.json) records new executions.
-Tests preserve independent expected rows and use disposable databases.
-
-## Boundaries
-
-Both configurations use `2026-09-04T12:00:00Z`, not the current date.
-Birth dates may equal September 4; Visit dates must be later than September 4.
-The benchmark profile and debug runner are local/research settings, not deployment guidance.
-Project-controlled original material, including this port and its tests, is licensed
-under [Apache-2.0](../LICENSE). Third-party components retain their respective terms;
-see [provenance](../docs/PROVENANCE.md).
+[Project overview](../README.md) · [Developer guide](../docs/DEVELOPMENT.md) · [License and provenance](../docs/PROVENANCE.md)

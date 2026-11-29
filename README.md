@@ -1,159 +1,44 @@
-# PetClinic Cross-Language
+# PetClinic Cross-Language Benchmark
 
-Four implementations of a controlled PetClinic subject are supplied here:
-Java, Python, JavaScript CommonJS, and Go.
-Each is a single application with server-rendered pages and native persistence.
-The shared contract defines a bounded core for cross-language calibration.
+Four runnable PetClinic monoliths implement the same clinic workflows in Java, JavaScript, Go and Python. A shared fixture and a 20-case behavioral contract let researchers trace an operation such as registering a pet from a web form through a service to stored data. Explicit mappings identify corresponding source declarations across stacks, giving parser and microservice-decomposition researchers a bounded subject for studying how implementation choices affect their analyses.
 
-The purpose is to study implementation sensitivity under a common specification.
-Frameworks, persistence mechanisms, and surrounding source structures differ.
-This single subject does not isolate a pure programming-language effect.
+## Run an application
 
-## Version and status
+Clone this repository and open a terminal in the implementation directory you choose. Each Windows PowerShell quickstart covers installation, disposable data, startup, a seeded owner search, tests and shutdown. **Start with Python** for a virtual-environment setup, or **Java** to run the Spring PetClinic-derived implementation with an in-memory database.
 
-| Item | Value |
-|---|---|
-| Specification | `v1.0.0` |
-| Parent implementation | `c0-v1.0.0-r1` |
-| Distribution | `c0-v1.0.0-r1-public4` |
-| Application corrections R-01–R-04 | Closed in the parent implementation |
-| Candidate annotation human review | `NOT_PERFORMED` |
-| Parser validity | `NOT_ASSESSED` |
-| Final decomposition experiment | `NOT_AUTHORIZED` |
+| Quickstart | Stack | Verified runtime | Port |
+|---|---|---|---:|
+| [Java](petclinic-java/README.md) | Spring Boot 4.1.0, Spring MVC, Thymeleaf, JPA/Hibernate, H2 | Temurin 21, Maven wrapper 3.9.16 | 8080 |
+| [JavaScript](petclinic-js/README.md) | CommonJS, Express, EJS, better-sqlite3 | Node 22.23.2, npm 10.9.8 | 8001 |
+| [Go](petclinic-go/README.md) | net/http, html/template, database/sql, go-sqlite3 | Go 1.26.5, CGO, LLVM-MinGW Clang 23.1 | 8002 |
+| [Python](petclinic-python/README.md) | Flask, Jinja, Flask-SQLAlchemy, SQLite | CPython 3.11.9 | 8000 |
 
-Public documentation and file selection differ from R1.
-Application behavior, test assertions, dependencies, and specification semantics are preserved.
-The benchmark files use the public layout; required notices and test formatting are retained.
-The distribution as a whole is not byte-identical to R1.
-The [publication manifest](release/PUBLICATION_MANIFEST.json) records lineage,
-file hashes, current validation, and retained limitations.
-Project-controlled original material is licensed under [Apache-2.0](LICENSE).
-Third-party components retain their respective licenses and notices; see
-[provenance and licensing](docs/PROVENANCE.md).
+Java loads SQL at startup. Each SQLite guide points the seed command and server at the same fresh file. Search for `Fran` to open George Franklin's record and see Leo, or search for `Dav` to see both Davis owners. Use sample records and local development settings.
 
-## Repository layout
+## What corresponds across languages?
 
-| Path | Contents |
-|---|---|
-| `petclinic-java/` | Spring Boot, JPA, Thymeleaf, selected H2 condition |
-| `petclinic-python/` | Flask, SQLAlchemy, Jinja2, SQLite |
-| `petclinic-js/` | Node.js, CommonJS, Express, EJS, native SQLite |
-| `petclinic-go/` | Go, net/http, database/sql, templates, native SQLite |
-| `benchmark/` | Authoritative specification and contract |
-| `benchmark/mappings/` | Evaluator correspondence mappings |
-| `benchmark/scopes/` | Parser source allowlists |
-| `docs/` | Benchmark methodology, reproducibility, and provenance |
-| `release/` | Publication inventory and validation summary |
+The [specification](benchmark/specification.yaml) defines six domain entities (Owner, Pet, PetType, Visit, Vet and Specialty) and four application services. The [contract](benchmark/contract.yaml) defines the expected results. The [language mappings](benchmark/mappings/) identify native classes, structs, fields and methods.
 
-Native implementation roots and package paths are preserved.
-Historical research material is stored separately and is not an application dependency.
-Regenerable caches, build outputs, and temporary databases are omitted.
+| Workflow implemented in all four | Canonical operations | Evidence to inspect |
+|---|---|---|
+| Find an owner, open a record, register or edit an owner | `searchOwners`, `getOwner`, `createOwner`, `updateOwner` | TC-01–07 cover prefix search, ordering, pagination, writes, validation and missing resources. TC-19 exercises a tokenless C0 form submission. |
+| Register or edit an owner's pet | `createPet`, `updatePet` | TC-08–13 cover writes, owner membership, duplicate names, birth dates and pet types. |
+| Record a visit for a pet | `createVisit` | TC-14–16 cover successful creation, the date boundary and mismatched ownership. |
+| List veterinarians and their specialties | `listVets` | TC-17 checks the ordered JSON page, including nested specialties. |
 
-## Installation, startup, and tests
+TC-18 checks the complete fixture and repeat reset. TC-20 checks owner collection routing. The [verification results](docs/REPRODUCIBILITY.md) distinguish native suites from live application checks. To change a feature, follow an owner edit through each native stack in the [developer guide](docs/DEVELOPMENT.md).
 
-Use each implementation's instructions from its own working directory.
-Declared prerequisites and recorded tested environments are distinguished there.
+## Scope and differences
 
-| Implementation | Instructions | Default port |
-|---|---|---:|
-| Java | [Install, run, reset, test](petclinic-java/README.md) | 8080 |
-| Python | [Install, run, reset, test](petclinic-python/README.md) | 8000 |
-| JavaScript CommonJS | [Install, run, reset, test](petclinic-js/README.md) | 8001 |
-| Go | [Install, run, reset, test](petclinic-go/README.md) | 8002 |
+- C0 fixes the clock at `2026-09-04T12:00:00Z`. A pet may be born on the fixed date. A new visit must be later. Text and telephone checks use the contract's ASCII rules.
+- Java uses JPA and H2. The ports use SQLite through different persistence layers. Python's ordinary startup enables CSRF and its explicit C0 profile permits tokenless writes. The apps retain their own form field names, templates, queries and framework structure. This single subject measures implementation sensitivity across those combined choices.
+- Scoring covers ten named declarations, 22 domain fields and eight operations. Thirteen conceptual relationship requirements allow multiple native representations. The service carriers do not prescribe a target partition. [Methodology](docs/benchmark.md)
+- The [source scopes](benchmark/scopes/) define parser inputs. Mappings and test expectations belong to the evaluator. External candidate annotations have partial positive coverage and lack independent validation. Parser validity and cross-language graph comparability remain unassessed for this subject. The frozen record authorizes no final decomposition experiment.
 
-Seed/reset commands replace the selected database's benchmark rows.
-Use disposable local databases and read the reset instructions first.
-Python's ordinary startup enables CSRF; explicit C0 startup selects a separate
-configuration class. No C0 environment toggle exists in the application.
-JavaScript's complete native sequence includes a file omitted by `npm test`.
-Java verification selects Maven/H2; MySQL/Docker skips are separate from TC cases.
+## Related tools, citation and licenses
 
-## Authoritative contract
+The [loss-aware parsers](https://github.com/AliSajedifar/loss-aware-parsers) provide language-specific extraction tooling. The [Microservice Decomposition Benchmark](https://github.com/AliSajedifar/microservice-decomposition-benchmark) provides the decomposition-method and Baseline workflows. Application verification here covers the PetClinic programs and their contract.
 
-The [core specification](benchmark/specification.yaml) and
-[twenty-case contract](benchmark/contract.yaml) define the subject.
-[Benchmark methodology](docs/benchmark.md) describes the C0 boundary and selected conditions.
-The [publication manifest](release/PUBLICATION_MANIFEST.json) records current artifact hashes.
-Java is one implementation and a behavioral baseline, not the neutral oracle.
+When reporting results, identify this software by repository URL, exact Git revision, specification version and selected runtime conditions. For the frozen public4 subject, use the [tagged source](https://github.com/AliSajedifar/petclinic-cross-language-benchmark/tree/c0-v1.0.0-r1-public4) at `326f164e65c97326537fb4b9832bf7f446c1bd00`. Its [publication manifest](release/PUBLICATION_MANIFEST.json) records the inventory and evidence for that revision.
 
-There are ten scored identities: six domain carriers and four service carriers.
-
-| Domain identities | Service identities |
-|---|---|
-| Owner, Pet, PetType | OwnerService, PetService |
-| Visit, Vet, Specialty | VisitService, VetService |
-
-The eight canonical operations are `searchOwners`, `getOwner`, `createOwner`,
-`updateOwner`, `createPet`, `updatePet`, `createVisit`, and `listVets`.
-Native method spellings are preserved and joined through explicit mappings.
-There are 22 canonical domain fields per language. Native relations may represent
-relationship values without adding artificial scalar fields.
-
-Thirteen conceptual requirements constrain relationships and source witnesses.
-They are not a forced thirteen-edge graph or a raw-edge quota.
-Additional native relationships must not be suppressed to force graph equality.
-The four service carriers do not define four intended microservices.
-No target partition or service count has been selected.
-
-## Scored identities and wider parser context
-
-A carrier file may also contain unscored traits, helpers, or infrastructure.
-Scoring belongs to qualified native declarations, not entire files.
-BaseEntity, NamedEntity, Person, repositories, routes, controllers, templates,
-tests, and seed programs are outside the ten scored identities.
-Some supporting files remain available as bounded source-resolution context.
-Each language uses fewer than twenty additional authored context files.
-
-A parser receives only its admitted source files and stated content boundaries.
-Mappings are evaluator correspondence, not parser extraction input.
-Specification answers, candidate annotations, test expectations, and seed values
-must not become parser configuration or decomposition features.
-Source comments, names, paths, and framework metadata need separate exposure rules;
-file exclusion alone does not validate downstream feature handling.
-See [reproducibility and exposure boundaries](docs/REPRODUCIBILITY.md).
-
-## Evidence and limitations
-
-R1 established bounded application contract conformance and closed R-01–R-04.
-The publication manifest separates historical evidence from new executions.
-Each language has twenty canonical TC identities; supplementary regressions
-are counted separately and do not increase that canonical case count.
-Passing finite tests does not prove universal equivalence across all inputs.
-
-Candidate annotations exist in the external research archive.
-Their authorship is `LLM_ASSISTED`; human review is `NOT_PERFORMED`.
-They are not validated public ground truth or evidence of parser correctness.
-They contain partial positive witnesses, not an exhaustive native graph.
-Missing annotations are not negative reference labels.
-
-The subject is available for bounded parser engineering and candidate review.
-Independent extraction, D1–D5 projections, attribution, deduplication,
-framework/SQL normalization, and exposure enforcement remain unvalidated.
-Parser validity is `NOT_ASSESSED`; the final experiment is `NOT_AUTHORIZED`.
-No parser, common graph, feature export, or decomposition result is delivered here.
-
-## Local and research use
-
-Controlled clocks use `2026-09-04T12:00:00Z` and date `2026-09-04` in UTC.
-Pet birth dates may equal that date; Visit dates must be strictly later.
-These rules do not advance with the computer's current date.
-Free text uses specified ASCII trimming/case behavior, not Unicode normalization.
-Phone numbers require exactly ten ASCII digits.
-Owner/Pet membership is resolved before disclosure, validation, or mutation.
-Missing resources and mismatched membership map to HTTP 404.
-
-Demo settings and benchmark profiles are not production deployment guidance.
-The applications lack production access control and may bind beyond loopback.
-Python's supplied runner enables debug mode. Use disposable sample records;
-do not expose demo servers publicly or use real clinical data.
-Alternate databases, builds, operating systems, and concurrency guarantees are
-outside the selected verification unless explicitly recorded as tested.
-
-## Licensing and provenance
-
-Project-controlled original Python, JavaScript, Go, test, benchmark, and documentation
-material is licensed under [Apache-2.0](LICENSE), within the rights the team may license.
-[PROVENANCE.md](docs/PROVENANCE.md) records the scope and unknown exact Java ancestry.
-The Java [Apache 2.0 license](petclinic-java/LICENSE.txt), copyrights, and author notices
-remain in place. Bundled components retain their original terms, including the MIT
-and OFL licenses identified in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+[Apache License 2.0](LICENSE) covers project-controlled original material. The Java implementation derives from Spring PetClinic and retains its [Java license and notices](petclinic-java/LICENSE.txt). See [provenance](docs/PROVENANCE.md) and [third-party notices](THIRD_PARTY_NOTICES.md) for the scope of licensing and bundled asset terms.

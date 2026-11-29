@@ -4,7 +4,7 @@
   "files": [
     {
       "relative_path": "petclinic-js/package.json",
-      "sha256": "5169b56bd5032f6f506054bc92958aa7fec2e86fadf307ad8122ea48f346b4ce",
+      "sha256": "f19831ab5cee26145709d607e26f7a63be278b12a63cd447704a854b58a162ae",
       "file_role": "RESOLUTION_CONTEXT",
       "language": "javascript",
       "inclusion_reason": "Existing module-system and external dependency declarations identify CommonJS and SQLite adapter context.",

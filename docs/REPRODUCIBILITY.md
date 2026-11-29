@@ -6,14 +6,46 @@ Use the four [language quickstarts](../README.md#run-an-application) for the cur
 
 | Stack | Dependency installation | Build | Startup and application check | Native tests |
 |---|---|---|---|---|
-| Java | Maven 3.9.16 wrapper with an empty local artifact repository, Temurin 21.0.12 | Executable Spring Boot JAR, format and Checkstyle checks enabled | Packaged JAR on loopback, H2 schema and fixture loaded at startup, shared workflow passed | 20/20 focused contract cases. Full suite reported 109, with 107 passing and two MySQL tests skipped. PostgreSQL stopped at its Docker availability assumption before executing cases. |
+| Java | Maven 3.9.16 wrapper with an empty local artifact repository, Temurin 21.0.12 | Executable Spring Boot JAR, format and Checkstyle checks enabled | Packaged JAR on loopback, H2 schema and fixture loaded at startup, shared workflow passed | 20/20 focused contract cases. The initial full suite reported 109, with 107 passing and two MySQL tests skipped. PostgreSQL stopped at its Docker availability check. A [separate Docker run](#docker-backed-java-integration-tests) passed both tests on each database. |
 | JavaScript | Node 22.23.2 and npm 10.9.8, fresh `npm ci` from the lock, native better-sqlite3 loaded | Application runs directly from CommonJS source | Separate seed and Express server processes used the same SQLite file, shared workflow passed | 74/74 via `npm.cmd test`, including 29 native contract/readiness checks. The memory-store suite exercises the same 20 case identities again. |
 | Go | Go 1.26.5, empty module and build caches, `go mod download` and `go mod verify` | Windows amd64 executable with CGO and LLVM-MinGW Clang 23.1.0 | Separate seed process, then compiled server with embedded templates and SQLite, shared workflow passed | All packages passed, 27 passing top-level test functions including the parent of the 20 TC subtests. No failed or skipped tests. |
 | Python | Fresh CPython 3.11.9 venv, pip downloads and cached wheels, `pip check` passed. SQLite 3.45.1 and SQLAlchemy 2.1.9 | Application runs directly from Python source | Flask factory served the seeded SQLite file. Ordinary CSRF-protected startup and explicit C0 startup both exercised | 42/42 via pytest, including the 20 contract cases and a separate ordinary-profile security check. |
 
 **Shared live workflow.** Starting from the canonical fixture, a surname prefix search for `Fran` opened George Franklin's detail page with Leo. Searching for `Dav` returned Betty and Harold. The first `/vets?page=1` JSON page had the expected five surnames in order and Linda Douglas's two sorted specialties. A missing owner returned 404. Submitting Alice Zephyr through each controlled owner's form succeeded and a new prefix search read back the submitted phone number. Each request used its application's form fields. Python's ordinary profile separately returned 400 for the tokenless submission. Servers were stopped and their listener ports checked after shutdown.
 
-The tests exercise pet and visit mutations beyond that live workflow. Gradle, alternate SQL backends, native images, other operating systems and downstream parser-to-decomposition execution were outside this run. Docker's engine was unavailable. The JavaScript installation used the matching native addon on Windows x64. Python's direct requirements are pinned, so transitive versions can differ between installations.
+The tests exercise pet and visit mutations beyond that live workflow. Gradle, native images, other operating systems and downstream parser-to-decomposition execution were outside this run. The JavaScript installation used the matching native addon on Windows x64. Python's direct requirements are pinned, so transitive versions can differ between installations.
+
+## Docker-backed Java integration tests
+
+On 2026-11-30, a clean checkout of [`a0aca62`](https://github.com/AliSajedifar/petclinic-cross-language-benchmark/commit/a0aca62dca08955d19ddb1fe6a05bdc5a8eb5190) ran the two integration classes with Temurin 21.0.12, Maven 3.9.16, Docker Engine 29.8.0 (Linux amd64) and Compose 5.5.1.
+
+| Test class | Database reported by JDBC | Surefire result |
+|---|---|---|
+| [MySqlIntegrationTests](../petclinic-java/src/test/java/org/springframework/samples/petclinic/MySqlIntegrationTests.java) | MySQL 9.7.4 from `mysql:9.7`, started by Testcontainers | 2 passed, 0 failed, 0 errors, 0 skipped |
+| [PostgresIntegrationTests](../petclinic-java/src/test/java/org/springframework/samples/petclinic/PostgresIntegrationTests.java) | PostgreSQL 18.4 from `postgres:18.4`, started by Compose | 2 passed, 0 failed, 0 errors, 0 skipped |
+
+On each backend, `findAll` called the vet repository twice without an exception. `ownerDetails` requested `GET /owners/1` from the running application and asserted HTTP 200. The 20-case Java contract result above remains specific to H2.
+
+To repeat the focused run, start a fresh PowerShell session in `petclinic-java/` with Docker running. Give Compose its own project name before launching Maven. The temporary override changes the PostgreSQL port in the [repository Compose file](../petclinic-java/docker-compose.yml) to an ephemeral loopback port. Testcontainers assigns the MySQL port.
+
+```powershell
+$project = 'pcverify' + [guid]::NewGuid().ToString('N')
+$env:COMPOSE_PROJECT_NAME = $project
+$base = (Resolve-Path docker-compose.yml).Path
+$overlay = Join-Path ([IO.Path]::GetTempPath()) "$project.yaml"
+Set-Content -LiteralPath $overlay -Value 'services: {postgres: {ports: !override ["127.0.0.1::5432"]}}' -ErrorAction Stop
+$env:SPRING_DOCKER_COMPOSE_FILE = "$base,$overlay"
+try {
+    .\mvnw.cmd '-Dtest=MySqlIntegrationTests,PostgresIntegrationTests' test
+    if ($LASTEXITCODE -ne 0) { throw "Maven exited with $LASTEXITCODE" }
+} finally {
+    docker compose -p $project -f $base -f $overlay down --volumes
+    if ($LASTEXITCODE -ne 0) { throw "Cleanup failed for $project using $overlay" }
+    Remove-Item -LiteralPath $overlay
+}
+```
+
+Both backends used fresh volumes. After Testcontainers cleanup and the project-scoped Compose teardown, all 17 pre-existing volumes retained their names, drivers, mountpoints and creation timestamps. Container and network inventories also matched the baseline.
 
 ## Reproduce the frozen subject
 

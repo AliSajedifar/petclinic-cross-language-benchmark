@@ -1,6 +1,6 @@
 # PetClinic Cross-Language Benchmark
 
-Four runnable PetClinic monoliths implement the same clinic workflows in Java, JavaScript, Go and Python. A shared fixture and a 20-case behavioral contract let researchers trace an operation such as registering a pet from a web form through a service to stored data. Explicit mappings identify corresponding source declarations across stacks, giving parser and microservice-decomposition researchers a bounded subject for studying how implementation choices affect their analyses.
+The microservice-decomposition study used these four PetClinic monoliths as cross-language experimental subjects. They implement the same clinic workflows in Java, JavaScript, Go and Python. A shared fixture and a 20-case behavioral contract let researchers trace an operation such as registering a pet from a web form through a service to stored data. Explicit mappings identify corresponding source declarations across stacks.
 
 ## Run an application
 
@@ -33,11 +33,11 @@ TC-18 checks the complete fixture and repeat reset. TC-20 checks owner collectio
 - C0 fixes the clock at `2026-09-04T12:00:00Z`. A pet may be born on the fixed date. A new visit must be later. Text and telephone checks use the contract's ASCII rules.
 - Java uses JPA and H2. The ports use SQLite through different persistence layers. Python's ordinary startup enables CSRF and its explicit C0 profile permits tokenless writes. The apps retain their own form field names, templates, queries and framework structure. This single subject measures implementation sensitivity across those combined choices.
 - Scoring covers ten named declarations, 22 domain fields and eight operations. Thirteen conceptual relationship requirements allow multiple native representations. The service carriers do not prescribe a target partition. [Methodology](docs/benchmark.md)
-- The [source scopes](benchmark/scopes/) define parser inputs. Mappings and test expectations belong to the evaluator. External candidate annotations have partial positive coverage and lack independent validation. Parser validity and cross-language graph comparability remain unassessed for this subject. The frozen record authorizes no final decomposition experiment.
+- The [source scopes](benchmark/scopes/) define parser inputs. Mappings and test expectations belong to the evaluator. External candidate annotations have partial positive coverage and lack independent validation. The public4 application record assessed contract conformance and left parser validity and cross-language graph comparability unassessed. The study's downstream comparisons used separately selected source views and evidence.
 
 ## Related tools, citation and licenses
 
-The [loss-aware parsers](https://github.com/AliSajedifar/loss-aware-parsers) provide language-specific extraction tooling. The [Microservice Decomposition Benchmark](https://github.com/AliSajedifar/microservice-decomposition-benchmark) provides the decomposition-method and Baseline workflows. Application verification here covers the PetClinic programs and their contract.
+The [loss-aware parsers](https://github.com/AliSajedifar/loss-aware-parsers) provide language-specific extraction and native-output validation. The [Microservice Decomposition Benchmark](https://github.com/AliSajedifar/microservice-decomposition-benchmark) provides the decomposition-method and Baseline workflows. Use the [research artifact guide](https://github.com/AliSajedifar/microservice-decomposition-benchmark/blob/main/docs/RESEARCH_ARTIFACTS.md) to match a study result to its source snapshot, parser evidence and evaluation profile.
 
 When reporting results, identify this software by repository URL, exact Git revision, specification version and selected runtime conditions. For the frozen public4 subject, use the [tagged source](https://github.com/AliSajedifar/petclinic-cross-language-benchmark/tree/c0-v1.0.0-r1-public4) at `326f164e65c97326537fb4b9832bf7f446c1bd00`. Its [publication manifest](release/PUBLICATION_MANIFEST.json) records the inventory and evidence for that revision.
 
